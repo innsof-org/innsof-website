@@ -9,37 +9,52 @@ const Threads = dynamic(() => import('../threads'), { ssr: false });
 /** With the slow-down after it, the opening movement ends within the 5 seconds WCAG 2.2.2 allows. */
 const OPENING_MS = 3000;
 
-/** Threads in the logo's colours behind the hero screens. They move briefly at first, then only under the cursor. */
-export function HeroThreads() {
+/** How far below the window the closing threads load, so they are drawn before they are seen. */
+const NEAR = '600px';
+
+/**
+ * Threads in the logo's colours, behind the hero screens or the closing section. In the hero they move
+ * briefly at first; after that, and in the closing section, they only move under the cursor.
+ */
+export function BackgroundThreads({ place }: { place: 'hero' | 'closing' }) {
   const rtl = useLocale() === 'ar';
   const box = useRef<HTMLDivElement>(null);
-  const [opening, setOpening] = useState(true);
+  const [opening, setOpening] = useState(place === 'hero');
   const [inside, setInside] = useState(false);
   const [colors, setColors] = useState<{ main: string; accent: string }>();
 
   useEffect(() => {
-    const scene = box.current?.parentElement;
-    if (box.current) {
-      const style = getComputedStyle(box.current);
-      setColors({
-        main: style.getPropertyValue('--thread'),
-        accent: style.getPropertyValue('--thread-accent'),
-      });
-    }
+    const element = box.current;
+    const scene = element?.parentElement;
+    if (!element || !scene) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        near.disconnect();
+        const style = getComputedStyle(element);
+        setColors({
+          main: style.getPropertyValue('--thread'),
+          accent: style.getPropertyValue('--thread-accent'),
+        });
+      },
+      { rootMargin: NEAR },
+    );
+    near.observe(element);
     const timer = setTimeout(() => setOpening(false), OPENING_MS);
     const enter = (event: PointerEvent) => setInside(event.pointerType === 'mouse');
     const leave = () => setInside(false);
-    scene?.addEventListener('pointerenter', enter);
-    scene?.addEventListener('pointerleave', leave);
+    scene.addEventListener('pointerenter', enter);
+    scene.addEventListener('pointerleave', leave);
     return () => {
+      near.disconnect();
       clearTimeout(timer);
-      scene?.removeEventListener('pointerenter', enter);
-      scene?.removeEventListener('pointerleave', leave);
+      scene.removeEventListener('pointerenter', enter);
+      scene.removeEventListener('pointerleave', leave);
     };
   }, []);
 
   return (
-    <div className="hero-threads" ref={box} aria-hidden="true">
+    <div className={`${place}-threads`} ref={box} aria-hidden="true">
       {colors && (
         <Threads
           color={colors.main}

@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * Threads, from React Bits (https://reactbits.dev). Changed here: it eases in and out of a pause
+ * Threads, from React Bits (https://reactbits.dev), copyright (c) 2026 David Haz. Used under the licence in
+ * threads.LICENSE.md, which must stay with this file. Changed here: it eases in and out of a pause
  * instead of stopping dead, the cursor moves nothing when the visitor asks for reduced motion,
  * the accent colour starts at one thread instead of blending (blue and orange blend to grey),
  * and its two CSS rules live in src/styles/shell.css.

@@ -140,9 +140,43 @@ for (const path of ['/', '/ar/products/pharma', '/solutions/inventory-management
   test(`the hero on ${path} has threads behind its screens`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('.hero .hero-threads canvas')).toHaveCount(1);
-    await expect(page.locator('.hero .field')).toHaveCount(0);
   });
 }
+
+for (const path of ['/products/pharma', '/ar/products/medcare']) {
+  test(`the section links on ${path} stay on screen and mark the section being read`, async ({ page }) => {
+    await page.goto(path);
+    const links = page.locator('.page-links a');
+    const line = page.locator('.page-links-line');
+    await expect(page.locator('.page-links [aria-current]')).toHaveCount(0);
+    for (const link of await links.all()) {
+      await link.click();
+      await expect(link).toHaveAttribute('aria-current', 'location');
+      await expect(page.locator('.page-links [aria-current]')).toHaveCount(1);
+      await expect(link).toBeInViewport();
+      // The section starts right below the bar, and the line sits under its link.
+      const section = page.locator((await link.getAttribute('href')) ?? 'missing');
+      await expect
+        .poll(async () => Math.round((await section.boundingBox())?.y ?? 0))
+        .toBeLessThanOrEqual(129);
+      const target = await link.boundingBox();
+      await expect
+        .poll(async () => Math.abs(((await line.boundingBox())?.x ?? 0) - (target?.x ?? 0)))
+        .toBeLessThan(1);
+    }
+    await page.locator('.closing').scrollIntoViewIfNeeded();
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    await expect(page.locator('.page-links [aria-current]')).toHaveCount(0);
+  });
+}
+
+test('the closing threads load only when the visitor gets near them', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-threads canvas')).toHaveCount(1);
+  await expect(page.locator('.closing-threads canvas')).toHaveCount(0);
+  await page.locator('.closing').scrollIntoViewIfNeeded();
+  await expect(page.locator('.closing-threads canvas')).toHaveCount(1);
+});
 
 test('buttons do not shrink with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

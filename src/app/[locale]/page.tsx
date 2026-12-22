@@ -3,9 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
 import { JsonLd } from '@/components/json-ld';
 import { ArticleCards } from '@/components/sections/article-cards';
+import { BackgroundThreads } from '@/components/sections/background-threads';
 import { ClientQuotes } from '@/components/sections/client-quotes';
 import { Closing } from '@/components/sections/closing';
-import { HeroThreads } from '@/components/sections/hero-threads';
 import { PlayableRecord } from '@/components/sections/playable-record';
 import { ProductTiles } from '@/components/sections/product-tiles';
 import { StackedModules } from '@/components/sections/stacked-modules';
@@ -33,7 +33,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   return (
     <>
       <section className="hero has-threads">
-        <HeroThreads />
+        <BackgroundThreads place="hero" />
         <div className="page-container">
           <h1>{t('title')}</h1>
           <div className="ht">

@@ -119,6 +119,10 @@
   --gutter: 64px;
   --gap-columns: 32px;
   --section-gap: 120px;
+  --header-height: 72px;
+  --links-height: 56px;
+  /* Where content starts below everything that stays at the top. */
+  --sticky-top: 96px;
   --dur-micro: 120ms;
   --dur-quick: 150ms;
   --dur-brief: 200ms;
@@ -126,6 +130,7 @@
   --dur-sheet: 300ms;
   --dur-long: 420ms;
   --dur-turn: 700ms;
+  --z-section-links: 200;
   --z-sticky-nav: 300;
   --z-modal: 400;
   --z-toast: 500;
@@ -149,7 +154,7 @@
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 96px;
+    scroll-padding-top: var(--sticky-top);
   }
   @media (pointer: fine) {
     html {

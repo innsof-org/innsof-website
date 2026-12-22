@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Actions } from '@/components/actions';
-import { ColourField } from './colour-field';
+import { BackgroundThreads } from './background-threads';
 import { Offices } from './offices';
 
 export function Closing() {
@@ -8,7 +8,7 @@ export function Closing() {
   return (
     <section className="closing">
       <div className="closing-field">
-        <ColourField />
+        <BackgroundThreads place="closing" />
         <div className="page-container">
           <div className="split">
             <h2>{t('title')}</h2>

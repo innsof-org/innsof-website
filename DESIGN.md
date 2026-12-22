@@ -6,13 +6,13 @@ Sources: `plan.md`, `docs/content/`, old `wwwroot` logo. Copy marked **TO CONFIR
 Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear, match it. Earlier systems are in `docs/design-preview-v3/DESIGN.v3.md`, `docs/design-preview-v4/DESIGN.v4.md` and `docs/design-preview-v5/DESIGN.v5.md`.
 
 **Idea:** a medicine added in the clinic appears on the pharmacy bill, and visitors can do it themselves in the first screen.
-**Look:** white pages, navy ink, large sharp product screens. The logo's blue and orange run as fine threads behind the screens at the top of a page, and its two blues close it.
+**Look:** white pages, navy ink, large sharp product screens. The logo's blue and orange run as fine threads behind the screens at the top of a page, and light blue threads on dark blue close it.
 **Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere.
 
 ## 1. Principles
 
 1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
-2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and a dark blue field at the close. Don't: tint headings, icons or sections with it.
+2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and light blue threads on dark blue at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
 4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Don't: use glass, glows, device frames or browser bars.
 5. **Let people try it.** Do: make a screen respond when that explains the product. Don't: play anything without the visitor.
@@ -34,14 +34,14 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 | `blue` / `blue-soft` | `#1B449C` / `#E3EDFF` | Pharma, active items in screens, focus ring / marked row |
 | `azure` | `#0180C5` | Medcare token numbers, large only |
 | `azure-deep` / `azure-soft` | `#006BA6` / `#DBF3FF` | Medcare tile, chips and text / their tint |
-| `cyan` | `#00AEEF` | the logo's lettering only; not used on pages |
+| `cyan` | `#00AEEF` | the logo's lettering, and the threads of the closing section at 42% strength |
 | `night` / `night-2` | `#06122C` / `#0E2043` | the dark section, offices / its panels |
 | `night-foreground` / `night-muted` | `#F1F6FA` / `#A5BAD1` | text on dark |
 | `night-border` | `#283C62` | lines on dark |
 | `field-orange` / `field-amber` | `#F15A26` / `#FAA21C` | `field-orange`: threads and Business suite icons. `field-amber`: not used now |
 | `destructive` / `success` | `#A32A20` / `#106C3E` | form messages; status in screens |
 
-**Colour field:** overlapping circle arcs in `blue` and `azure-deep`, only behind the closing section, where white text is readable on them. The threads keep blue and orange apart, because blending them turns grey. No purple or magenta anywhere.
+**Threads:** `azure` with a `field-orange` accent on white at the top, kept apart because blending blue and orange turns grey; `cyan` at 42% on `blue` at the close, the strongest that keeps white text above 4.5:1. Nowhere else. No purple or magenta anywhere.
 Only Pharma and Medcare have a colour of their own. The other seven are told apart by name and letter; icon colour shows only the group.
 
 ### Contrast (computed; ratios are rounded down)
@@ -136,16 +136,17 @@ The main building block: a live HTML version of a real Innsof screen.
 - It responds to its own width (container queries): side panels go under 832px, extra menu items under 640px, then the least useful columns. Text never shrinks.
 - Never let a column be cut in half. Rows may run off the bottom of a tile.
 
-### ColourField
-SVG arcs behind the close (section 2). `aria-hidden`. Mirrored in Arabic.
+### BackgroundThreads
+**Hero**, wherever there are product screens: Fine threads on the white page behind the whole hero on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
+**Closing:** the same threads in `cyan` on `blue`. They load when the visitor is 600px away and stay still unless a mouse moves over them. Without WebGL the background is plain `blue`.
 
-### HeroThreads (every hero with product screens)
-Fine threads on the white page behind the whole hero on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
+### SectionLinks (product pages)
+Overview, Modules, Clients, Questions, in a 56px white bar that stays under the header, so "Request a demo" is always just above it: no second button here. The section being read is `blue` with a 2px line (`aria-current="location"`); none is marked in the hero or the close. On windows under 480px high the bar scrolls away. Content below stops at `--sticky-top`.
 
 ### Hero
-- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on HeroThreads, cut by the fold. All text and actions visible at 1280x800.
+- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on the threads, cut by the fold. All text and actions visible at 1280x800.
 - **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
-- **Product:** one screen, 1120px wide, centred. Page links (Overview, Modules, Clients, Questions) follow it.
+- **Product:** one screen, 1120px wide, centred. SectionLinks follow it.
 - **Other pages:** h1 and one sentence, no threads.
 - The h1 has at most 7 words.
 
@@ -153,7 +154,7 @@ Fine threads on the white page behind the whole hero on Home, product, solution 
 Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
 
 ### StackedModules
-On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px, each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
+On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px (128px under SectionLinks), each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
 
 ### PinnedVisit
 Medcare's five steps: Patient portal, Reception and billing, OP consultation, Lab and radiology, Pharmacy. Steps scroll on columns 1-4; the screen stays centred on 5-12 and changes at the middle of the window. The current step is dark, the rest grey. Below 960 each step carries its own screen. Without JavaScript the first screen shows.
@@ -171,7 +172,7 @@ A carousel that only the visitor moves: arrows, swipe, or a small client logo (9
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
 
 ### Closing
-ColourField in `blue` and `azure-deep`, `display` h2, one sentence, both actions. The field ends with this block. Offices follow below it on plain `night`.
+`cyan` threads on `blue`, `display` h2, one sentence, both actions. The threads end with this block. Offices follow below it on plain `night`.
 
 ### Offices
 Five columns with a line above each: country, phone (`tel:` in E.164), address. One shared email beside the heading. Missing field: leave it blank. Numbers **TO CONFIRM**.
@@ -240,6 +241,8 @@ Motion answers scrolling or a press. Nothing plays by itself, except the hero th
 |---|---|---|---|---|---|
 | Screens in tiles and product hero (scroll-driven rise) | entering the window | translateY 32px to 0, no fade | tied to scroll | linear | none |
 | Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out; the first frame fades in, opacity 0 to 1 over 420ms `ease-out` | about 5s, then only while the mouse is there | eased | still, shown at once |
+| Closing threads (drift) | a mouse over the section | threads wave, eased in and out; the first frame fades in over 420ms `ease-out` | only while the mouse is there | eased | still, shown at once |
+| Section line (slide) | another section is being read | translateX and scaleX to the new link; fades in and out at the ends | 220ms | `ease-out` | instant |
 | Added medicine row (enter) | press | opacity 0 to 1, translateY -8px to 0, tint clears | 420ms | `ease-out` | instant |
 | Rows below an added or removed medicine (layout animation) | press | translateY from the old place to the new, one row | 220ms | `ease-out` | instant |
 | StackedModules (sticky stack) | scroll | native scroll, 14px steps | tied to scroll | none | same |

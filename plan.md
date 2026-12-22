@@ -220,7 +220,7 @@ innsof-website-v2/
 │  │  ├─ sitemap.ts · robots.ts · opengraph-image.tsx
 │  ├─ components/
 │  │  ├─ ui/                                # shadcn primitives
-│  │  ├─ sections/                          # Hero, ColourField, ProductTiles, StackedModules, PinnedVisit, Testimonial, FAQ, Offices, Closing ...
+│  │  ├─ sections/                          # Hero, BackgroundThreads, SectionLinks, ProductTiles, StackedModules, PinnedVisit, Testimonial, FAQ, Offices, Closing ...
 │  │  ├─ product-screens/                   # live HTML product screens (ProductScreen), used in heroes, tiles and panels
 │  │  └─ layout/                            # Header, MegaMenu, MobileNav, Footer, LocaleSwitcher
 │  ├─ collections/                          # Payload: Products, Modules, Services, Posts, Jobs, Testimonials, Team, Offices, Leads, Media, Pages
@@ -262,7 +262,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Design principles**
 1. **Lead with the software.** Product screens carry the pages. No stock photos, device frames or browser frames. The bright yellow benefits band goes.
-2. **The logo's colours, gathered in one place.** Threads in blue and orange run behind the screens at the top, with a blue field at the close. Orange buttons mean "Request a demo" only. Pharma is deep blue and Medcare a lighter blue; the other products have no colour of their own.
+2. **The logo's colours, gathered in one place.** Threads in blue and orange run behind the screens at the top, with light blue threads on dark blue at the close. Orange buttons mean "Request a demo" only. Pharma is deep blue and Medcare a lighter blue; the other products have no colour of their own.
 3. **Let visitors try it.** On Home, adding a medicine in Medcare adds it to the Pharma bill and updates the total.
 4. **Only real proof.** Real quotes matched to the right product, and confirmed numbers only. No count-ups.
 5. **One clear conversion path.** "Request a demo" is the primary CTA in the header, heroes and closing section. "Talk to sales" (WhatsApp click-to-chat) is secondary.
@@ -326,7 +326,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 | Phase | Scope | Output |
 |---|---|---|
 | **0. Setup** (week 1) | Scaffold Next 16, TS, Tailwind 4, shadcn, Biome, Vitest/Playwright, CI, preview deploys; Payload + Postgres; next-intl skeleton | Running skeleton with `/admin` |
-| **1. Design system** (weeks 1–2) | Turn the tokens in `DESIGN.md` and the two preview pages into React: Button, Header/MegaMenu, MobileNav, Footer, ProductScreen, ColourField, ProductTile and the page sections | Storybook-style `/dev/components` page, approved key screens |
+| **1. Design system** (weeks 1–2) | Turn the tokens in `DESIGN.md` and the two preview pages into React: Button, Header/MegaMenu, MobileNav, Footer, ProductScreen, BackgroundThreads, ProductTile and the page sections | Storybook-style `/dev/components` page, approved key screens |
 | **2. Content model and migration** (week 2) | Payload collections and globals; `scripts/migrate` seeds products, modules, testimonials, team, offices, jobs and posts from `docs/content`; asset optimisation pipeline | CMS filled with all old content |
 | **3. Core pages** (weeks 3–4) | Home, About, Team, Products index + `[slug]` template (×9), Solutions template (×4), Services | All marketing pages at parity with the old site |
 | **4. Conversion and dynamic pages** (week 5) | Contact, Demo, Careers + apply (CV upload), Blog index/post, Resources (PDFs, video), Privacy, Terms; Resend emails; Leads collection | Working forms with notifications |

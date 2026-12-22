@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ScreenId } from '@/components/product-screens/library';
 import { ScreenHero } from './screen-hero';
+import { SectionLinks } from './section-links';
 
 type ProductHeroProps = { title: string; lead: string; screen: ScreenId; hasClients: boolean };
 
@@ -10,14 +11,15 @@ export function ProductHero({ title, lead, screen, hasClients }: ProductHeroProp
   return (
     <>
       <ScreenHero title={title} lead={lead} screens={[screen]} />
-      <nav className="page-links" aria-label={t('onThisPage')}>
-        <div className="page-container">
-          <a href="#overview">{t('overview')}</a>
-          <a href="#modules">{t('modules')}</a>
-          {hasClients && <a href="#clients">{t('clients')}</a>}
-          <a href="#questions">{t('questions')}</a>
-        </div>
-      </nav>
+      <SectionLinks
+        label={t('onThisPage')}
+        links={[
+          { id: 'overview', text: t('overview') },
+          { id: 'modules', text: t('modules') },
+          ...(hasClients ? [{ id: 'clients', text: t('clients') }] : []),
+          { id: 'questions', text: t('questions') },
+        ]}
+      />
     </>
   );
 }
