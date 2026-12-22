@@ -3,10 +3,11 @@
 import { ChevronDown, Menu, Minus, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type MouseEventHandler, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Actions } from '@/components/actions';
 import { productGroups, products, solutions } from '@/content/products';
 import { getPathname, Link, usePathname } from '@/i18n/routing';
+import { isPointer } from '@/lib/pointer';
 
 const pages = [
   { href: '/services', label: 'services' },
@@ -15,7 +16,7 @@ const pages = [
 ] as const;
 
 /** Loads the page again, so text, direction and fonts change together. next-intl's own link adds /en, which costs a redirect. */
-function LanguageLink({ className, onClick }: { className?: string; onClick?: () => void }) {
+function LanguageLink({ className, onClick }: { className?: string; onClick?: MouseEventHandler }) {
   const t = useTranslations('nav');
   const other = useLocale() === 'en' ? 'ar' : 'en';
   return (
@@ -100,7 +101,12 @@ export function Header() {
   const sheet = useRef<HTMLDialogElement>(null);
   /** The demo page keeps only the logo and the language, so nothing competes with the form. */
   const isDemo = usePathname() === '/demo';
-  const closeSheet = () => sheet.current?.close();
+  /** The menu slides for a tap, and opens and closes at once from the keyboard. */
+  const setSlide = (isOn: boolean) => sheet.current?.toggleAttribute('data-instant', !isOn);
+  const closeSheet: MouseEventHandler = (event) => {
+    setSlide(isPointer(event));
+    sheet.current?.close();
+  };
 
   useEffect(() => {
     if (!megaOpen) return;
@@ -138,6 +144,10 @@ export function Header() {
               {t('products')}
               <ChevronDown className="icon" aria-hidden="true" />
             </button>
+            {/* Right after its button, so Tab goes from one into the other. */}
+            <div className="mega" id="mega" hidden={!megaOpen}>
+              <MegaMenu onClose={() => setMegaOpen(false)} />
+            </div>
             {pages.map((page) => (
               <Link key={page.href} href={page.href}>
                 {t(page.label)}
@@ -156,18 +166,18 @@ export function Header() {
               className="menu-button"
               hidden={isDemo}
               aria-label={t('openMenu')}
-              onClick={() => sheet.current?.showModal()}
+              onClick={(event) => {
+                setSlide(isPointer(event));
+                sheet.current?.showModal();
+              }}
             >
               <Menu className="icon" aria-hidden="true" />
             </button>
           </div>
         </div>
-        <div className="mega" id="mega" hidden={!megaOpen}>
-          <MegaMenu onClose={() => setMegaOpen(false)} />
-        </div>
       </header>
 
-      <dialog className="sheet" ref={sheet} aria-label={t('menu')}>
+      <dialog className="sheet" ref={sheet} aria-label={t('menu')} onCancel={() => setSlide(false)}>
         <div className="sheet-panel">
           <button type="button" className="sheet-close" aria-label={t('closeMenu')} onClick={closeSheet}>
             <X className="icon" aria-hidden="true" />

@@ -234,24 +234,27 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 ## 8. Motion
 
-Motion answers scrolling or a press. Nothing plays by itself, except the hero threads for under 5 seconds; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant. Only `transform`, `opacity` and colour move. Never `ease-in`.
+Motion answers scrolling or a press. Nothing plays by itself, except the hero threads for under 5 seconds; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant: `isPointer` in `src/lib/pointer.ts` tells them from a mouse or finger. Only `transform`, `opacity` and colour move. Never `ease-in`.
 
 | Element (term) | Trigger | Property and distance | Duration | Easing | Reduced motion |
 |---|---|---|---|---|---|
 | Screens in tiles and product hero (scroll-driven rise) | entering the window | translateY 32px to 0, no fade | tied to scroll | linear | none |
-| Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out | about 5s, then only while the mouse is there | eased | still |
+| Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out; the first frame fades in, opacity 0 to 1 over 420ms `ease-out` | about 5s, then only while the mouse is there | eased | still, shown at once |
 | Added medicine row (enter) | press | opacity 0 to 1, translateY -8px to 0, tint clears | 420ms | `ease-out` | instant |
+| Rows below an added or removed medicine (layout animation) | press | translateY from the old place to the new, one row | 220ms | `ease-out` | instant |
 | StackedModules (sticky stack) | scroll | native scroll, 14px steps | tied to scroll | none | same |
-| Pinned screen (crossfade) | step reaches the middle of the window | opacity 0 to 1 | 420ms | `ease-in-out` | instant |
-| Button, medicine chip (press feedback) | pointer down | scale 0.98 | 120ms | `ease-out` | colour only |
-| Button, step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
+| Pinned screen (crossfade) | step reaches the middle of the window | opacity 0 to 1 as the old one goes 1 to 0, added together (`plus-lighter`) so the stage never shows through | 420ms | `ease-in-out` | instant |
+| Button, medicine chip, carousel arrow and logo (press feedback) | pointer down | scale 0.98 | 120ms | `ease-out` | colour only |
+| Button, carousel arrow and logo (border), step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |
 | Mobile nav close | tap | translateX to 100% | 220ms | `ease-drawer` | none |
-| Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | same |
+| Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | instant |
+| Thank-you message (fade in) | form sent | opacity 0 to 1; focus moves at once | 220ms | `ease-out` | instant |
+| Client carousel (slide) | arrow, logo or swipe | the browser's own smooth scroll | set by the browser, about 0.5s a slide | set by the browser | instant |
 | Form spinner (loop) | after 200ms of waiting | rotate 360deg | 700ms per turn | linear | static icon and "Sending…" |
-| Demo step change (direction-aware) | "Next" or "Back" click | opacity, translateX 8px | 200ms | `ease-out` | opacity 120ms |
+| Demo step change (direction-aware) | "Continue" or "Back" click; the browser's own Back is instant | opacity, translateX 8px, from the end side going on and the start side going back | 200ms | `ease-out` | opacity 120ms |
 
-The mega menu and FAQ open instantly. The preview shows the mobile nav without its slide.
+Durations are tokens: `--dur-micro` 120ms, `--dur-quick` 150ms, `--dur-brief` 200ms, `--dur-short` 220ms, `--dur-sheet` 300ms, `--dur-long` 420ms, `--dur-turn` 700ms. The mega menu and FAQ open instantly. The preview shows the mobile nav without its slide.
 
 ## 9. RTL and Arabic
 

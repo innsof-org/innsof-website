@@ -41,6 +41,7 @@ test('a demo request goes through both steps and is emailed', async ({ page }) =
 
   await page.getByLabel('Name', { exact: true }).fill('Test Person');
   await page.goBack();
+  await expect(page.getByRole('heading', { name: 'About your business' })).toBeFocused();
   await expect(page.getByLabel('Type of business')).toHaveValue('pharmacy');
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Test Person');
@@ -59,7 +60,13 @@ test('a demo request goes through both steps and is emailed', async ({ page }) =
   await expect(page).toHaveURL('/demo');
   const [sent] = await received(page, email);
   expect(sent.subject).toBe('Demo request from Test Pharmacy');
-  expect(sent.text).toContain('Business: Pharmacy\nProducts: Pharma, Retail POS\nBranches: 2 to 5');
+  expect(sent.text).toContain('Business: Pharmacy\nBranches: 2 to 5\nProducts: Pharma, Retail POS');
+});
+
+test('an empty contact form moves to its first field', async ({ page }) => {
+  await page.goto('/contact');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByLabel('Name', { exact: true })).toBeFocused();
 });
 
 test('reloading on the second step starts again at the first', async ({ page }) => {

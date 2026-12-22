@@ -38,11 +38,13 @@ export function VisitSteps({ steps }: { steps: Step[] }) {
         ))}
       </ol>
       <div className="visit-stage" aria-hidden="true" inert>
-        {steps.map((step, i) => (
-          <div key={step.id} className={i === current ? 'visit-screen is-on' : 'visit-screen'}>
-            {step.screen}
-          </div>
-        ))}
+        <div className="visit-screens">
+          {steps.map((step, i) => (
+            <div key={step.id} className={i === current ? 'visit-screen is-on' : 'visit-screen'}>
+              {step.screen}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

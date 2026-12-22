@@ -123,11 +123,34 @@ test('a stall while a slide moves does not lose the next arrow press', async ({ 
   await expect(page.getByRole('button', { name: 'Raf Pharmacy' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('the keyboard moves the carousel, the record and the phone menu at once', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('.client-track');
+  await page.locator('.client-arrows button').last().press('Enter');
+  expect(await track.evaluate((box) => Math.round(box.scrollLeft / box.clientWidth))).toBe(1);
+  await page.getByRole('button', { name: 'Vitamin C' }).press('Enter');
+  await expect(page.locator('.record tbody tr')).toHaveCount(4);
+  await expect(page.locator('.is-added')).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).press('Enter');
+  expect(await page.locator('.sheet').evaluate((menu) => menu.getAnimations().length)).toBe(0);
+});
+
+test('buttons do not shrink with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/contact');
+  await page.getByRole('button', { name: 'Send message' }).hover();
+  await page.mouse.down();
+  await expect(page.getByRole('button', { name: 'Send message' })).toHaveCSS('transform', 'none');
+});
+
 test('the product menu works from the keyboard', async ({ page }) => {
   await page.goto('/');
   const button = page.getByRole('button', { name: 'Products' });
   await button.press('Enter');
   await expect(page.locator('#mega')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#mega a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#mega')).toBeHidden();
   await expect(button).toBeFocused();

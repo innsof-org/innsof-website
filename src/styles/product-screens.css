@@ -171,8 +171,8 @@
     background-color var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-out);
 }
-.favourites-list button:active {
-  transform: scale(0.98);
+.favourites-list button:not([aria-pressed="true"]):active {
+  background: var(--color-azure-soft);
 }
 .favourites-list [aria-pressed="true"] {
   background: var(--color-azure-deep);
@@ -180,6 +180,10 @@
 }
 .favourites-list [aria-pressed="true"] .icon-v {
   display: none;
+}
+/* Rows below an added or removed one slide to their new place. See `useRowMoves`. */
+.record tbody td {
+  transition: transform var(--dur-short) var(--ease-out);
 }
 .is-added td {
   animation: land var(--dur-long) var(--ease-out);

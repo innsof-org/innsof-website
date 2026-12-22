@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { choices } from '@/content/enquiry';
+import { isPointer } from '@/lib/pointer';
 import { FormStatus, HiddenFields, MessageField, SelectField, Sent, SubmitButton, TextField } from './fields';
 import { useEnquiry } from './use-enquiry';
 
@@ -19,40 +20,61 @@ export function DemoForm({ note }: { note: ReactNode }) {
   const [step, setStep] = useState(() =>
     state.status === 'idle' || firstStep.some((name) => errors.includes(name)) ? 1 : 2,
   );
+  /** Which way a pressed button leads. Unset for the keyboard and the browser's own buttons, which change the step at once. */
+  const [move, setMove] = useState<'next' | 'back'>();
+  const isBackPressed = useRef(false);
+  const firstTitle = useRef<HTMLHeadingElement>(null);
   const secondTitle = useRef<HTMLHeadingElement>(null);
+  const lastStep = useRef(step);
   const field = { state, errors };
   const isSent = state.status === 'sent';
 
   useEffect(() => {
     // A reload starts again at the first step, so the address has to as well.
     if (inSecondStep()) history.replaceState(null, '', location.pathname);
-    const onBack = () => setStep(inSecondStep() ? 2 : 1);
+    const onBack = () => {
+      setMove(isBackPressed.current ? 'back' : undefined);
+      isBackPressed.current = false;
+      setStep(inSecondStep() ? 2 : 1);
+    };
     addEventListener('popstate', onBack);
     return () => removeEventListener('popstate', onBack);
   }, []);
 
   useEffect(() => {
     if (step === 2) secondTitle.current?.focus();
+    else if (lastStep.current === 2) firstTitle.current?.focus();
+    lastStep.current = step;
   }, [step]);
 
   useEffect(() => {
     if (isSent) history.replaceState(null, '', location.pathname);
   }, [isSent]);
 
-  const next = () => {
+  const next = (withMotion: boolean) => {
     if (!check(firstStep)) return;
     history.pushState(null, '', '?step=2');
+    setMove(withMotion ? 'next' : undefined);
     setStep(2);
+  };
+  const back = (withMotion: boolean) => {
+    if (inSecondStep()) {
+      isBackPressed.current = withMotion;
+      history.back();
+      return;
+    }
+    setMove(withMotion ? 'back' : undefined);
+    setStep(1);
   };
   const onSubmit = (event: FormEvent) => {
     if (step === 2) return submit(event);
     event.preventDefault();
-    next();
+    next(false);
   };
 
   if (isSent) return <Sent title={t('demoSent')} text={t('demoSentText')} sales />;
   return (
-    <form className="form" {...formProps} onSubmit={onSubmit}>
+    <form className="form" {...formProps} onSubmit={onSubmit} data-move={move}>
       {/* Without JavaScript both steps show as one form. */}
       <noscript>
         <style>{'.form-step{display:block!important}.form-next,.form-back{display:none!important}'}</style>
@@ -60,7 +82,9 @@ export function DemoForm({ note }: { note: ReactNode }) {
 
       <div className={step === 1 ? 'form-step is-on' : 'form-step'}>
         <p className="form-progress">{t('step', { step: 1 })}</p>
-        <h2>{t('businessTitle')}</h2>
+        <h2 tabIndex={-1} ref={firstTitle}>
+          {t('businessTitle')}
+        </h2>
         <div className="form-grid">
           <SelectField {...field} name="business" options={choices.business} />
           <SelectField {...field} name="branches" options={choices.branches} />
@@ -81,7 +105,11 @@ export function DemoForm({ note }: { note: ReactNode }) {
             ))}
           </fieldset>
         </div>
-        <button type="button" className="button button-primary form-next" onClick={next}>
+        <button
+          type="button"
+          className="button button-primary form-next"
+          onClick={(event) => next(isPointer(event))}
+        >
           {t('continue')}
         </button>
       </div>
@@ -116,7 +144,7 @@ export function DemoForm({ note }: { note: ReactNode }) {
           <button
             type="button"
             className="button button-secondary form-back"
-            onClick={() => (inSecondStep() ? history.back() : setStep(1))}
+            onClick={(event) => back(isPointer(event))}
           >
             {t('back')}
           </button>

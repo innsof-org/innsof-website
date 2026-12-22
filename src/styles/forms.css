@@ -37,6 +37,39 @@ main > .form-page {
 .form-step:not(.is-on) {
   display: none;
 }
+/* The next step comes from the end side and the previous one from the start side. */
+.form[data-move] {
+  --from: 8px;
+}
+.form[data-move="back"] {
+  --from: -8px;
+}
+[dir="rtl"] .form[data-move="next"] {
+  --from: -8px;
+}
+[dir="rtl"] .form[data-move="back"] {
+  --from: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .form.form.form[data-move] {
+    --from: 0px;
+  }
+}
+.form[data-move] .form-step.is-on {
+  transition:
+    opacity var(--dur-brief) var(--ease-out),
+    transform var(--dur-brief) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+.form-sent {
+  transition: opacity var(--dur-short) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -106,7 +139,7 @@ main > .form-page {
 }
 @media (prefers-reduced-motion: no-preference) {
   .form-error {
-    transition: opacity 150ms var(--ease-out);
+    transition: opacity var(--dur-quick) var(--ease-out);
     @starting-style {
       opacity: 0;
     }
@@ -150,8 +183,8 @@ main > .form-page {
 @media (prefers-reduced-motion: no-preference) {
   .form-spinner {
     animation:
-      form-spin 700ms linear infinite,
-      form-wait 200ms step-end;
+      form-spin var(--dur-turn) linear infinite,
+      form-wait var(--dur-brief) step-end;
   }
 }
 @keyframes form-spin {

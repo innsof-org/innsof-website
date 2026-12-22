@@ -120,8 +120,12 @@
   --gap-columns: 32px;
   --section-gap: 120px;
   --dur-micro: 120ms;
+  --dur-quick: 150ms;
+  --dur-brief: 200ms;
   --dur-short: 220ms;
+  --dur-sheet: 300ms;
   --dur-long: 420ms;
+  --dur-turn: 700ms;
   --z-sticky-nav: 300;
   --z-modal: 400;
   --z-toast: 500;
@@ -195,6 +199,10 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+    /* The demo steps keep a short fade, without their slide. */
+    .form[data-move] .form-step.is-on {
+      transition-duration: var(--dur-micro) !important;
     }
   }
   :focus-visible {

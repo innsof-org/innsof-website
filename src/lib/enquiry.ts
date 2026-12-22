@@ -13,24 +13,25 @@ const mobile = z
   .regex(/^\+?[\d\s().-]+$/)
   .refine((value) => value.replace(/\D/g, '').length >= 7);
 
+/** Fields stand in the order the forms show them, because focus goes to the first wrong one. */
 const schemas = {
   demo: z.object({
     business: oneOf(choices.business),
-    products: z.array(oneOf(choices.products)).max(choices.products.length),
     branches: oneOf(choices.branches),
+    products: z.array(oneOf(choices.products)).max(choices.products.length),
     name: text(100),
+    company: text(100),
     email: z.email().max(200),
     mobile,
-    company: text(100),
     country: oneOf(choices.country),
     message: optionalText(2000),
   }),
   contact: z.object({
-    subject: oneOf(choices.subject),
     name: text(100),
+    company: optionalText(100),
     email: z.email().max(200),
     mobile: mobile.or(z.literal('')),
-    company: optionalText(100),
+    subject: oneOf(choices.subject),
     message: text(2000),
   }),
   application: z.object({

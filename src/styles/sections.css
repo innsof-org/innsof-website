@@ -349,6 +349,19 @@ main > .section-night {
   color: inherit;
   cursor: pointer;
 }
+.client-logos button,
+.client-arrows button {
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.client-arrows button:active {
+  background: var(--color-muted-strong);
+}
+.client-logos button:active {
+  border-color: var(--color-blue);
+}
 .client-logos button {
   width: 6rem;
   overflow: clip;
@@ -795,10 +808,17 @@ footer li a {
   box-shadow: inset 0 0 0 1px var(--color-border);
   pointer-events: none;
 }
+/* The two screens add up to one solid picture, so the stage never shows through as they change. */
+.visit-screens {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
 .visit-screen {
   position: absolute;
   inset: var(--space-lg) 0 0 var(--space-lg);
   opacity: 0;
+  mix-blend-mode: plus-lighter;
   transition: opacity var(--dur-long) var(--ease-in-out);
 }
 .visit-screen.is-on {
@@ -857,7 +877,14 @@ footer li a {
   .favourites-list button:not([aria-pressed="true"]):hover {
     background: var(--color-azure-soft);
   }
-  :is(.main-nav, .page-links, footer, .offices) a:hover,
+  .client-arrows button:hover {
+    background: var(--color-muted-strong);
+  }
+  .client-logos button:hover {
+    border-color: var(--color-blue);
+  }
+  :is(.page-links, footer, .offices) a:hover,
+  .main-nav > a:hover,
   .mega a:hover b,
   .article-cards a:hover :is(h2, h3),
   .tile > a:hover :is(h2, h3),

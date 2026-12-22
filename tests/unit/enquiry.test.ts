@@ -10,6 +10,19 @@ const form = (values: Record<string, string>) => {
 const good = { subject: 'enquiry', name: 'Test', email: 'test@example.com', message: 'Hello' };
 
 describe('enquiries', () => {
+  test('an empty form names its fields in the order the page shows them', () => {
+    expect(readForm('contact', form({})).errors).toEqual(['name', 'email', 'subject', 'message']);
+    expect(readForm('demo', form({})).errors).toEqual([
+      'business',
+      'branches',
+      'name',
+      'company',
+      'email',
+      'mobile',
+      'country',
+    ]);
+  });
+
   test('a complete message passes, and optional fields can be missing', () => {
     expect(readForm('contact', form(good)).errors).toEqual([]);
   });
