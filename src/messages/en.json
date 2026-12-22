@@ -186,5 +186,14 @@
     "all": "All roles",
     "roleMetaTitle": "{title} | Careers at Innsof",
     "roleMetaText": "Apply to join Innsof as a {title} in {location}."
+  },
+  "blog": {
+    "metaTitle": "Blog | Innsof",
+    "title": "Articles",
+    "lead": "On ERP, pharmacies, stock and finance, from the Innsof team.",
+    "onLinkedIn": "On LinkedIn",
+    "firstPublished": "First published on LinkedIn",
+    "more": "More articles",
+    "inEnglish": "This article is in English."
   }
 }

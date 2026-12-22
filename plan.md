@@ -282,7 +282,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Status (22 December 2026)**
 - The design is approved, and the Next.js build has started.
-- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Contact, Request a demo, and Careers with a page for each role, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
+- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Contact, Request a demo, and Careers with a page for each role, and the Blog, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
 - Not built: all other pages, the CMS and the database. The CMS and hosting wait for decisions 1 and 2. The forms work but cannot send until someone chooses who receives enquiries and sets up the email service. shadcn/ui and Motion will be added when something needs them.
 - Not designed as previews: all other pages. `DESIGN.md` section 6 has a recipe for each.
 - Needed before launch: the product team's check of the redrawn screens (or real captures), a screen for low-stock alerts, a native speaker's review of the Arabic, and the open decisions below.
@@ -299,7 +299,8 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 - [ ] Fix the Products index Pharma blurb, the swapped service images, and the RIS label/slug mismatch.
 - [ ] Finish the footer product list: EMR, RIS and LIMS are missing.
 - [ ] Write real **Privacy Policy** and **Terms**. The forms collect personal data, which matters for GCC and Indian DPDP rules.
-- [ ] Migrate the 8 LinkedIn articles to on-site posts, keeping the LinkedIn link as "originally published on". Convert the cloud-ERP placeholder into a real post.
+- [ ] Migrate the 8 LinkedIn articles to on-site posts, keeping the LinkedIn link as "originally published on". Waiting for their text from Innsof; until then their cards lead to LinkedIn. Add each text as `body` in `src/content/articles.ts`.
+- [x] Convert the cloud-ERP placeholder into a real post.
 - [ ] Do **not** migrate: lorem-ipsum pricing (QAR 400/800/1200), lorem FAQs, the "Kadin Calzoni" testimonials, or the "Mr. John Don" article meta.
 - [ ] Rename assets to kebab-case (no spaces or parentheses) and compress them. Move the videos out of `/images`.
 - [ ] Normalise phone numbers to E.164 for `tel:` links, and link addresses to Google Maps.

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
+import { ArticleCards } from '@/components/sections/article-cards';
 import { Closing } from '@/components/sections/closing';
 import { ColourField } from '@/components/sections/colour-field';
 import { PlayableRecord } from '@/components/sections/playable-record';
@@ -10,10 +10,10 @@ import { StackedModules } from '@/components/sections/stacked-modules';
 import { Stats } from '@/components/sections/stats';
 import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
-import { latestArticles, pharmaModules, pharmaQuote } from '@/content/home';
+import { articles } from '@/content/articles';
+import { pharmaModules, pharmaQuote } from '@/content/home';
 import { services } from '@/content/services';
-import { Link, type Locale } from '@/i18n/routing';
-import { formatDate } from '@/lib/dates';
+import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
@@ -67,25 +67,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="articles">
         <div className="page-container">
           <h2>{t('articles')}</h2>
-          <ul>
-            {latestArticles.map((article, i) => (
-              <li key={article.slug}>
-                <Link href={`/blog/${article.slug}`}>
-                  <Image
-                    src={`/images/articles/${article.slug}.png`}
-                    alt=""
-                    width={1280}
-                    height={720}
-                    sizes={i === 0 ? '(width < 60rem) 100vw, 640px' : '(width < 60rem) 100vw, 320px'}
-                  />
-                  <h3>
-                    <bdi lang="en">{article.title}</bdi>
-                  </h3>
-                  <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ArticleCards articles={articles.slice(0, 3)} layout="lead" />
         </div>
       </section>
 

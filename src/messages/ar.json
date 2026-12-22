@@ -186,5 +186,14 @@
     "all": "كل الوظائف",
     "roleMetaTitle": "{title} | الوظائف في Innsof",
     "roleMetaText": "تقدّم للانضمام إلى Innsof: {title}، {location}."
+  },
+  "blog": {
+    "metaTitle": "المدونة | Innsof",
+    "title": "المقالات",
+    "lead": "عن أنظمة ERP والصيدليات والمخزون والمالية، من فريق Innsof. المقالات باللغة الإنجليزية.",
+    "onLinkedIn": "على LinkedIn",
+    "firstPublished": "نُشر أولًا على LinkedIn",
+    "more": "مقالات أخرى",
+    "inEnglish": "هذا المقال باللغة الإنجليزية."
   }
 }

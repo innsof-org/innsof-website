@@ -162,7 +162,7 @@ Medcare's five steps: Patient portal, Reception and billing, OP consultation, La
 Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. Two stats may stand at the far end in `blue`. Empty: hide the section.
 
 ### ArticleCard
-Cover 16:9 with 16px radius, title, date. The newest takes 6 columns, the next two 3 each. No cover: a `muted` block. Empty: "No articles yet. See our products."
+Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
 
 ### Closing
 ColourField in `blue` and `azure-deep`, `display` h2, one sentence, both actions. The field ends with this block. Offices follow below it on plain `night`.
@@ -193,7 +193,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 **Service:** 1 Hero with one screen of an Innsof product as an example (Mobile apps: three at phone size, two on tablets, one on phones), 2 what we do (2 across), 3 related solutions as small tiles, 4 Testimonial if matched, 5 Closing. Overview page: text-only hero, four rows linking to each service, the four solutions as tiles, Closing.
 
-**Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 two related posts, 6 Closing.
+**Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 three more articles, 6 Closing. No date or author where unknown. The article stays in English, left to right, on Arabic pages.
 
 **Careers:** 1 text-only hero with one secondary button to the CV form, 2 open roles as JobCards, 3 how we hire (**TO CONFIRM**, omit until supplied), 4 "Send your CV" form on `muted`, 5 Offices. Role page: title, facts row, description (68ch, **TO CONFIRM**, omit until supplied), application form (1-7) beside the other open roles (9-12).
 

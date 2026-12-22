@@ -338,30 +338,99 @@ main > .services {
   line-height: 1.5;
   color: var(--color-muted-foreground);
 }
-.articles ul {
+.article-cards {
   display: grid;
   grid-template-columns: minmax(0, 6fr) repeat(2, minmax(0, 3fr));
-  gap: var(--gap-columns);
+  gap: var(--space-2xl) var(--gap-columns);
   margin-block-start: var(--space-2xl);
 }
-.articles a {
+.article-cards a {
   display: block;
   text-decoration: none;
 }
-.articles img {
+.article-cards img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-tile);
 }
-.articles h3 {
+.article-cards.is-even {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.article-cards :is(h2, h3) {
+  max-width: none;
+  font-size: var(--text-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   margin-block: var(--space-md) var(--space-xs);
 }
-.articles li:not(:first-child) h3 {
+.article-cards.is-lead li:not(:first-child) h3 {
   font-size: var(--text-name);
 }
-.articles time {
+.article-cards p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
   color: var(--color-muted-foreground);
+}
+main > .blog {
+  padding-block-start: var(--space-xl);
+}
+.blog .lead {
+  margin-block-start: var(--space-md);
+}
+/* one article */
+.article {
+  padding-block: var(--space-xl) var(--section-gap);
+}
+.article h1 {
+  max-width: 24ch;
+}
+.article :is(time, .lead) {
+  display: block;
+  margin-block-start: var(--space-md);
+  color: var(--color-muted-foreground);
+}
+.article img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-block: var(--space-xl) var(--space-2xl);
+  border-radius: var(--radius-tile);
+}
+.article-body,
+.article-body + p {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.article-body {
+  font-size: var(--text-article);
+  line-height: 1.7;
+}
+.article-body > * + * {
+  margin-block-start: var(--space-lg);
+}
+.article-body p {
+  max-width: none;
+}
+.article-body h2 {
+  max-width: none;
+  font-size: var(--text-h3-l);
+  margin-block-start: var(--space-2xl);
+}
+.article-body ul {
+  padding-inline-start: var(--space-lg);
+  list-style: disc;
+}
+.article-body li + li {
+  margin-block-start: var(--space-xs);
+}
+.article-body + p {
+  margin-block-start: var(--space-xl);
+}
+/* Fixed so Arabic pages keep the article's English line height. */
+.article-body :is(p, li) {
+  line-height: 1.7;
 }
 /* questions */
 .faq .page-container {
@@ -642,7 +711,7 @@ footer li a {
   }
   :is(.main-nav, .page-links, footer, .offices) a:hover,
   .mega a:hover b,
-  .articles a:hover h3,
+  .article-cards a:hover :is(h2, h3),
   .tile > a:hover :is(h2, h3),
   .services h3 a:hover,
   .faq summary:hover h3 {
@@ -749,7 +818,8 @@ footer li a {
     gap: var(--space-2xl);
     margin-block-start: var(--space-lg);
   }
-  .articles ul {
+  .article-cards,
+  .article-cards.is-even {
     grid-template-columns: minmax(0, 1fr);
   }
   .visit {

@@ -36,21 +36,6 @@ export const pharmaModules: (TextItem & { screen: ScreenId })[] = [
   },
 ];
 
-/** Articles are in English only, as first published. */
-export const latestArticles = [
-  {
-    slug: 'inventory-management-strategy',
-    title: 'Inventory Management Strategy for Enhancing Operational Efficiency',
-    date: '2024-02-01',
-  },
-  { slug: 'what-is-pharma-erp', title: 'What is Pharma ERP and how is it implemented?', date: '2024-01-15' },
-  {
-    slug: 'innsof-financials',
-    title: 'Accelerate Business Growth with Innsof Financials',
-    date: '2024-01-01',
-  },
-];
-
 export const pharmaQuote = {
   client: 'Raf Healthcare',
   product: 'Pharma',
