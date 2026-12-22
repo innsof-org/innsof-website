@@ -1,0 +1,72 @@
+'use client';
+
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { type ReactNode, useRef, useState } from 'react';
+import type { Client } from '@/content/clients';
+
+/** A carousel that only the visitor moves: by arrow, by logo or by swiping. */
+export function ClientPicker({ clients, children }: { clients: Client[]; children: ReactNode }) {
+  const t = useTranslations('testimonial');
+  const [current, setCurrent] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const settled = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  function show(index: number) {
+    const next = (index + clients.length) % clients.length;
+    const box = track.current;
+    setCurrent(next);
+    // Slides run the other way in Arabic, where scroll positions are negative.
+    const way = box && getComputedStyle(box).direction === 'rtl' ? -1 : 1;
+    box?.scrollTo({ left: way * next * box.clientWidth });
+  }
+
+  /** After a swipe, mark the client the track came to rest on. */
+  function onScroll() {
+    clearTimeout(settled.current);
+    settled.current = setTimeout(() => {
+      const box = track.current;
+      if (box) setCurrent(Math.round(Math.abs(box.scrollLeft) / box.clientWidth));
+    }, 120);
+  }
+
+  return (
+    <div className="testimonial client-words">
+      <section className="client-carousel" aria-roledescription="carousel" aria-label={t('choose')}>
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area must be reachable by keyboard */}
+        <div className="client-track" ref={track} onScroll={onScroll} tabIndex={0}>
+          {clients.map((client, i) => (
+            <figure key={client.name} inert={i !== current}>
+              <blockquote lang="en" dir="ltr">
+                “{client.text}”
+              </blockquote>
+              <figcaption>
+                <b lang="en">{client.name}</b>
+                <span>{t('uses', { product: client.product })}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="client-controls">
+          <div className="client-logos">
+            {clients.map((client, i) => (
+              <button key={client.name} type="button" aria-pressed={i === current} onClick={() => show(i)}>
+                <Image src={client.logo} alt={client.name} width={366} height={440} sizes="112px" />
+              </button>
+            ))}
+          </div>
+          <div className="client-arrows">
+            <button type="button" aria-label={t('previous')} onClick={() => show(current - 1)}>
+              <ArrowLeft className="icon" aria-hidden="true" />
+            </button>
+            <button type="button" aria-label={t('next')} onClick={() => show(current + 1)}>
+              <ArrowRight className="icon" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+      {children}
+    </div>
+  );
+}

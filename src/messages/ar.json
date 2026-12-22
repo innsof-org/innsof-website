@@ -56,7 +56,11 @@
     "faqTitle": "أسئلة تطرحها العيادات"
   },
   "testimonial": {
-    "uses": "يستخدم Innsof {product}"
+    "uses": "يستخدم Innsof {product}",
+    "all": "اقرأ كل آراء العملاء",
+    "choose": "آراء العملاء",
+    "previous": "العميل السابق",
+    "next": "العميل التالي"
   },
   "soon": {
     "title": "هذه الصفحة قيد الإنشاء",

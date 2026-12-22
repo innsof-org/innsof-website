@@ -161,6 +161,9 @@ Medcare's five steps: Patient portal, Reception and billing, OP consultation, La
 ### Testimonial
 Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. A client who has not agreed to be quoted (`approved` in `src/content/clients.ts`) never shows on the live site. Two stats may stand at the far end in `blue`. Empty: hide the section.
 
+### ClientQuotes (Home)
+A carousel that only the visitor moves: arrows, swipe, or a small client logo (96px wide, 1px line; the chosen one has a `blue` ring). The quote leads at `h3-l` size, with the controls under it. No autoplay, and the height stays the same. Same `approved` rule as Testimonial.
+
 ### ArticleCard
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
 
@@ -185,7 +188,7 @@ A full-width row, 1px `line` between rows, min height 88px: title, location, typ
 
 Same order at both sizes. One `night` section per page, plus the offices.
 
-**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 Testimonial (Raf Healthcare) with two stats, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
+**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 ClientQuotes with two stats and a link to Customers, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
 
 **Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or three to four StackedModules on `night`, 3 more modules (Medcare: on `night`; others: ruled rows on `muted`, like Services on Home), 4 Testimonial if it is about this product, 5 FAQ, 6 Closing with Offices. Titles, screens and questions live in `src/content/product-pages.ts`.
 

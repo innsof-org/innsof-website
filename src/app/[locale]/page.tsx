@@ -3,17 +3,16 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
 import { JsonLd } from '@/components/json-ld';
 import { ArticleCards } from '@/components/sections/article-cards';
+import { ClientQuotes } from '@/components/sections/client-quotes';
 import { Closing } from '@/components/sections/closing';
 import { ColourField } from '@/components/sections/colour-field';
 import { PlayableRecord } from '@/components/sections/playable-record';
 import { ProductTiles } from '@/components/sections/product-tiles';
 import { StackedModules } from '@/components/sections/stacked-modules';
 import { Stats } from '@/components/sections/stats';
-import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
 import { site } from '@/config/site';
 import { articles } from '@/content/articles';
-import { clients } from '@/content/clients';
 import { socialLinks } from '@/content/company';
 import { pharmaModules } from '@/content/home';
 import { services } from '@/content/services';
@@ -59,9 +58,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
       <StackedModules title={t('modules')} modules={pharmaModules} />
 
-      <Testimonial client={clients.rafHealthcare}>
+      <ClientQuotes>
         <Stats />
-      </Testimonial>
+      </ClientQuotes>
 
       <TextRows
         title={t('services')}

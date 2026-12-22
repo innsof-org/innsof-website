@@ -295,6 +295,88 @@ main > .section-night {
   letter-spacing: -0.04em;
   color: var(--color-blue);
 }
+/* client carousel on Home */
+.client-words {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: start;
+  margin-block-start: var(--space-2xl);
+}
+.client-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .client-track {
+    scroll-behavior: smooth;
+  }
+}
+.client-track figure {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.client-track blockquote {
+  max-width: 34ch;
+  font-size: var(--text-h3-l);
+  line-height: 1.3;
+}
+.client-track figcaption {
+  margin-block-start: var(--space-lg);
+}
+.client-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: center;
+  margin-block-start: var(--space-xl);
+}
+.client-logos,
+.client-arrows {
+  display: flex;
+  gap: var(--space-sm);
+}
+.client-logos button,
+.client-arrows button {
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.client-logos button {
+  width: 6rem;
+  overflow: clip;
+}
+.client-logos button[aria-pressed="true"] {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 1px var(--color-blue);
+}
+.client-logos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.client-arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+[dir="rtl"] .client-arrows svg {
+  transform: scaleX(-1);
+}
+.client-side {
+  display: grid;
+  gap: var(--space-xl);
+}
 /* customers */
 main > .clients {
   padding-block-start: 0;
@@ -858,10 +940,21 @@ footer li a {
   }
 }
 @media (width < 60rem) {
+  .client-logos {
+    width: 100%;
+  }
+  .client-logos button {
+    flex: 0 1 6rem;
+    min-width: 0;
+  }
+  .client-logos img {
+    aspect-ratio: 5 / 4;
+  }
   .hero > .page-container,
   .split,
   .services .page-container,
   .clients li,
+  .client-words,
   .policy-columns,
   .testimonial .page-container,
   .faq .page-container,

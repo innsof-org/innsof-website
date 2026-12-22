@@ -56,7 +56,11 @@
     "faqTitle": "Questions clinics ask"
   },
   "testimonial": {
-    "uses": "Uses Innsof {product}"
+    "uses": "Uses Innsof {product}",
+    "all": "Read all client quotes",
+    "choose": "Client quotes",
+    "previous": "Previous client",
+    "next": "Next client"
   },
   "soon": {
     "title": "This page is being built",

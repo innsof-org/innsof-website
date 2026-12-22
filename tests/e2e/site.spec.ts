@@ -75,6 +75,33 @@ test('a medicine added in Medcare appears on the Pharma bill', async ({ page }) 
   await expect(bill.locator('.till-total')).toContainText('QAR 5.85');
 });
 
+for (const path of ['/', '/ar']) {
+  test(`the client carousel on ${path} moves by logo, arrow and swipe`, async ({ page }) => {
+    await page.goto(path);
+    const track = page.locator('.client-track');
+    const arrows = page.locator('.client-arrows button');
+    const quote = (text: string) => track.locator('blockquote', { hasText: text });
+    await track.scrollIntoViewIfNeeded();
+    await expect(quote('multiple outlets')).toBeInViewport();
+    await page.getByRole('button', { name: 'Allevia Clinic' }).press('Enter');
+    await expect(quote('wait time for patients')).toBeInViewport({ ratio: 0.9 });
+    await expect(quote('multiple outlets')).not.toBeInViewport();
+    await arrows.first().click();
+    await expect(quote('multiple outlets')).toBeInViewport({ ratio: 0.9 });
+    await arrows.first().click();
+    await expect(page.getByRole('button', { name: 'Raf Pharmacy' })).toHaveAttribute('aria-pressed', 'true');
+    await arrows.last().click();
+    await expect(quote('multiple outlets')).toBeInViewport({ ratio: 0.9 });
+    await track.evaluate((box) =>
+      box.scrollBy({ left: (document.dir === 'rtl' ? -1 : 1) * box.clientWidth }),
+    );
+    await expect(page.getByRole('button', { name: 'Allevia Clinic' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+}
+
 test('the product menu works from the keyboard', async ({ page }) => {
   await page.goto('/');
   const button = page.getByRole('button', { name: 'Products' });
