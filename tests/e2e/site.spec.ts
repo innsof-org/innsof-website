@@ -198,12 +198,43 @@ test('the product menu works from the keyboard', async ({ page }) => {
   await expect(button).toBeFocused();
 });
 
+for (const [path, name] of [
+  ['/services/mobile-apps', 'Services'],
+  ['/about', 'Company'],
+  ['/solutions/inventory-management', 'Products'],
+] as const) {
+  test(`the header marks ${name} on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const current = page.locator('.main-nav > [aria-current]');
+    await expect(current).toHaveText([name]);
+    // Its own line is enough: no second underline under the mouse.
+    await current.hover();
+    await expect(current).toHaveCSS('text-decoration-line', 'none');
+  });
+}
+
+test('the product menu links to every product and solution, fits, and is accessible', async ({ page }) => {
+  await page.goto('/products/lims');
+  await page.getByRole('button', { name: 'Products' }).click();
+  await expect(page.locator('#mega a[href^="/products/"]')).toHaveCount(9);
+  await expect(page.locator('#mega a[href^="/solutions/"]')).toHaveCount(4);
+  await expect(page.locator('#mega [aria-current]')).toHaveAttribute('href', '/products/lims');
+  for (const width of [1024, 1199, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 768 });
+    const cut = await page.locator('#mega').evaluate((menu) => menu.scrollHeight - menu.clientHeight);
+    expect(cut, `cut at ${width}px`).toBeLessThanOrEqual(0);
+  }
+  const { violations } = await new AxeBuilder({ page }).include('.site-header').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});
+
 test('the phone menu opens, closes and changes language', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/products/medcare');
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await expect(menu).toBeVisible();
+  await expect(menu.locator('a[href^="/products/"]')).toHaveCount(9);
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await page.getByRole('button', { name: 'Open menu' }).click();

@@ -5,6 +5,8 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { TokenScreen } from '@/components/product-screens/medcare';
+import { ExpiryScreen } from '@/components/product-screens/pharma';
 import { isLive, site } from '@/config/site';
 import { routing } from '@/i18n/routing';
 import '@/styles/globals.css';
@@ -46,7 +48,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           <a className="skip" href="#main">
             {t('skip')}
           </a>
-          <Header />
+          <Header screens={{ pharma: <ExpiryScreen />, medcare: <TokenScreen /> }} />
           <main id="main">{children}</main>
           <Footer />
         </NextIntlClientProvider>

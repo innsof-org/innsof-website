@@ -90,7 +90,7 @@ main > .is-following {
 .tile-azure {
   background: var(--color-azure-deep);
 }
-:is(.tile-blue, .tile-azure) :is(.tile-head h2, .tile-head h3, .tile-head > span) {
+:is(.tile-blue, .tile-azure) :is(.tile-head h2, .tile-head h3, .tile-head b, .tile-head > span) {
   color: var(--color-primary-foreground);
 }
 :is(.tile-blue, .tile-azure) .tile-head img {
@@ -898,9 +898,6 @@ footer li a {
 [dir="rtl"] .panel-screen .screen {
   border-radius: 0 var(--radius-window) 0 0;
 }
-[dir="rtl"] .field {
-  transform: scaleX(-1);
-}
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover {
     background: var(--color-primary-hover);
@@ -918,12 +915,19 @@ footer li a {
   .client-arrows button:hover {
     background: var(--color-muted-strong);
   }
+  .menu-row:hover {
+    background: var(--color-muted);
+  }
+  .menu-row:hover > img {
+    background: var(--color-background);
+  }
   .client-logos button:hover {
     border-color: var(--color-blue);
   }
-  :is(.page-links, footer, .offices) a:hover,
-  .main-nav > a:hover,
-  .mega a:hover b,
+  /* The current link already has its own line. */
+  :is(.page-links a, .main-nav > a):not([aria-current]):hover,
+  :is(footer, .offices) a:hover,
+  .mega-foot a:hover,
   .article-cards a:hover :is(h2, h3),
   .tile > a:hover :is(h2, h3),
   .services h3 a:hover,

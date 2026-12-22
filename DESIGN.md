@@ -117,13 +117,13 @@ Shared states unless a row says otherwise:
 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
-White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it.
+White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
 
 ### MegaMenu
-Opens on click, Enter or Space. Full width, white, `shadow-window`. Three columns: **Healthcare ERP**, **Business suite**, **Solutions**. Item: 36px product icon, name, one grey line, min height 60px. Escape closes and returns focus; outside click closes.
+Opens on click, Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
-Full-screen white sheet. Rows 52px. Products (open, with icons) and Solutions fold; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
+Full-screen white sheet. Its bar copies the header: logo, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
 
 ### Footer
 White, because the logo's tagline is dark. Logo on columns 1-3, then four groups of links, 44px high. © line below.

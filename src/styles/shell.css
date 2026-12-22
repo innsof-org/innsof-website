@@ -169,43 +169,143 @@ b {
   color: var(--color-foreground);
   cursor: pointer;
 }
+/* The line under the page you are on, as in SectionLinks. */
+.main-nav > [aria-current] {
+  position: relative;
+  color: var(--color-blue);
+}
+.main-nav > [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc((var(--header-height) - 100%) / -2);
+  height: 2px;
+  background: var(--color-blue);
+}
+.main-nav > button[aria-expanded="true"] .icon {
+  transform: scaleY(-1);
+}
 .mega {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
+  max-height: calc(100svh - var(--header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block-start: 1px solid var(--color-border);
   background: var(--color-background);
-  padding-block: var(--space-xl);
   box-shadow: var(--shadow-window);
   clip-path: inset(0 0 -100px 0);
 }
-.mega .page-container {
+.mega-products {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 4fr)) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+  gap: var(--gap-columns);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+.mega-healthcare .mega-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
 }
 .group-title {
   color: var(--color-muted-foreground);
   font-size: var(--text-body);
-  margin-block-end: var(--space-xs);
+  margin-block-end: var(--space-sm);
 }
-.mega a {
+:is(.mega, .sheet) .tile > a {
+  padding: var(--space-md);
+}
+:is(.mega, .sheet) .tile-head {
+  gap: var(--space-sm);
+}
+:is(.mega, .sheet) .tile-head b {
+  font-size: var(--text-name);
+  line-height: 1.25;
+}
+/* At least 176px, and always down to the bottom edge, whichever tile has the longer text. */
+.mega .tile-screen {
+  position: relative;
+  flex: 1 0 176px;
+  height: auto;
+}
+.mega .tile-screen .screen {
+  position: absolute;
+  inset: 0 0 auto var(--space-md);
+  width: auto;
+}
+:is(.mega, .sheet) .tile > a[aria-current] b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+/* The hover colour reaches past the words, so they still line up with the group title. */
+.menu-row {
   display: flex;
   gap: var(--space-sm);
   align-items: center;
-  min-height: 60px;
+  min-height: 64px;
+  margin-inline: calc(var(--space-xs) * -1);
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius-button);
   text-decoration: none;
 }
-.mega a > span {
+.menu-row > span {
   display: grid;
 }
-:is(.mega, .sheet) a > img {
+.menu-row > img {
   flex: none;
   padding: var(--space-3xs);
   border-radius: var(--radius-part);
   background: var(--color-muted);
 }
-.mega a span span {
+.menu-row-text {
   color: var(--color-muted-foreground);
+}
+:is(.mega, .sheet)
+  :is(.menu-row[aria-current] b, .mega-foot [aria-current], nav > [aria-current], details > [aria-current]) {
+  color: var(--color-blue);
+}
+.mega-foot {
+  background: var(--color-muted);
+}
+.mega-foot .page-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs) var(--space-xl);
+}
+.mega-foot .group-title {
+  margin: 0;
+}
+.mega-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-xl);
+  margin-inline-end: auto;
+}
+.mega-foot a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.mega-foot b {
+  white-space: nowrap;
+}
+/* Too narrow for pictures and descriptions: names only. */
+@media (width < 75rem) {
+  .mega .tile-screen,
+  .mega .menu-row-text {
+    display: none;
+  }
+  .mega .tile-head {
+    display: grid;
+  }
+  .mega-foot ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
 }
 .sheet {
   position: fixed;
@@ -227,16 +327,27 @@ b {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: var(--space-md) var(--gutter) 0;
+  padding: 0 var(--gutter);
+}
+/* Same height and places as the page header, so the logo and the button stay put when it opens. */
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  border-block-end: 1px solid var(--color-border);
+  margin-block-end: var(--space-xs);
 }
 .sheet .sheet-close {
   display: grid;
-  align-self: flex-end;
 }
 .sheet nav {
   flex: 1;
 }
-.sheet nav :is(a, button, summary) {
+.sheet nav > a,
+.sheet summary {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -257,10 +368,30 @@ b {
 .sheet summary::-webkit-details-marker {
   display: none;
 }
-.sheet nav details a {
+.sheet details > a {
+  display: flex;
+  align-items: center;
   min-height: 44px;
   font-weight: 500;
-  font-size: var(--text-body);
+  text-decoration: none;
+}
+.sheet-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xs) var(--gap-columns);
+  padding-block-end: var(--space-xs);
+}
+.sheet .tile {
+  margin-block-end: var(--space-xs);
+}
+.sheet .tile-head {
+  display: grid;
+}
+.sheet .menu-row {
+  min-height: 48px;
+}
+.sheet .menu-row-text {
+  display: none;
 }
 details:not([open]) > summary .icon-open,
 details[open] > summary .icon-closed {
