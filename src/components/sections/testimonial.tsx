@@ -1,21 +1,23 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { type Client, canQuote } from '@/content/clients';
 
-type Quote = { client: string; product: string; text: string };
+type TestimonialProps = { client: Client; id?: string; children?: ReactNode };
 
-/** Real client words only, shown in the language they were given in. */
-export function Testimonial({ quote, id, children }: { quote: Quote; id?: string; children?: ReactNode }) {
+/** Real client words only, shown in the language they were given in. Hidden if the client may not be quoted. */
+export function Testimonial({ client, id, children }: TestimonialProps) {
   const t = useTranslations('testimonial');
+  if (!canQuote(client)) return null;
   return (
     <section className="testimonial" id={id}>
       <div className="page-container">
         <figure>
           <blockquote lang="en" dir="ltr">
-            “{quote.text}”
+            “{client.text}”
           </blockquote>
           <figcaption>
-            <b>{quote.client}</b>
-            <span>{t('uses', { product: quote.product })}</span>
+            <b>{client.name}</b>
+            <span>{t('uses', { product: client.product })}</span>
           </figcaption>
         </figure>
         {children}

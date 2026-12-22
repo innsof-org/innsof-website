@@ -1,0 +1,50 @@
+import { isLive } from '@/config/site';
+
+/**
+ * Client words from the old site (docs/content), cut to whole sentences and otherwise unchanged.
+ * Set `approved` to true once the client has agreed to be named and quoted. Until then the quote shows
+ * only before launch, and never on the live site.
+ */
+export type Client = { name: string; product: string; href: string; text: string; approved: boolean };
+
+export const clients = {
+  rafHealthcare: {
+    name: 'Raf Healthcare',
+    product: 'Pharma',
+    href: '/products/pharma',
+    text: 'Since we have multiple outlets and distribution channels, we were finding it a bit difficult to manage it efficiently. All this changed once we implemented Innsof Pharma.',
+    approved: false,
+  },
+  allevia: {
+    name: 'Allevia Clinic',
+    product: 'Medcare',
+    href: '/products/medcare',
+    text: 'It has helped us in reducing the wait time for patients and advance the queue smoothly, both for doctor consultations, and for sample collection.',
+    approved: false,
+  },
+  oxotronix: {
+    name: 'Oxotronix',
+    product: 'ERP',
+    href: '/products',
+    text: 'It helps us to manage our stock better, track orders and deliveries, and helps us keep our customers happy. It has definitely helped us work faster and saved duplication of work.',
+    approved: false,
+  },
+  wellcare: {
+    name: 'Wellcare Pharmacy Qatar',
+    product: 'Pharma',
+    href: '/products/pharma',
+    text: 'They listened to what we wanted, what our goals were, and what our problems were, and then they showed us how they would resolve our pain points.',
+    approved: false,
+  },
+  rafPharmacy: {
+    name: 'Raf Pharmacy',
+    product: 'Pharma',
+    href: '/products/pharma',
+    text: 'The Innsof team was very accommodating of our requirements and we have been able to ensure accurate order capturing and timely delivery of medicines thanks to the software.',
+    approved: false,
+  },
+} satisfies Record<string, Client>;
+
+export const canQuote = (client: Client) => client.approved || !isLive;
+
+export const quotedClients = Object.values(clients).filter(canQuote);

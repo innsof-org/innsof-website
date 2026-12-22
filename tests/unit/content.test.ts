@@ -1,6 +1,7 @@
-import { statSync } from 'node:fs';
-import { describe, expect, test } from 'vitest';
+import { readFileSync, statSync } from 'node:fs';
+import { describe, expect, test, vi } from 'vitest';
 import { oldSiteRedirects } from '@/config/redirects';
+import { type Client, canQuote, clients } from '@/content/clients';
 import { offices } from '@/content/company';
 import { productPages } from '@/content/product-pages';
 import { products, solutions } from '@/content/products';
@@ -28,6 +29,24 @@ describe('content', () => {
 
   test('phone numbers are in international format', () => {
     for (const { phone } of offices) expect(phone).toMatch(/^\+\d[\d ]{8,}$/);
+  });
+
+  test('client quotes are at most 45 words and match the words on the old site', () => {
+    const source = readFileSync('docs/content/01-core-pages.md', 'utf8');
+    for (const { name, text } of Object.values<Client>(clients)) {
+      expect(text.split(' ').length, name).toBeLessThanOrEqual(45);
+      expect(source, name).toContain(text);
+    }
+  });
+
+  test('the live site quotes only clients who agreed', async () => {
+    vi.stubEnv('SITE_LIVE', 'true');
+    vi.resetModules();
+    const live = await import('@/content/clients');
+    expect(live.canQuote({ ...clients.allevia, approved: false })).toBe(false);
+    expect(live.canQuote({ ...clients.allevia, approved: true })).toBe(true);
+    vi.unstubAllEnvs();
+    expect(canQuote({ ...clients.allevia, approved: false })).toBe(true);
   });
 
   test('brochure sizes match the files', () => {

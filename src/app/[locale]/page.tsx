@@ -11,7 +11,8 @@ import { Stats } from '@/components/sections/stats';
 import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
 import { articles } from '@/content/articles';
-import { pharmaModules, pharmaQuote } from '@/content/home';
+import { clients } from '@/content/clients';
+import { pharmaModules } from '@/content/home';
 import { services } from '@/content/services';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
@@ -55,7 +56,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
       <StackedModules title={t('modules')} modules={pharmaModules} />
 
-      <Testimonial quote={pharmaQuote}>
+      <Testimonial client={clients.rafHealthcare}>
         <Stats />
       </Testimonial>
 

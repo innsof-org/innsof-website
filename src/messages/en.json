@@ -19,6 +19,7 @@
   },
   "footer": {
     "about": "About",
+    "customers": "Customers",
     "resources": "Resources",
     "careers": "Careers",
     "contact": "Contact"
@@ -216,5 +217,10 @@
     "title": "A clinic visit in Medcare",
     "lead": "Follow one patient from online booking to the pharmacy counter.",
     "steps": "One visit, five steps"
+  },
+  "customers": {
+    "metaTitle": "Innsof customers",
+    "title": "What our clients say",
+    "lead": "How they work with Innsof, in their own words."
   }
 }

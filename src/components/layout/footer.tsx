@@ -1,9 +1,18 @@
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { quotedClients } from '@/content/clients';
 import { socialLinks } from '@/content/company';
 import { productGroups, solutions } from '@/content/products';
 import { Link } from '@/i18n/routing';
+
+const companyPages = [
+  'about',
+  ...(quotedClients.length ? (['customers'] as const) : []),
+  'resources',
+  'careers',
+  'contact',
+] as const;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -40,7 +49,7 @@ export function Footer() {
           ))}
         </Group>
         <Group title={t('nav.company')}>
-          {(['about', 'resources', 'careers', 'contact'] as const).map((page) => (
+          {companyPages.map((page) => (
             <li key={page}>
               <Link href={`/${page}`}>{t(`footer.${page}`)}</Link>
             </li>

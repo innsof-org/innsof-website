@@ -159,7 +159,7 @@ Medcare's five steps: Patient portal, Reception and billing, OP consultation, La
 `details` rows with 1px lines, plus that becomes minus, more than one can be open, first open on load. Heading on 1-4, rows on 5-12.
 
 ### Testimonial
-Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. Two stats may stand at the far end in `blue`. Empty: hide the section.
+Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. A client who has not agreed to be quoted (`approved` in `src/content/clients.ts`) never shows on the live site. Two stats may stand at the far end in `blue`. Empty: hide the section.
 
 ### ArticleCard
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
@@ -208,7 +208,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 | Team | h1, leadership with bios, team grid (4 across, 2 at 390), closing call |
 | Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
 | Industries (phase 2) | Product recipe |
-| Customers | h1, testimonials as full-width rows, closing call |
+| Customers | text-only hero, one ruled row per client (name and product link on 1-4, quote at `h3-l` size on 5-12), closing call |
 | Blog index | h1, ArticleCards 3 across, 12 per page with numbered links |
 | Resources | text-only hero, brochures as ruled rows (name, PDF, size, language, "Download"), the visit and the YouTube video as the same rows on `muted`, closing call. Videos open on YouTube; nothing is embedded |
 | Medcare video | text-only hero with both actions, the visit as five steps with screens, closing call. The old recording is not shown (plan.md section 8). A new one goes above the steps, which become its transcript. Printed QR codes lead here: keep the address |

@@ -6,7 +6,8 @@ import { Faq } from '@/components/sections/faq';
 import { ProductHero } from '@/components/sections/product-hero';
 import { Testimonial } from '@/components/sections/testimonial';
 import { VisitSteps } from '@/components/sections/visit-steps';
-import { financeModule, medcareFaqs, medcareQuote, privacyModule, visitSteps } from '@/content/medcare';
+import { canQuote, clients } from '@/content/clients';
+import { financeModule, medcareFaqs, privacyModule, visitSteps } from '@/content/medcare';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -30,7 +31,12 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
 
   return (
     <>
-      <ProductHero title={t('title')} lead={t('lead')} screen="labOrders" hasClients />
+      <ProductHero
+        title={t('title')}
+        lead={t('lead')}
+        screen="labOrders"
+        hasClients={canQuote(clients.allevia)}
+      />
 
       <section id="overview">
         <div className="page-container">
@@ -76,7 +82,7 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
         </div>
       </section>
 
-      <Testimonial quote={medcareQuote} id="clients" />
+      <Testimonial client={clients.allevia} id="clients" />
 
       <Faq title={t('faqTitle')} faqs={medcareFaqs} />
 

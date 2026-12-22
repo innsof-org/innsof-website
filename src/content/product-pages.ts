@@ -1,4 +1,5 @@
 import type { ScreenId } from '@/components/product-screens/library';
+import { type Client, clients } from './clients';
 import type { Localized } from './types';
 
 /**
@@ -13,8 +14,8 @@ export type ProductPage = {
   screensTitle: Localized;
   modules: { title: Localized; text: Localized; screen: ScreenId }[];
   more: { title: Localized; text: Localized }[];
-  /** Only a quote about this product. */
-  quote?: { client: string; product: string; text: string };
+  /** Only a client whose words are about this product. */
+  client?: Client;
   faqs: { question: Localized; answer: Localized }[];
 };
 
@@ -90,11 +91,7 @@ export const productPages: Record<string, ProductPage> = {
         ),
       },
     ],
-    quote: {
-      client: 'Raf Healthcare',
-      product: 'Pharma',
-      text: 'Since we have multiple outlets and distribution channels, we were finding it a bit difficult to manage it efficiently. All this changed once we implemented Innsof Pharma.',
-    },
+    client: clients.rafHealthcare,
     faqs: [
       {
         question: t('Does my pharmacy need an ERP?', 'هل تحتاج صيدليتي إلى نظام ERP؟'),
@@ -569,11 +566,7 @@ export const productPages: Record<string, ProductPage> = {
         ),
       },
     ],
-    quote: {
-      client: 'Oxotronix',
-      product: 'ERP',
-      text: 'It helps us to manage our stock better, track orders and deliveries, and helps us keep our customers happy. It has definitely helped us work faster and saved duplication of work.',
-    },
+    client: clients.oxotronix,
     faqs: [
       {
         question: t('I have 20 employees. Is it worth it?', 'لدي 20 موظفًا. هل يستحق الأمر؟'),

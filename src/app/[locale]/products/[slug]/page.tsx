@@ -7,6 +7,7 @@ import { ProductHero } from '@/components/sections/product-hero';
 import { StackedModules } from '@/components/sections/stacked-modules';
 import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
+import { canQuote } from '@/content/clients';
 import { productPages } from '@/content/product-pages';
 import { products } from '@/content/products';
 import type { Locale } from '@/i18n/routing';
@@ -49,11 +50,11 @@ export default async function ProductPage({ params }: Props) {
         title={page.title[locale]}
         lead={page.lead[locale]}
         screen={page.heroScreen}
-        hasClients={!!page.quote}
+        hasClients={!!page.client && canQuote(page.client)}
       />
       <StackedModules id="overview" title={page.screensTitle[locale]} modules={page.modules} />
       <TextRows id="modules" title={t('more', { product: name })} rows={page.more} />
-      {page.quote && <Testimonial quote={page.quote} id="clients" />}
+      {page.client && <Testimonial client={page.client} id="clients" />}
       <Faq title={t('faqTitle', { product: name })} faqs={page.faqs} />
       <Closing />
     </>

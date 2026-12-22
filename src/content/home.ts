@@ -35,9 +35,3 @@ export const pharmaModules: (TextItem & { screen: ScreenId })[] = [
     },
   },
 ];
-
-export const pharmaQuote = {
-  client: 'Raf Healthcare',
-  product: 'Pharma',
-  text: 'Since we have multiple outlets and distribution channels, we were finding it a bit difficult to manage it efficiently. All this changed once we implemented Innsof Pharma.',
-};

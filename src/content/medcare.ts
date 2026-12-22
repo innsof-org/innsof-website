@@ -78,12 +78,6 @@ export const privacyModule = {
   ],
 };
 
-export const medcareQuote = {
-  client: 'Allevia Clinic',
-  product: 'Medcare',
-  text: 'It has helped us in reducing the wait time for patients and advance the queue smoothly, both for doctor consultations, and for sample collection.',
-};
-
 export const medcareFaqs: { question: Localized; answer: Localized }[] = [
   {
     question: { en: 'What is ERP in healthcare?', ar: 'ما هو نظام ERP في الرعاية الصحية؟' },

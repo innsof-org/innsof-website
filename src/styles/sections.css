@@ -295,6 +295,29 @@ main > .section-night {
   letter-spacing: -0.04em;
   color: var(--color-blue);
 }
+/* customers */
+main > .clients {
+  padding-block-start: 0;
+}
+.clients li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-md) var(--gap-columns);
+  padding-block: var(--space-2xl);
+  border-block-start: 1px solid var(--color-border);
+}
+.clients h2 {
+  margin-block-end: var(--space-xs);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.clients blockquote {
+  margin: 0;
+  font: 500 var(--text-h3-l) / 1.3 var(--font-sans);
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
 /* services, articles */
 main > .services {
   background: var(--color-muted);
@@ -801,6 +824,7 @@ footer li a {
   .hero > .page-container,
   .split,
   .services .page-container,
+  .clients li,
   .testimonial .page-container,
   .faq .page-container,
   .modules,

@@ -9,6 +9,7 @@ const more = [
     (slug) => `/services/${slug}`,
   ),
   '/about',
+  '/customers',
   '/blog',
   '/blog/cloud-erp-benefits',
   '/resources',
