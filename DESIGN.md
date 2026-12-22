@@ -6,13 +6,13 @@ Sources: `plan.md`, `docs/content/`, old `wwwroot` logo. Copy marked **TO CONFIR
 Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear, match it. Earlier systems are in `docs/design-preview-v3/DESIGN.v3.md`, `docs/design-preview-v4/DESIGN.v4.md` and `docs/design-preview-v5/DESIGN.v5.md`.
 
 **Idea:** a medicine added in the clinic appears on the pharmacy bill, and visitors can do it themselves in the first screen.
-**Look:** white pages, navy ink, large sharp product screens. The logo's blues, cyan and orange meet in one field of curves, arranged like its orb: blue at the start, a cyan sweep, orange at the end.
+**Look:** white pages, navy ink, large sharp product screens. The logo's blue and orange run as fine threads behind the screens at the top of a page, and its two blues close it.
 **Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere.
 
 ## 1. Principles
 
 1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
-2. **Gather the colour.** Do: use the brand colours once at the top (threads on Home, the colour field on Medcare) and a darker field at the close. Don't: tint headings, icons or sections with it.
+2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and a dark blue field at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
 4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Don't: use glass, glows, device frames or browser bars.
 5. **Let people try it.** Do: make a screen respond when that explains the product. Don't: play anything without the visitor.
@@ -34,14 +34,14 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 | `blue` / `blue-soft` | `#1B449C` / `#E3EDFF` | Pharma, active items in screens, focus ring / marked row |
 | `azure` | `#0180C5` | Medcare token numbers, large only |
 | `azure-deep` / `azure-soft` | `#006BA6` / `#DBF3FF` | Medcare tile, chips and text / their tint |
-| `cyan` | `#00AEEF` | the logo's lettering; colour field only, never text or behind white text |
+| `cyan` | `#00AEEF` | the logo's lettering only; not used on pages |
 | `night` / `night-2` | `#06122C` / `#0E2043` | the dark section, offices / its panels |
 | `night-foreground` / `night-muted` | `#F1F6FA` / `#A5BAD1` | text on dark |
 | `night-border` | `#283C62` | lines on dark |
-| `field-orange` / `field-amber` | `#F15A26` / `#FAA21C` | colour field; `field-orange` also on Business suite icons |
+| `field-orange` / `field-amber` | `#F15A26` / `#FAA21C` | `field-orange`: threads and Business suite icons. `field-amber`: not used now |
 | `destructive` / `success` | `#A32A20` / `#106C3E` | form messages; status in screens |
 
-**Colour field:** overlapping circle arcs in the logo's own colours. Each arc blends within one family, blue to azure or amber to orange; blue and orange meet only at an edge, because blending them turns grey. No text sits on the hero field except a `night` label. The closing field uses only `blue` and `azure-deep`, so white text is readable. No purple or magenta anywhere.
+**Colour field:** overlapping circle arcs in `blue` and `azure-deep`, only behind the closing section, where white text is readable on them. The threads keep blue and orange apart, because blending them turns grey. No purple or magenta anywhere.
 Only Pharma and Medcare have a colour of their own. The other seven are told apart by name and letter; icon colour shows only the group.
 
 ### Contrast (computed; ratios are rounded down)
@@ -96,7 +96,7 @@ Only Pharma and Medcare have a colour of their own. The other seven are told apa
 - **Grid:** 12 columns, 32px gap (24px between product tiles, 16px below 640). Tracks use `minmax(0, 1fr)`.
 - **Breakpoints:** 1024 desktop nav and stacking panels, 960 two columns, 768 tiles side by side.
 - **Radius:** tiles and panels 16px, screens 12px, buttons 10px, parts inside screens 6px.
-- **Shadow:** one, `shadow-window`, only on a screen that sits on the colour field. Elsewhere a screen gets a 1px line or bleeds off its tile.
+- **Shadow:** one, `shadow-window`, only on a screen that sits on the threads. Elsewhere a screen gets a 1px line or bleeds off its tile.
 
 ## 5. Components
 
@@ -137,16 +137,16 @@ The main building block: a live HTML version of a real Innsof screen.
 - Never let a column be cut in half. Rows may run off the bottom of a tile.
 
 ### ColourField
-SVG arcs behind the Medcare hero and the close (section 2). `aria-hidden`. Mirrored in Arabic.
+SVG arcs behind the close (section 2). `aria-hidden`. Mirrored in Arabic.
 
-### HeroThreads (Home)
-Fine threads on the white page behind the whole Home hero, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
+### HeroThreads (every hero with product screens)
+Fine threads on the white page behind the whole hero on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
 
 ### Hero
-- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on HeroThreads (Home) or the ColourField, cut by the fold. All text and actions visible at 1280x800.
+- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on HeroThreads, cut by the fold. All text and actions visible at 1280x800.
 - **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
 - **Product:** one screen, 1120px wide, centred. Page links (Overview, Modules, Clients, Questions) follow it.
-- **Other pages:** h1 and one sentence, no field.
+- **Other pages:** h1 and one sentence, no threads.
 - The h1 has at most 7 words.
 
 ### ProductTile

@@ -21,7 +21,8 @@ test('every "Request a demo" button leads to the form', async ({ page }) => {
   const links = page.getByRole('link', { name: 'اطلب عرضًا توضيحيًا' });
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', '/ar/demo');
   await links.first().click();
-  await expect(page).toHaveURL('/ar/demo');
+  // Often the first test to run, while the server and every browser are still starting.
+  await expect(page).toHaveURL('/ar/demo', { timeout: 15_000 });
 });
 
 test('a demo request goes through both steps and is emailed', async ({ page }) => {

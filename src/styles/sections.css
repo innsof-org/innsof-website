@@ -635,12 +635,6 @@ main > .closing {
   font-size: var(--text-display);
   max-width: 12ch;
 }
-.is-closing :is(.stop-orange, .stop-blue) {
-  stop-color: var(--color-blue);
-}
-.is-closing :is(.stop-amber, .stop-cyan, .stop-azure) {
-  stop-color: var(--color-azure-deep);
-}
 .closing .button-primary {
   background: var(--color-background);
   border-color: var(--color-background);
@@ -722,7 +716,7 @@ footer li a {
   font-size: var(--text-screen);
   color: var(--color-muted-foreground);
 }
-/* medcare */
+/* heroes with product screens */
 .hero-screen {
   max-width: 1120px;
   margin-inline: auto;

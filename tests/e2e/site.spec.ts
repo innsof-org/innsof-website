@@ -136,6 +136,14 @@ test('the keyboard moves the carousel, the record and the phone menu at once', a
   expect(await page.locator('.sheet').evaluate((menu) => menu.getAnimations().length)).toBe(0);
 });
 
+for (const path of ['/', '/ar/products/pharma', '/solutions/inventory-management', '/services/mobile-apps']) {
+  test(`the hero on ${path} has threads behind its screens`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.hero .hero-threads canvas')).toHaveCount(1);
+    await expect(page.locator('.hero .field')).toHaveCount(0);
+  });
+}
+
 test('buttons do not shrink with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/contact');

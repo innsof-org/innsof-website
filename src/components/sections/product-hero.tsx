@@ -4,7 +4,7 @@ import { ScreenHero } from './screen-hero';
 
 type ProductHeroProps = { title: string; lead: string; screen: ScreenId; hasClients: boolean };
 
-/** Title and actions, one product screen on the colour field, then links to the sections below. */
+/** Title and actions, one product screen on the threads, then links to the sections below. */
 export function ProductHero({ title, lead, screen, hasClients }: ProductHeroProps) {
   const t = useTranslations('product');
   return (

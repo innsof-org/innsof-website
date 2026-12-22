@@ -262,7 +262,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Design principles**
 1. **Lead with the software.** Product screens carry the pages. No stock photos, device frames or browser frames. The bright yellow benefits band goes.
-2. **The logo's colours, gathered in one place.** The full colour field appears once at the top, with a blue version at the close. Orange buttons mean "Request a demo" only. Pharma is deep blue and Medcare a lighter blue; the other products have no colour of their own.
+2. **The logo's colours, gathered in one place.** Threads in blue and orange run behind the screens at the top, with a blue field at the close. Orange buttons mean "Request a demo" only. Pharma is deep blue and Medcare a lighter blue; the other products have no colour of their own.
 3. **Let visitors try it.** On Home, adding a medicine in Medcare adds it to the Pharma bill and updates the total.
 4. **Only real proof.** Real quotes matched to the right product, and confirmed numbers only. No count-ups.
 5. **One clear conversion path.** "Request a demo" is the primary CTA in the header, heroes and closing section. "Talk to sales" (WhatsApp click-to-chat) is secondary.
@@ -271,7 +271,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Key components** (specified in `DESIGN.md` section 5)
 - Mega menu, with products grouped into "Healthcare ERP" (Pharma, Medcare, EMR, LIMS, RIS) and "Business suite" (HRMS, Financials, POS, E-commerce), plus Solutions
-- Hero with the colour field and product screens; on Home the two screens work together
+- Hero with the threads and product screens; on Home the two screens work together
 - Product screens built as live HTML, so they stay sharp and adapt to phones
 - Tiles for all nine products
 - Stacked module panels on a dark section

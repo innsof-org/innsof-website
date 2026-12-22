@@ -303,7 +303,7 @@ body:has(dialog[open]) {
     }
   }
 }
-/* the colour field */
+/* the colour field of the closing section, and the threads of the heroes */
 .field {
   position: absolute;
   inset: 0;
@@ -338,16 +338,10 @@ body:has(dialog[open]) {
   stop-color: var(--color-blue);
 }
 .stop-azure {
-  stop-color: var(--color-azure);
+  stop-color: var(--color-azure-deep);
 }
-.stop-cyan {
-  stop-color: var(--color-cyan);
-}
-.stop-orange {
-  stop-color: var(--color-field-orange);
-}
-.stop-amber {
-  stop-color: var(--color-field-amber);
+.field-base {
+  fill: var(--color-azure-deep);
 }
 /* hero */
 main > .hero {

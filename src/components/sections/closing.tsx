@@ -8,7 +8,7 @@ export function Closing() {
   return (
     <section className="closing">
       <div className="closing-field">
-        <ColourField id="closing" closing />
+        <ColourField />
         <div className="page-container">
           <div className="split">
             <h2>{t('title')}</h2>
