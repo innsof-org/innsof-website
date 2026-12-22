@@ -212,7 +212,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 | Blog index | h1, ArticleCards 3 across, 12 per page with numbered links |
 | Resources | text-only hero, brochures as ruled rows (name, PDF, size, language, "Download"), the visit and the YouTube video as the same rows on `muted`, closing call. Videos open on YouTube; nothing is embedded |
 | Medcare video | text-only hero with both actions, the visit as five steps with screens, closing call. The old recording is not shown (plan.md section 8). A new one goes above the steps, which become its transcript. Printed QR codes lead here: keep the address |
-| Privacy, Terms | h1, updated date, contents list, 68ch text |
+| Privacy, Terms | h1, lead, updated date, contents list on 1-4, 68ch text on 5-12. A draft says so in `destructive`, marks each gap on `blue-soft`, and never shows on the live site |
 | 404 and error | what happened, link to products, "Talk to sales" |
 | `/ar/...` | same recipes under §9 rules |
 

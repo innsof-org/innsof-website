@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { quotedClients } from '@/content/clients';
 import { socialLinks } from '@/content/company';
+import { publishedPolicies } from '@/content/policies';
 import { productGroups, solutions } from '@/content/products';
 import { Link } from '@/i18n/routing';
 
@@ -62,7 +63,14 @@ export function Footer() {
             </li>
           ))}
         </Group>
-        <p className="legal">© {new Date().getFullYear()} Innsof Pvt Ltd</p>
+        <div className="legal">
+          <p>© {new Date().getFullYear()} Innsof Pvt Ltd</p>
+          {publishedPolicies.map((name) => (
+            <Link key={name} href={`/${name}`}>
+              {t(`policy.${name}`)}
+            </Link>
+          ))}
+        </div>
       </div>
     </footer>
   );

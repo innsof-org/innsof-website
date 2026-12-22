@@ -219,6 +219,9 @@ main > .form-page {
     opacity: 1;
   }
 }
+.form-privacy {
+  margin-block-start: var(--space-md);
+}
 /* careers */
 :is(.form-page, .link-rows).is-muted {
   background: var(--color-muted);

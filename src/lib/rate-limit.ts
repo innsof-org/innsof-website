@@ -11,7 +11,10 @@ export function isLimited(visitor: string, now = Date.now()) {
   const recent = (visits.get(visitor) ?? []).filter((time) => now - time < windowMs);
   if (recent.length >= limit) return true;
   visits.delete(visitor);
-  visits.set(visitor, [...recent, now]);
+  const times = [...recent, now];
+  visits.set(visitor, times);
+  // The privacy policy says that the address is forgotten after ten minutes.
+  setTimeout(() => visits.get(visitor) === times && visits.delete(visitor), windowMs).unref();
   const oldest = visits.keys().next().value;
   if (visits.size > maxVisitors && oldest) visits.delete(oldest);
   return false;

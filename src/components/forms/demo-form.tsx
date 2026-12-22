@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { choices } from '@/content/enquiry';
 import { FormStatus, HiddenFields, MessageField, SelectField, Sent, SubmitButton, TextField } from './fields';
 import { useEnquiry } from './use-enquiry';
@@ -11,7 +11,7 @@ const firstStep = ['business', 'products', 'branches'] as const;
 const inSecondStep = () => new URLSearchParams(location.search).get('step') === '2';
 
 /** Two steps. The second is in the address, so the browser's Back button returns to the first. */
-export function DemoForm() {
+export function DemoForm({ note }: { note: ReactNode }) {
   const t = useTranslations('form');
   const locale = useLocale();
   const { state, errors, pending, check, submit, formProps } = useEnquiry('demo');
@@ -121,6 +121,7 @@ export function DemoForm() {
             {t('back')}
           </button>
         </div>
+        {note}
       </div>
     </form>
   );

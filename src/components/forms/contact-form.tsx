@@ -1,11 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { choices } from '@/content/enquiry';
 import { FormStatus, HiddenFields, MessageField, SelectField, Sent, SubmitButton, TextField } from './fields';
 import { useEnquiry } from './use-enquiry';
 
-export function ContactForm() {
+export function ContactForm({ note }: { note: ReactNode }) {
   const t = useTranslations('form');
   const { state, errors, pending, submit, formProps } = useEnquiry('contact');
   const field = { state, errors };
@@ -32,6 +33,7 @@ export function ContactForm() {
       <HiddenFields kind="contact" />
       <FormStatus state={state} />
       <SubmitButton pending={pending}>{t('send')}</SubmitButton>
+      {note}
     </form>
   );
 }

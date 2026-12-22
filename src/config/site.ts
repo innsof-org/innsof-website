@@ -16,6 +16,4 @@ export const showStats = site.statsConfirmed || !isLive;
 /** Pages in plan.md that are not built yet. Remove each prefix as its page is added. */
 export const plannedPaths = [
   'about', // for /about/team
-  'privacy',
-  'terms',
 ];

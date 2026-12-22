@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApplyForm } from '@/components/forms/apply-form';
+import { PrivacyNote } from '@/components/forms/privacy-note';
 import { JobFacts } from '@/components/sections/job-facts';
 import { Offices } from '@/components/sections/offices';
 import { jobs } from '@/content/jobs';
@@ -57,7 +58,7 @@ export default async function CareersPage({ params }: Props) {
             <h2>{t('sendCv')}</h2>
             <p className="lead">{t('sendCvText')}</p>
           </div>
-          <ApplyForm job="general" />
+          <ApplyForm job="general" note={<PrivacyNote />} />
         </div>
       </section>
       <section className="closing">

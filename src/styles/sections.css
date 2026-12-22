@@ -455,6 +455,39 @@ main > .blog {
 .article-body :is(p, li) {
   line-height: 1.7;
 }
+/* privacy and terms */
+.policy-draft {
+  margin-block-start: var(--space-lg);
+  font-weight: 600;
+  color: var(--color-destructive);
+}
+.policy-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  margin-block-start: var(--space-2xl);
+}
+.policy nav a {
+  display: block;
+  padding-block: var(--space-xs);
+}
+.policy .article-body {
+  margin-inline: 0;
+}
+.policy section {
+  padding: 0;
+  scroll-margin-block-start: 96px;
+}
+.policy section h2 {
+  margin-block-start: 0;
+}
+.policy section > * + * {
+  margin-block-start: var(--space-md);
+}
+.policy mark {
+  background: var(--color-blue-soft);
+  color: var(--color-blue);
+}
 /* questions */
 .faq .page-container {
   display: grid;
@@ -580,6 +613,10 @@ footer li a {
   text-decoration: none;
 }
 .legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-lg);
   grid-column: 1 / -1;
   font-size: var(--text-screen);
   color: var(--color-muted-foreground);
@@ -825,6 +862,7 @@ footer li a {
   .split,
   .services .page-container,
   .clients li,
+  .policy-columns,
   .testimonial .page-container,
   .faq .page-container,
   .modules,

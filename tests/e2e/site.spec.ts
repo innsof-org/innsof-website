@@ -18,6 +18,8 @@ const more = [
   '/careers/sql-developer',
   '/contact',
   '/demo',
+  '/privacy',
+  '/terms',
 ];
 const pages = ['/', '/products', ...slugs.map((slug) => `/products/${slug}`), ...more].flatMap((path) => [
   path,

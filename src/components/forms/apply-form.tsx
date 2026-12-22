@@ -1,11 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { CvField, FormStatus, HiddenFields, MessageField, Sent, SubmitButton, TextField } from './fields';
 import { useEnquiry } from './use-enquiry';
 
 /** `job` is a slug from `jobs`, or "general" when the person isn't applying for a listed role. */
-export function ApplyForm({ job }: { job: string }) {
+export function ApplyForm({ job, note }: { job: string; note: ReactNode }) {
   const t = useTranslations('form');
   const { state, errors, pending, submit, formProps } = useEnquiry('application');
   const field = { state, errors };
@@ -33,6 +34,7 @@ export function ApplyForm({ job }: { job: string }) {
       <HiddenFields kind="application" />
       <FormStatus state={state} />
       <SubmitButton pending={pending}>{t('applySend')}</SubmitButton>
+      {note}
     </form>
   );
 }

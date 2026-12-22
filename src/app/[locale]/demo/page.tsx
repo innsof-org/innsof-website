@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DemoForm } from '@/components/forms/demo-form';
+import { PrivacyNote } from '@/components/forms/privacy-note';
 import { ProductScreen } from '@/components/product-screens/library';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
@@ -23,7 +24,7 @@ export default async function DemoPage({ params }: Props) {
           <h1>{t('title')}</h1>
           <p className="lead">{t('lead')}</p>
         </div>
-        <DemoForm />
+        <DemoForm note={<PrivacyNote />} />
         <div className="form-screen" inert>
           <ProductScreen id="till" />
         </div>

@@ -3,6 +3,7 @@ import { site } from '@/config/site';
 import { articles } from '@/content/articles';
 import { quotedClients } from '@/content/clients';
 import { jobs } from '@/content/jobs';
+import { publishedPolicies } from '@/content/policies';
 import { products, solutions } from '@/content/products';
 import { services } from '@/content/services';
 import { getPathname, routing } from '@/i18n/routing';
@@ -25,6 +26,7 @@ const paths = [
   ...jobs.map(({ slug }) => `/careers/${slug}`),
   '/contact',
   '/demo',
+  ...publishedPolicies.map((name) => `/${name}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

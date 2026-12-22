@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SalesLink } from '@/components/actions';
 import { ContactForm } from '@/components/forms/contact-form';
+import { PrivacyNote } from '@/components/forms/privacy-note';
 import { Offices } from '@/components/sections/offices';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/routing';
@@ -44,7 +45,7 @@ export default async function ContactPage({ params }: Props) {
               </li>
             </ul>
           </aside>
-          <ContactForm />
+          <ContactForm note={<PrivacyNote />} />
         </div>
       </section>
       <section className="closing">

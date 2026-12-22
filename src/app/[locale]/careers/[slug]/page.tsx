@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApplyForm } from '@/components/forms/apply-form';
+import { PrivacyNote } from '@/components/forms/privacy-note';
 import { JobFacts } from '@/components/sections/job-facts';
 import { jobs } from '@/content/jobs';
 import { Link, type Locale } from '@/i18n/routing';
@@ -47,7 +48,7 @@ export default async function JobPage({ params }: Props) {
         {job.isOpen ? (
           <div className="form-main">
             <h2>{t('apply')}</h2>
-            <ApplyForm job={job.slug} />
+            <ApplyForm job={job.slug} note={<PrivacyNote />} />
           </div>
         ) : (
           <p className="form-main lead">{t('closedText')}</p>

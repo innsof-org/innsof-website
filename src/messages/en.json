@@ -170,7 +170,8 @@
     "removeCv": "Remove",
     "applySend": "Send application",
     "applySent": "We have your application",
-    "applySentText": "We’ll reply to the email address you gave."
+    "applySentText": "We’ll reply to the email address you gave.",
+    "privacy": "Read how we use your details (opens a new tab)"
   },
   "careers": {
     "metaTitle": "Careers at Innsof",
@@ -222,5 +223,12 @@
     "metaTitle": "Innsof customers",
     "title": "What our clients say",
     "lead": "How they work with Innsof, in their own words."
+  },
+  "policy": {
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "updated": "Updated {date}",
+    "draft": "Draft for legal review. Not in force.",
+    "inEnglish": "This page is in English only for now."
   }
 }

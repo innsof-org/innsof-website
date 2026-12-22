@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { oldSiteRedirects } from '@/config/redirects';
 import { type Client, canQuote, clients } from '@/content/clients';
 import { offices } from '@/content/company';
+import { policies } from '@/content/policies';
 import { productPages } from '@/content/product-pages';
 import { products, solutions } from '@/content/products';
 import { brochures } from '@/content/resources';
@@ -47,6 +48,16 @@ describe('content', () => {
     expect(live.canQuote({ ...clients.allevia, approved: true })).toBe(true);
     vi.unstubAllEnvs();
     expect(canQuote({ ...clients.allevia, approved: false })).toBe(true);
+  });
+
+  test('an approved policy has nothing left to confirm, and drafts stay off the live site', async () => {
+    for (const policy of Object.values(policies))
+      if (policy.approved) expect(JSON.stringify(policy)).not.toContain('TO CONFIRM');
+    vi.stubEnv('SITE_LIVE', 'true');
+    vi.resetModules();
+    const live = await import('@/content/policies');
+    vi.unstubAllEnvs();
+    for (const name of live.publishedPolicies) expect(policies[name].approved).toBe(true);
   });
 
   test('brochure sizes match the files', () => {
