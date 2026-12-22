@@ -282,7 +282,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Status (22 December 2026)**
 - The design is approved, and the Next.js build has started.
-- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page and all nine product pages, in both languages. Until launch, search engines are blocked and planned pages say "This page is being built".
+- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, and About, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
 - Not built: all other pages, forms, CMS and database. The CMS and hosting wait for decisions 1 and 2. shadcn/ui and Motion will be added with the first form or gesture that needs them.
 - Not designed as previews: all other pages. `DESIGN.md` section 6 has a recipe for each.
 - Needed before launch: the product team's check of the redrawn screens (or real captures), a screen for low-stock alerts, a native speaker's review of the Arabic, and the open decisions below.

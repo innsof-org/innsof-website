@@ -36,34 +36,6 @@ export const pharmaModules: (TextItem & { screen: ScreenId })[] = [
   },
 ];
 
-export const services: TextItem[] = [
-  {
-    title: { en: 'ERP consulting', ar: 'استشارات أنظمة ERP' },
-    text: {
-      en: 'Find the root cause of a business problem, then design and implement the software for it.',
-      ar: 'نحدد أصل المشكلة، ثم نصمم البرنامج المناسب وننفذه.',
-    },
-  },
-  {
-    title: { en: 'Web applications', ar: 'تطبيقات الويب' },
-    text: {
-      en: 'Web apps built around the way your business works.',
-      ar: 'تطبيقات ويب مبنية على طريقة عملك.',
-    },
-  },
-  {
-    title: { en: 'Mobile apps', ar: 'تطبيقات الجوال' },
-    text: {
-      en: 'Patient information and orders from a phone or tablet.',
-      ar: 'معلومات المرضى والطلبات من الهاتف أو الجهاز اللوحي.',
-    },
-  },
-  {
-    title: { en: 'Data and analytics', ar: 'البيانات والتحليلات' },
-    text: { en: 'Know what to order, when, and in what quantity.', ar: 'اعرف ماذا تطلب ومتى وبأي كمية.' },
-  },
-];
-
 /** Articles are in English only, as first published. */
 export const latestArticles = [
   {

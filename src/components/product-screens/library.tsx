@@ -13,6 +13,19 @@ import { CartScreen, TillScreen } from './till';
 const check = (on: boolean) => <i className={on ? 'screen-check is-on' : 'screen-check'} />;
 const active = { tone: 'done', text: 'Active' } as const;
 
+const assetMenu = ['Purchase', 'Asset Transfer', 'Asset Sales', 'Asset Disposal'];
+const stockMenu = ['Stock Request', 'Stock Transfer', 'Stock Receipt', 'Stock PhysicalCount'];
+const financeMenu = ['Journal Voucher', 'Payment', 'Receipt', 'Cheque Handling'];
+const buyingMenu = ['Dashboard', 'Transaction', 'Reports'];
+
+const assetColumns: Column[] = [
+  { label: 'Asset ID' },
+  { label: 'Trans Date', from: 'sm' },
+  { label: 'Busunit', from: 'md' },
+  { label: 'Site', from: 'lg' },
+  { label: 'Status' },
+];
+
 const accessColumns: Column[] = [
   { label: 'Role Name' },
   { label: 'View' },
@@ -51,6 +64,354 @@ export const screens = {
         ['Cough syrup 100 ml', '1,710.00', 120],
         ['Paracetamol 500 mg tab 24’s', '1,228.50', 210],
         ['Famotidine 20 mg tab 30’s', '990.00', 55],
+      ]}
+    />
+  ),
+
+  // Solutions
+  assetTransfers: () => (
+    <TableScreen
+      name="Asset"
+      menu={assetMenu}
+      active="Asset Transfer"
+      label="Innsof asset transfers"
+      title="Asset Transfer"
+      action="Create New"
+      stats={[
+        ['Total', 13],
+        ['New', 1, 'new'],
+        ['Completed', 11, 'done'],
+        ['Cancelled', 1],
+      ]}
+      columns={[
+        { label: 'Asset ID' },
+        { label: 'Trans Date', from: 'sm' },
+        { label: 'From Busunit', from: 'md' },
+        { label: 'From Site', from: 'lg' },
+        { label: 'Status' },
+      ]}
+      rows={[
+        ['AT-01012', '02/03/2027', 'Branch 1', 'Branch 1', { tone: 'new', text: 'new' }],
+        ['AT-01011', '01/03/2027', 'Branch 2', 'Branch 2', { tone: 'cancelled', text: 'cancelled' }],
+        ['AT-01010', '27/02/2027', 'Main store', 'Main store', { tone: 'done', text: 'done' }],
+        ['AT-01009', '24/02/2027', 'Branch 1', 'Branch 1', { tone: 'done', text: 'done' }],
+        ['AT-01008', '20/02/2027', 'Main store', 'Main store', { tone: 'done', text: 'done' }],
+      ]}
+    />
+  ),
+  assetPurchase: () => (
+    <TableScreen
+      name="Asset"
+      menu={assetMenu}
+      active="Purchase"
+      label="Innsof asset purchase"
+      title="Purchase"
+      action="Create New"
+      fields={[
+        ['Busunit', 'Main store'],
+        ['Site', 'Main store'],
+        ['Date', '02/03/2027'],
+        ['Supplier Inv Amt', '13,440'],
+      ]}
+      columns={[
+        { label: 'Asset Class', from: 'md' },
+        { label: 'Description', wrap: true },
+        { label: 'Qty', numeric: true },
+        { label: 'Price', numeric: true, from: 'sm' },
+        { label: 'Total', numeric: true },
+      ]}
+      rows={[
+        ['COMP', 'Desktop computer', 4, '2,000', '8,000'],
+        ['COMP', 'Barcode scanner', 5, '560', '2,800'],
+        ['COMP', 'Label printer', 2, '680', '1,360'],
+        ['COMP', 'UPS 1 kVA', 1, '1,280', '1,280'],
+      ]}
+    />
+  ),
+  assetSales: () => (
+    <TableScreen
+      name="Asset"
+      menu={assetMenu}
+      active="Asset Sales"
+      label="Innsof asset sales"
+      title="Asset Sales"
+      action="Create New"
+      stats={[
+        ['Total', 8],
+        ['New', 2, 'new'],
+        ['Completed', 6, 'done'],
+        ['Cancelled', 0],
+      ]}
+      columns={assetColumns}
+      rows={[
+        ['00001008', '26/02/2027', 'Main store', 'Main store', { tone: 'new', text: 'new' }],
+        ['00001007', '19/02/2027', 'Main store', 'Main store', { tone: 'done', text: 'done' }],
+        ['00001006', '08/02/2027', 'Branch 2', 'Branch 2', { tone: 'new', text: 'new' }],
+        ['00001005', '30/01/2027', 'Branch 1', 'Branch 1', { tone: 'done', text: 'done' }],
+      ]}
+    />
+  ),
+  assetDisposal: () => (
+    <TableScreen
+      name="Asset"
+      menu={assetMenu}
+      active="Asset Disposal"
+      label="Innsof asset disposal"
+      title="Asset Disposal"
+      action="Create New"
+      stats={[
+        ['Total', 5],
+        ['New', 1, 'new'],
+        ['Completed', 4, 'done'],
+        ['Cancelled', 0],
+      ]}
+      columns={assetColumns}
+      rows={[
+        ['00001012', '25/02/2027', 'Main store', 'Main store', { tone: 'new', text: 'new' }],
+        ['00001011', '16/02/2027', 'Branch 1', 'Branch 1', { tone: 'done', text: 'done' }],
+        ['00001010', '03/02/2027', 'Main store', 'Main store', { tone: 'done', text: 'done' }],
+        ['00001009', '21/01/2027', 'Branch 2', 'Branch 2', { tone: 'done', text: 'done' }],
+      ]}
+    />
+  ),
+  stockTransfers: () => (
+    <TableScreen
+      name="Inventory"
+      menu={stockMenu}
+      active="Stock Transfer"
+      label="Innsof stock transfers"
+      title="Stock Transfer"
+      action="Create New"
+      stats={[
+        ['Total', 48],
+        ['New', 6, 'new'],
+        ['Completed', 40, 'done'],
+        ['Cancelled', 2],
+      ]}
+      columns={[
+        { label: 'Transfer ID' },
+        { label: 'Trans Date', from: 'md' },
+        { label: 'From Busunit', from: 'sm' },
+        { label: 'To Busunit', from: 'sm' },
+        { label: 'Status' },
+      ]}
+      rows={[
+        ['ST-02634', '02/03/2027', 'Main store', 'Branch 1', { tone: 'new', text: 'new' }],
+        ['ST-02633', '02/03/2027', 'Main store', 'Branch 2', { tone: 'done', text: 'done' }],
+        ['ST-02632', '01/03/2027', 'Branch 2', 'Branch 1', { tone: 'done', text: 'delivered' }],
+        ['ST-02631', '01/03/2027', 'Main store', 'Branch 1', { tone: 'done', text: 'delivered' }],
+        ['ST-02630', '28/02/2027', 'Branch 1', 'Main store', { tone: 'done', text: 'delivered' }],
+      ]}
+    />
+  ),
+  stockRequest: () => (
+    <TableScreen
+      name="Inventory"
+      menu={stockMenu}
+      active="Stock Request"
+      label="Innsof stock request"
+      title="Stock Request"
+      action="Create New"
+      fields={[
+        ['Busunit', 'Branch 1'],
+        ['To Busunit', 'Main store'],
+        ['Date', '02/03/2027'],
+        ['Type', 'Urgent'],
+      ]}
+      columns={[
+        { label: 'Item', wrap: true },
+        { label: 'Unit', from: 'sm' },
+        { label: 'Qty', numeric: true },
+      ]}
+      rows={[
+        ['Paracetamol 500 mg tab 24’s', 'PKT24', 10],
+        ['Vitamin C 1 g tab 10’s', 'PKT10', 5],
+        ['Saline nasal spray 30 ml', 'EACH', 6],
+        ['Famotidine 20 mg tab 30’s', 'PKT30', 2],
+      ]}
+    />
+  ),
+  stockCount: () => (
+    <TableScreen
+      name="Inventory"
+      menu={stockMenu}
+      active="Stock PhysicalCount"
+      label="Innsof stock physical count"
+      title="Stock Physical Count"
+      action="Create New"
+      fields={[
+        ['Busunit', 'Main store'],
+        ['Site', 'Main store'],
+        ['Date', '02/03/2027'],
+        ['Shelf', 'General'],
+      ]}
+      columns={[
+        { label: 'Item', wrap: true },
+        { label: 'Batch', from: 'lg' },
+        { label: 'Current Qty', numeric: true, from: 'sm' },
+        { label: 'Count Qty', numeric: true, from: 'sm' },
+        { label: 'Difference', numeric: true },
+      ]}
+      rows={[
+        ['Famotidine 20 mg tab 30’s', '5175', 12, 12, 0],
+        ['Clobetasol ointment 25 g', '153K', 2, 1, 1],
+        ['Paracetamol 500 mg tab 24’s', 'BT1', 19, 19, 0],
+        ['Carbamazepine 400 mg tab 30’s', 'TCPY6', 4, 4, 0],
+      ]}
+    />
+  ),
+  chartOfAccounts: () => (
+    <TableScreen
+      name="Finance"
+      label="Innsof chart of accounts"
+      title="Chart of accounts"
+      action="New Account"
+      segments={['Asset', 'Liabilities']}
+      columns={[
+        { label: 'Account' },
+        { label: 'Description', wrap: true },
+        { label: 'Account Type', from: 'sm' },
+      ]}
+      rows={[
+        ['10102001', 'Buildings', 'Asset'],
+        ['10103001', 'Furniture and Fixture', 'Asset'],
+        ['10104001', 'Computer and Equipment', 'Asset'],
+        ['10105001', 'Electronic Machines', 'Asset'],
+        ['10106001', 'Motor Vehicles', 'Asset'],
+      ]}
+    />
+  ),
+  paymentVoucher: () => (
+    <TableScreen
+      name="Finance"
+      menu={financeMenu}
+      active="Payment"
+      label="Innsof payment voucher"
+      title="Payment Voucher"
+      action="Create New"
+      segments={['Cash', 'Cheque', 'Bank']}
+      columns={[
+        { label: 'Account', wrap: true },
+        { label: 'Comments', wrap: true, from: 'md' },
+        { label: 'Debit', numeric: true },
+        { label: 'Credit', numeric: true },
+      ]}
+      rows={[
+        ['Maintenance, main store', 'Maintenance for February', '500', '0'],
+        ['Maintenance, Branch 1', 'Maintenance for February', '300', '0'],
+        ['Maintenance, Branch 2', 'Maintenance for February', '300', '0'],
+        ['Cash', 'Paid to contractor', '0', '1,100'],
+      ]}
+    />
+  ),
+  cheques: () => (
+    <TableScreen
+      name="Finance"
+      menu={financeMenu}
+      active="Cheque Handling"
+      label="Innsof cheque handling"
+      title="Cheque Handling"
+      action="Create New"
+      fields={[
+        ['PDC Type', 'PDC Issued'],
+        ['Cheque Action', 'Clearing'],
+        ['From Date', '01/02/2027'],
+        ['To Date', '02/03/2027'],
+      ]}
+      columns={[
+        { label: 'Cheque No' },
+        { label: 'PDC Account', wrap: true, from: 'md' },
+        { label: 'Cheque Date', from: 'sm' },
+        { label: 'Cheque Amt', numeric: true },
+      ]}
+      rows={[
+        ['1001015', 'PD Cheques Issued', '01/03/2027', '3,705'],
+        ['1001014', 'PD Cheques Issued', '25/02/2027', '1,250'],
+        ['1001013', 'PD Cheques Issued', '18/02/2027', '2,400'],
+        ['1001012', 'PD Cheques Issued', '09/02/2027', '980'],
+      ]}
+    />
+  ),
+  purchaseRequest: () => (
+    <TableScreen
+      name="Procurement"
+      menu={buyingMenu}
+      active="Transaction"
+      label="Innsof purchase request"
+      title="Purchase Request"
+      action="Create New"
+      fields={[
+        ['Busunit', 'Branch 1'],
+        ['Site', 'Branch 1'],
+        ['Date', '01/03/2027'],
+      ]}
+      columns={[
+        { label: 'Item', wrap: true },
+        { label: 'Unit', from: 'sm' },
+        { label: 'Qty', numeric: true },
+      ]}
+      rows={[
+        ['Sunscreen lotion 50 g', 'EACH', 12],
+        ['Hair repair shampoo 400 ml', 'EACH', 6],
+        ['Hand sanitiser 500 ml', 'EACH', 24],
+        ['Digital thermometer', 'EACH', 10],
+      ]}
+    />
+  ),
+  quotation: () => (
+    <TableScreen
+      name="Procurement"
+      menu={buyingMenu}
+      active="Transaction"
+      label="Innsof request for quotation"
+      title="Request For Quote"
+      action="Save As Draft"
+      fields={[
+        ['Busunit', 'Main store'],
+        ['Reference No', '2'],
+        ['Date', '01/03/2027'],
+      ]}
+      columns={[
+        { label: 'Item', wrap: true },
+        { label: 'Unit', from: 'md' },
+        { label: 'Qty', numeric: true },
+        { label: 'Price', numeric: true, from: 'sm' },
+        { label: 'Total', numeric: true },
+      ]}
+      rows={[
+        ['Sunscreen lotion 50 g', 'EACH', 12, '31.00', '372.00'],
+        ['Hair repair shampoo 400 ml', 'EACH', 6, '22.50', '135.00'],
+        ['Hand sanitiser 500 ml', 'EACH', 24, '9.00', '216.00'],
+        ['Digital thermometer', 'EACH', 10, '14.00', '140.00'],
+      ]}
+    />
+  ),
+  purchaseReceipt: () => (
+    <TableScreen
+      name="Procurement"
+      menu={buyingMenu}
+      active="Transaction"
+      label="Innsof purchase receipt"
+      title="Purchase Receipt"
+      action="Create New"
+      fields={[
+        ['Busunit', 'Main store'],
+        ['Site', 'Main store'],
+        ['Date', '02/03/2027'],
+        ['Supplier Inv Amt', '863.00'],
+      ]}
+      columns={[
+        { label: 'Item', wrap: true },
+        { label: 'Batch', from: 'lg' },
+        { label: 'Expiry', from: 'md' },
+        { label: 'Qty', numeric: true },
+        { label: 'Total', numeric: true },
+      ]}
+      rows={[
+        ['Sunscreen lotion 50 g', 'SL204', '31/10/2028', 12, '372.00'],
+        ['Hair repair shampoo 400 ml', 'HR118', '30/06/2028', 6, '135.00'],
+        ['Hand sanitiser 500 ml', 'HS077', '31/12/2028', 24, '216.00'],
+        ['Digital thermometer', 'DT310', '', 10, '140.00'],
       ]}
     />
   ),
@@ -579,7 +940,7 @@ export const screens = {
       columns={[
         { label: 'Product', wrap: true },
         { label: 'Price', numeric: true },
-        { label: '', from: 'xs' },
+        { label: '', from: 'sm' },
       ]}
       rows={[
         ['Sunscreen lotion 50 g', 'QAR 48.00', { tone: 'new', text: 'Move to Cart' }],

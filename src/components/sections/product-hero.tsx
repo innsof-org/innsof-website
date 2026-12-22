@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { Actions } from '@/components/actions';
-import { ProductScreen, type ScreenId } from '@/components/product-screens/library';
-import { ColourField } from './colour-field';
+import type { ScreenId } from '@/components/product-screens/library';
+import { ScreenHero } from './screen-hero';
 
 type ProductHeroProps = { title: string; lead: string; screen: ScreenId; hasClients: boolean };
 
@@ -10,23 +9,7 @@ export function ProductHero({ title, lead, screen, hasClients }: ProductHeroProp
   const t = useTranslations('product');
   return (
     <>
-      <section className="hero">
-        <div className="page-container">
-          <h1>{title}</h1>
-          <div className="ht">
-            <p className="lead">{lead}</p>
-            <Actions />
-          </div>
-        </div>
-        <div className="hero-scene med">
-          <ColourField id="hero" />
-          <div className="page-container">
-            <div className="hero-screen" inert>
-              <ProductScreen id={screen} />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScreenHero title={title} lead={lead} screens={[screen]} />
       <nav className="page-links" aria-label={t('onThisPage')}>
         <div className="page-container">
           <a href="#overview">{t('overview')}</a>

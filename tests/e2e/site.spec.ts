@@ -2,7 +2,15 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const slugs = ['medcare', 'pharma', 'emr', 'lims', 'ris', 'hrms', 'financials', 'pos', 'ecommerce'];
-const pages = ['/', '/products', ...slugs.map((slug) => `/products/${slug}`)].flatMap((path) => [
+const more = [
+  ...['asset', 'finance', 'inventory', 'procurement'].map((name) => `/solutions/${name}-management`),
+  '/services',
+  ...['erp-consulting', 'web-applications', 'mobile-apps', 'data-analytics'].map(
+    (slug) => `/services/${slug}`,
+  ),
+  '/about',
+];
+const pages = ['/', '/products', ...slugs.map((slug) => `/products/${slug}`), ...more].flatMap((path) => [
   path,
   `/ar${path === '/' ? '' : path}`,
 ]);
@@ -108,7 +116,12 @@ test('old addresses go to their new pages', async ({ request }) => {
 });
 
 test('unknown addresses return 404', async ({ request }) => {
-  for (const path of ['/no-such-page', '/products/no-such-product', '/ar/products/no-such-product']) {
+  for (const path of [
+    '/no-such-page',
+    '/products/no-such-product',
+    '/solutions/no-such-solution',
+    '/ar/services/no-such-service',
+  ]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

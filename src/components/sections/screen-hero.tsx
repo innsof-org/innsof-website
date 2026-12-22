@@ -1,0 +1,32 @@
+import { Actions } from '@/components/actions';
+import { ProductScreen, type ScreenId } from '@/components/product-screens/library';
+import { ColourField } from './colour-field';
+
+type ScreenHeroProps = { title: string; lead: string; screens?: ScreenId[] };
+
+/** Title and actions, then one screen on the colour field, or several at phone size. No screens: text only. */
+export function ScreenHero({ title, lead, screens = [] }: ScreenHeroProps) {
+  return (
+    <section className={screens.length > 0 ? 'hero' : 'hero is-text'}>
+      <div className="page-container">
+        <h1>{title}</h1>
+        <div className="ht">
+          <p className="lead">{lead}</p>
+          <Actions />
+        </div>
+      </div>
+      {screens.length > 0 && (
+        <div className="hero-scene med">
+          <ColourField id="hero" />
+          <div className="page-container">
+            <div className={screens.length > 1 ? 'hero-screen is-phones' : 'hero-screen'} inert>
+              {screens.map((screen) => (
+                <ProductScreen key={screen} id={screen} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

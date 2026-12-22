@@ -189,9 +189,9 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 **Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or three to four StackedModules on `night`, 3 more modules (Medcare: on `night`; others: ruled rows on `muted`, like Services on Home), 4 Testimonial if it is about this product, 5 FAQ, 6 Closing with Offices. Titles, screens and questions live in `src/content/product-pages.ts`.
 
-**Solution:** 1 Hero with one screen, 2 features (2 across), 3 products that include it as tiles, 4 Closing.
+**Solution:** 1 Hero with one screen, 2 three StackedModules on `night`, 3 features (2 across, a 1px line above each), 4 products that include it as small tiles, 5 Closing.
 
-**Service:** 1 Hero, 2 what we do (2 across), 3 related solutions, 4 Testimonial if matched, 5 Closing. Overview page: hero then four rows linking to each service.
+**Service:** 1 Hero with one screen of an Innsof product as an example (Mobile apps: three at phone size, two on tablets, one on phones), 2 what we do (2 across), 3 related solutions as small tiles, 4 Testimonial if matched, 5 Closing. Overview page: text-only hero, four rows linking to each service, the four solutions as tiles, Closing.
 
 **Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 two related posts, 6 Closing.
 
@@ -204,7 +204,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 **Other page types in plan.md §3**
 | Page | Sections |
 |---|---|
-| About | hero, who we are, vision and mission, five values as rows, leadership, offices, closing call |
+| About | text-only hero, vision and mission on `night`, who we are with the two stats, five values as rows, leadership with photos, closing call with offices |
 | Team | h1, leadership with bios, team grid (4 across, 2 at 390), closing call |
 | Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
 | Industries (phase 2) | Product recipe |

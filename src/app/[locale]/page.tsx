@@ -7,10 +7,11 @@ import { ColourField } from '@/components/sections/colour-field';
 import { PlayableRecord } from '@/components/sections/playable-record';
 import { ProductTiles } from '@/components/sections/product-tiles';
 import { StackedModules } from '@/components/sections/stacked-modules';
+import { Stats } from '@/components/sections/stats';
 import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
-import { showStats } from '@/config/site';
-import { latestArticles, pharmaModules, pharmaQuote, services } from '@/content/home';
+import { latestArticles, pharmaModules, pharmaQuote } from '@/content/home';
+import { services } from '@/content/services';
 import { Link, type Locale } from '@/i18n/routing';
 import { formatDate } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
@@ -55,25 +56,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <StackedModules title={t('modules')} modules={pharmaModules} />
 
       <Testimonial quote={pharmaQuote}>
-        {showStats && (
-          <ul className="proof">
-            <li>
-              <b>
-                <bdi dir="ltr">20+</bdi>
-              </b>
-              <span>{t('years')}</span>
-            </li>
-            <li>
-              <b>
-                <bdi dir="ltr">1000+</bdi>
-              </b>
-              <span>{t('users')}</span>
-            </li>
-          </ul>
-        )}
+        <Stats />
       </Testimonial>
 
-      <TextRows title={t('services')} rows={services} />
+      <TextRows
+        title={t('services')}
+        rows={services.map((service) => ({ ...service, href: `/services/${service.slug}` }))}
+      />
 
       <section className="articles">
         <div className="page-container">

@@ -40,9 +40,7 @@
     "products": "Nine products, one record",
     "modules": "What Pharma handles every day",
     "services": "Consulting, web, mobile and data services",
-    "articles": "Latest articles",
-    "years": "years of experience",
-    "users": "users"
+    "articles": "Latest articles"
   },
   "medcare": {
     "metaTitle": "Innsof Medcare: clinic software for every department",
@@ -81,5 +79,34 @@
     "metaDescription": "Nine connected products for pharmacies, clinics, laboratories, radiology centres and shops.",
     "title": "Nine products, one record",
     "lead": "Start with the product your team needs. Add others later, and they share the same data."
+  },
+  "stats": {
+    "years": "years of experience",
+    "users": "users"
+  },
+  "solution": {
+    "features": "{name}, in detail",
+    "products": "Products that include it"
+  },
+  "services": {
+    "metaTitle": "ERP consulting, web, mobile and data services | Innsof",
+    "title": "Software services for growing businesses",
+    "lead": "Get help with an ERP, or have us build the web app, mobile app or reports you need.",
+    "rows": "What we can do for you",
+    "solutions": "Solutions we already offer",
+    "work": "What we do",
+    "related": "Related solutions"
+  },
+  "about": {
+    "metaTitle": "About Innsof: software for healthcare teams",
+    "title": "We build software for healthcare teams",
+    "lead": "Innsof makes connected business software for pharmacies, clinics, laboratories and radiology centres.",
+    "vision": "Our vision",
+    "mission": "Our mission",
+    "who": "Who we are",
+    "whoText": "Innsof started in Qatar and now works across the Gulf and India. We build web and mobile applications that connect the daily work of a healthcare business, from the front desk to the accounts.",
+    "teamText": "Our team knows both the business and the technology. That helps us understand what your customers need, and deliver the right solution on time.",
+    "values": "Our values",
+    "leadership": "Leadership"
   }
 }

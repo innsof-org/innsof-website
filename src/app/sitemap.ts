@@ -1,10 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/config/site';
-import { products } from '@/content/products';
+import { products, solutions } from '@/content/products';
+import { services } from '@/content/services';
 import { getPathname, routing } from '@/i18n/routing';
 
 /** Add each page here when it is built. */
-const paths = ['/', '/products', ...products.map((product) => `/products/${product.slug}`)];
+const paths = [
+  '/',
+  '/products',
+  ...products.map(({ slug }) => `/products/${slug}`),
+  ...solutions.map(({ slug }) => `/solutions/${slug}`),
+  '/services',
+  ...services.map(({ slug }) => `/services/${slug}`),
+  '/about',
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const address = (path: string, locale: (typeof routing.locales)[number]) =>
