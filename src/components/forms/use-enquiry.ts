@@ -13,7 +13,7 @@ import { sendEnquiry } from '@/actions/enquiry';
 import { type EnquiryKind, type EnquiryState, idle, readForm } from '@/lib/enquiry';
 
 /**
- * State for the demo and contact forms. Without JavaScript the form posts to the server and
+ * State for every form. Without JavaScript the form posts to the server and
  * `posted` holds the answer. With it, `submit` checks first, then sends without leaving the page.
  */
 export function useEnquiry(kind: EnquiryKind) {
@@ -37,12 +37,16 @@ export function useEnquiry(kind: EnquiryKind) {
 
   const read = () => readForm(kind, new FormData(form.current ?? undefined));
 
+  const focusFirst = (wrong: string[]) => {
+    const first = form.current?.elements.namedItem(wrong[0] ?? '');
+    if (first instanceof HTMLElement) first.focus();
+  };
+
   /** Shows what is wrong in these fields and moves to the first one. True when all are right. */
   const check = (names?: readonly string[]) => {
     const wrong = read().errors.filter((name) => !names || names.includes(name));
     setFound(wrong);
-    const first = form.current?.elements.namedItem(wrong[0] ?? '');
-    if (first instanceof HTMLElement) first.focus();
+    focusFirst(wrong);
     return wrong.length === 0;
   };
 
@@ -52,6 +56,7 @@ export function useEnquiry(kind: EnquiryKind) {
       const result = await sendEnquiry(idle, data).catch((): EnquiryState => ({ ...idle, status: 'failed' }));
       setAnswer(result);
       setFound(result.errors);
+      focusFirst(result.errors);
     });
   };
 
@@ -61,7 +66,7 @@ export function useEnquiry(kind: EnquiryKind) {
   };
 
   /** After a first try, a field is checked again when the person leaves it. */
-  const recheck = (event: FocusEvent<HTMLFormElement>) => {
+  const recheck = (event: FocusEvent<HTMLFormElement> | FormEvent<HTMLFormElement>) => {
     const name = (event.target as unknown as HTMLInputElement).name;
     if (!found || !name) return;
     const isWrong = read().errors.includes(name);
@@ -79,7 +84,11 @@ export function useEnquiry(kind: EnquiryKind) {
       action: formAction,
       noValidate: true,
       onBlur: recheck,
-      onChange: () => setDirty(true),
+      onChange: (event: FormEvent<HTMLFormElement>) => {
+        setDirty(true);
+        // A file is chosen in a system window, so there is no later moment when the person leaves the field.
+        if ((event.target as unknown as HTMLInputElement).type === 'file') recheck(event);
+      },
     },
   };
 }

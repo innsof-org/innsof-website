@@ -88,6 +88,50 @@ test('a contact message is sent as plain text', async ({ page }) => {
   expect(sent.html).toBeUndefined();
 });
 
+const pdf = (bytes = 100) => Buffer.concat([Buffer.from('%PDF-1.7\n'), Buffer.alloc(bytes)]);
+
+test('an application is sent with its CV', async ({ page }) => {
+  const email = `apply-${Date.now()}@example.com`;
+  await page.goto('/careers');
+  await page.getByRole('link', { name: 'SQL Developer' }).click();
+  await expect(page).toHaveURL('/careers/sql-developer');
+  await page.getByLabel('Name', { exact: true }).fill('Test: Person');
+  await page.getByLabel('Mobile').fill('+91 00000 00000');
+  await page.getByLabel('Email').fill(email);
+  await page.getByRole('button', { name: 'Send application' }).click();
+  await expect(page.getByLabel('CV', { exact: true })).toBeFocused();
+  const cv = page.getByLabel('CV', { exact: true });
+  await cv.setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await expect(page.getByText('Add a PDF or DOCX')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await expect(page.getByText('photo.png')).toBeHidden();
+  await cv.setInputFiles({ name: 'big.pdf', mimeType: 'application/pdf', buffer: pdf(5.1 * 1024 ** 2) });
+  await expect(page.getByText('Add a PDF or DOCX')).toBeVisible();
+  // Close to the limit, so this also proves that the server accepts large requests.
+  await cv.setInputFiles({ name: '../../my cv.PDF', mimeType: '', buffer: pdf(4.9 * 1024 ** 2) });
+  await expect(page.getByText('Add a PDF or DOCX')).toBeHidden();
+  await page.getByRole('button', { name: 'Send application' }).click();
+  await expect(page.getByRole('heading', { name: 'We have your application' })).toBeFocused();
+  const [sent] = await received(page, email);
+  expect(sent.to).toEqual(['jobs@example.com']);
+  expect(sent.text).toContain('Role: SQL Developer');
+  expect(sent.attachments[0].filename).toBe('CV Test Person.pdf');
+  expect(Buffer.from(sent.attachments[0].content, 'base64').length).toBe(pdf(4.9 * 1024 ** 2).length);
+});
+
+test('a program renamed to .pdf is refused by the server', async ({ page }) => {
+  await page.goto('/careers');
+  await page.getByLabel('Name', { exact: true }).fill('Test Person');
+  await page.getByLabel('Mobile').fill('+91 00000 00000');
+  await page.getByLabel('Email').fill('renamed@example.com');
+  await page
+    .getByLabel('CV', { exact: true })
+    .setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('MZ program') });
+  await page.getByRole('button', { name: 'Send application' }).click();
+  await expect(page.getByText('Add a PDF or DOCX')).toBeVisible();
+  expect(await received(page, 'renamed@example.com')).toEqual([]);
+});
+
 test('when the email service fails, the form says so and keeps what was typed', async ({ page }) => {
   await page.goto('/contact');
   await fillContact(page, 'refused@example.com');
@@ -120,6 +164,20 @@ test('programs that fill in the hidden field send nothing', async ({ page }) => 
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+
+  test('an application can be sent', async ({ page }) => {
+    const email = `plain-cv-${Date.now()}@example.com`;
+    await page.goto('/careers/flutter-developer');
+    await page.getByLabel('Name', { exact: true }).fill('Test Person');
+    await page.getByLabel('Mobile').fill('+91 00000 00000');
+    await page.getByLabel('Email').fill(email);
+    await page
+      .getByLabel('CV', { exact: true })
+      .setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: pdf() });
+    await page.getByRole('button', { name: 'Send application' }).click();
+    await expect(page.getByRole('heading', { name: 'We have your application' })).toBeVisible();
+    expect((await received(page, email))[0].attachments).toHaveLength(1);
+  });
 
   test('the demo form shows both steps, keeps input after an error, and sends', async ({ page }) => {
     const email = `plain-${Date.now()}@example.com`;

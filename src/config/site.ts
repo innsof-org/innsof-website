@@ -17,7 +17,6 @@ export const showStats = site.statsConfirmed || !isLive;
 export const plannedPaths = [
   'about', // for /about/team
   'blog',
-  'careers',
   'resources',
   'customers',
   'privacy',

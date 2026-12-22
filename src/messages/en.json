@@ -142,7 +142,9 @@
       "mobile": "Mobile",
       "company": "Company",
       "country": "Country",
-      "message": "Message"
+      "message": "Message",
+      "cv": "CV",
+      "personalEmail": "Email"
     },
     "errors": {
       "business": "Choose a type.",
@@ -153,13 +155,36 @@
       "mobile": "Enter a number like +974 5555 5555.",
       "company": "Enter your company’s name.",
       "country": "Choose a country.",
-      "message": "Write a message."
+      "message": "Write a message.",
+      "cv": "Add a PDF or DOCX, 5 MB or less."
     },
     "failed": "Your message wasn’t sent. Try again, or email <email></email>.",
     "limited": "You’ve sent several messages already. Try again in ten minutes, or email <email></email>.",
     "demoSent": "We have your request",
     "demoSentText": "We’ll email or call you to arrange the demo.",
     "contactSent": "We have your message",
-    "contactSentText": "We’ll reply to the email address you gave."
+    "contactSentText": "We’ll reply to the email address you gave.",
+    "chooseCv": "Choose a PDF or DOCX, up to 5 MB",
+    "removeCv": "Remove",
+    "applySend": "Send application",
+    "applySent": "We have your application",
+    "applySentText": "We’ll reply to the email address you gave."
+  },
+  "careers": {
+    "metaTitle": "Careers at Innsof",
+    "title": "Build healthcare software with us",
+    "lead": "We’re looking for coders, testers and designers who like to learn and work in a team.",
+    "roles": "Open roles",
+    "noRoles": "No open roles right now. You can still send your CV.",
+    "view": "View role",
+    "closed": "Closed",
+    "closedText": "This role is closed. You can still send your CV from the Careers page.",
+    "sendCv": "Send your CV",
+    "sendCvText": "If no role here fits you, tell us what you do.",
+    "apply": "Apply for this role",
+    "others": "Other open roles",
+    "all": "All roles",
+    "roleMetaTitle": "{title} | Careers at Innsof",
+    "roleMetaText": "Apply to join Innsof as a {title} in {location}."
   }
 }

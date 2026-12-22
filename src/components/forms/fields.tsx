@@ -2,26 +2,39 @@
 
 import { ChevronDown, CircleAlert, LoaderCircle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import type { ComponentProps, ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, useRef, useState } from 'react';
 import { SalesLink } from '@/components/actions';
 import { site } from '@/config/site';
 import type { Option } from '@/content/enquiry';
+import { cvTypes } from '@/lib/cv';
 import { type EnquiryKind, type EnquiryState, kindField, trapField } from '@/lib/enquiry';
 
 type FormMessage =
-  'business' | 'branches' | 'subject' | 'name' | 'email' | 'mobile' | 'company' | 'country' | 'message';
+  | 'business'
+  | 'branches'
+  | 'subject'
+  | 'name'
+  | 'email'
+  | 'mobile'
+  | 'company'
+  | 'country'
+  | 'message'
+  | 'cv';
 
 type FieldProps = {
   name: FormMessage;
   state: EnquiryState;
   errors: string[];
   optional?: boolean;
+  /** Another label from the messages, when the field's own doesn't fit. */
+  label?: 'personalEmail';
 };
 
 function Field({
   name,
   errors,
   optional,
+  label,
   children,
 }: Omit<FieldProps, 'state'> & { children: (props: ControlProps) => ReactNode }) {
   const t = useTranslations('form');
@@ -30,7 +43,7 @@ function Field({
   return (
     <div className={`form-field is-${name}`}>
       <label htmlFor={name}>
-        {t(`fields.${name}`)} {optional && <span>{t('optional')}</span>}
+        {t(`fields.${label ?? name}`)} {optional && <span>{t('optional')}</span>}
       </label>
       {children({
         id: name,
@@ -60,9 +73,9 @@ type ControlProps = {
 };
 
 export function TextField({ state, ...field }: FieldProps & { maxLength: number } & ComponentProps<'input'>) {
-  const { name, errors, optional, ...input } = field;
+  const { name, errors, optional, label, ...input } = field;
   return (
-    <Field name={name} errors={errors} optional={optional}>
+    <Field name={name} errors={errors} optional={optional} label={label}>
       {(props) => <input dir="auto" defaultValue={state.values[name]?.[0]} {...input} {...props} />}
     </Field>
   );
@@ -113,6 +126,55 @@ export function SelectField({
   );
 }
 
+/** The real file input lies invisibly over the box, so clicking and dropping a file both work. */
+export function CvField({ state, ...field }: FieldProps) {
+  const t = useTranslations('form');
+  const locale = useLocale();
+  const input = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File>();
+  const size = new Intl.NumberFormat(locale === 'ar' ? 'ar-QA-u-nu-latn' : 'en', {
+    style: 'unit',
+    unit: 'megabyte',
+    maximumFractionDigits: 1,
+  });
+  const remove = () => {
+    if (!input.current) return;
+    input.current.value = '';
+    setFile(undefined);
+    input.current.focus();
+  };
+  return (
+    <Field {...field}>
+      {(props) => (
+        <div className="form-file">
+          <input
+            ref={input}
+            type="file"
+            accept={cvTypes.join()}
+            onChange={(event) => setFile(event.target.files?.[0])}
+            {...props}
+            aria-describedby={['cv-chosen', props['aria-describedby']].filter(Boolean).join(' ')}
+          />
+          <p id="cv-chosen">
+            {file ? (
+              <>
+                <bdi>{file.name}</bdi> <span>{size.format(Math.max(file.size / 1024 ** 2, 0.1))}</span>
+              </>
+            ) : (
+              t('chooseCv')
+            )}
+          </p>
+          {file && (
+            <button type="button" onClick={remove}>
+              {t('removeCv')}
+            </button>
+          )}
+        </div>
+      )}
+    </Field>
+  );
+}
+
 /** The two fields people never see. See `kindField` and `trapField`. */
 export function HiddenFields({ kind }: { kind: EnquiryKind }) {
   return (
@@ -152,11 +214,22 @@ export function FormStatus({ state }: { state: EnquiryState }) {
   );
 }
 
+type SubmitButtonProps = {
+  pending: boolean;
+  /** Orange is for "Request a demo" only. See DESIGN.md section 1. */
+  demo?: boolean;
+  children: ReactNode;
+};
+
 /** Stays focusable while sending, so keyboard users keep their place if it fails. */
-export function SubmitButton({ pending, children }: { pending: boolean; children: ReactNode }) {
+export function SubmitButton({ pending, demo, children }: SubmitButtonProps) {
   const t = useTranslations('form');
   return (
-    <button type="submit" className="button button-primary" aria-disabled={pending}>
+    <button
+      type="submit"
+      className={demo ? 'button button-primary' : 'button button-secondary'}
+      aria-disabled={pending}
+    >
       {pending && <LoaderCircle className="icon form-spinner" aria-hidden="true" />}
       {pending ? t('sending') : children}
     </button>

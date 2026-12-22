@@ -13,6 +13,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
+  // Room for a 5 MB CV and the rest of the application form. See src/lib/cv.ts.
+  experimental: { serverActions: { bodySizeLimit: '6mb' } },
   redirects: async () => oldSiteRedirects,
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 };

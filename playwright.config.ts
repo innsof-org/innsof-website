@@ -21,6 +21,7 @@ export default defineConfig({
         RESEND_API_KEY: 'not-a-real-key',
         ENQUIRIES_FROM: 'website@example.com',
         ENQUIRIES_TO: 'sales@example.com',
+        APPLICATIONS_TO: 'jobs@example.com',
       },
     },
   ],

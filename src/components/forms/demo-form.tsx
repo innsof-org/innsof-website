@@ -110,7 +110,9 @@ export function DemoForm() {
         <HiddenFields kind="demo" />
         <FormStatus state={state} />
         <div className="actions">
-          <SubmitButton pending={pending}>{t('demoSend')}</SubmitButton>
+          <SubmitButton pending={pending} demo>
+            {t('demoSend')}
+          </SubmitButton>
           <button
             type="button"
             className="button button-secondary form-back"

@@ -179,7 +179,7 @@ A full-width row, 1px `line` between rows, min height 88px: title, location, typ
 - `autocomplete`, `type`, `inputmode` and `name` on every field. Mobile accepts spaces and `+`. Country is a native `<select>` with set text and background colours.
 - Submit stays enabled until the request starts. On failure focus the first bad field and keep all input. Server error: "Your message wasn't sent. Try again, or email info@innsof.com." (WhatsApp once there is a number.)
 - Success replaces the form with an h2, what happens next, and "Talk to sales"; focus moves to that h2. Response time **TO CONFIRM**. Warn before closing or reloading the tab with unsaved input.
-- Contact and job application forms use the same parts. CV upload: PDF or DOCX, 5MB max, shows file name, size and "Remove".
+- Contact and job application forms use the same parts, with a secondary button to send, because orange means "Request a demo". CV upload: a 48px dashed box, PDF or DOCX, 5MB max, shows file name, size and "Remove".
 
 ## 6. Page recipes
 
@@ -195,7 +195,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 **Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 two related posts, 6 Closing.
 
-**Careers:** 1 Hero, 2 open roles as JobCards, 3 how we hire (**TO CONFIRM**, omit until supplied), 4 "Send your CV". Role page: title, facts row, description (68ch), application form.
+**Careers:** 1 text-only hero with one secondary button to the CV form, 2 open roles as JobCards, 3 how we hire (**TO CONFIRM**, omit until supplied), 4 "Send your CV" form on `muted`, 5 Offices. Role page: title, facts row, description (68ch, **TO CONFIRM**, omit until supplied), application form (1-7) beside the other open roles (9-12).
 
 **Contact:** 1 h1 and one line, 2 form (1-7) beside WhatsApp, email and phone (9-12), 3 Offices. 390: WhatsApp and phone come before the form.
 

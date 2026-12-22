@@ -1,3 +1,4 @@
+import { jobs } from './jobs';
 import { products } from './products';
 import type { Localized } from './types';
 
@@ -5,7 +6,7 @@ export type Option = { id: string; label: Localized };
 
 const option = (id: string, en: string, ar: string): Option => ({ id, label: { en, ar } });
 
-/** Choices in the demo and contact forms. The email Innsof receives uses the English labels. */
+/** Choices in the forms. The email Innsof receives uses the English labels. */
 export const choices = {
   business: [
     option('pharmacy', 'Pharmacy', 'صيدلية'),
@@ -31,6 +32,10 @@ export const choices = {
     option('bahrain', 'Bahrain', 'البحرين'),
     option('oman', 'Oman', 'عُمان'),
     option('other', 'Another country', 'دولة أخرى'),
+  ],
+  role: [
+    ...jobs.filter(({ isOpen }) => isOpen).map(({ slug, title }) => ({ id: slug, label: title })),
+    option('general', 'No listed role', 'دون وظيفة محددة'),
   ],
   subject: [
     option('enquiry', 'General enquiry', 'استفسار عام'),

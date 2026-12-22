@@ -33,7 +33,7 @@ Read `DESIGN.md` before changing the interface. `plan.md` has the site map, phas
 
 ## Forms
 
-The demo and contact forms need the three email settings in `.env.example`. Without them, visitors are told
+The demo, contact and application forms need the three email settings in `.env.example`. Without them, visitors are told
 that their message wasn't sent, and the server log says which settings are missing. Tests use a fake email service.
 
 ## Launch

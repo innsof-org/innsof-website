@@ -14,7 +14,7 @@ main > .form-page {
 .form-intro .lead {
   margin-block-start: var(--space-md);
 }
-:is(.form, .form-sent) {
+:is(.form, .form-sent, .form-main) {
   grid-area: 2 / 1 / 3 / 8;
 }
 .form h2 {
@@ -48,7 +48,7 @@ main > .form-page {
   align-content: start;
   gap: var(--space-xs);
 }
-.form-field:is(.is-email, .is-message),
+.form-field:is(.is-email, .is-cv, .is-message),
 .form-choices {
   grid-column: 1 / -1;
 }
@@ -164,6 +164,119 @@ main > .form-page {
     opacity: 0;
   }
 }
+.form-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding-inline: var(--space-md);
+  border: 1px dashed var(--color-input);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+}
+.form-file:has([aria-invalid]) {
+  border-color: var(--color-destructive);
+}
+.form-file:has(input:focus-visible) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+.form-file input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.form-file p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.form-file span {
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+.form-file button {
+  position: relative;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font: 600 1rem / 1.2 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+/* Without JavaScript nothing can show the chosen file's name, so the browser's own control does. */
+@media (scripting: none) {
+  .form-file input {
+    position: static;
+    height: auto;
+    border: 0;
+    opacity: 1;
+  }
+}
+/* careers */
+.form-page.is-muted {
+  background: var(--color-muted);
+}
+.form-main > h2 {
+  font-size: var(--text-h3-l);
+  margin-block-end: var(--space-lg);
+}
+.job-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  color: var(--color-muted-foreground);
+}
+.form-intro .job-facts {
+  margin-block-start: var(--space-md);
+  font-size: var(--text-lead);
+}
+.job-text {
+  max-width: 68ch;
+  margin-block-start: var(--space-lg);
+  white-space: pre-line;
+}
+.jobs ul:not(.job-facts) {
+  margin-block-start: var(--space-xl);
+  border-block-end: 1px solid var(--color-border);
+}
+.jobs li:has(h3) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: var(--space-2xs) var(--gap-columns);
+  min-height: 88px;
+  padding-block: var(--space-md);
+  border-block-start: 1px solid var(--color-border);
+}
+.jobs h3 a {
+  text-decoration: none;
+}
+.jobs h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.jobs li > span {
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jobs li:hover h3 a {
+    text-decoration: underline;
+  }
+}
+@media (width < 60rem) {
+  .jobs li:has(h3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .form-trap {
   position: absolute;
   width: 1px;
@@ -206,7 +319,7 @@ main > .form-page {
   .form-page > .page-container {
     gap: var(--space-xl) var(--gap-columns);
   }
-  :is(.form, .form-sent, .contact-ways) {
+  :is(.form, .form-sent, .form-main, .contact-ways) {
     grid-area: auto / 1 / auto / -1;
   }
   .form-screen {

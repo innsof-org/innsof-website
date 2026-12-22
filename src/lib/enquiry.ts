@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { choices, type Option } from '@/content/enquiry';
+import { isCv } from './cv';
 
-/** The rules for both forms. The browser and the server use the same ones. */
+/** The rules for every form. The browser and the server use the same ones. */
 const text = (max: number) => z.string().trim().min(1).max(max);
 const optionalText = (max: number) => z.string().trim().max(max).default('');
 const oneOf = (options: Option[]) => z.enum(options.map(({ id }) => id));
@@ -31,6 +32,14 @@ const schemas = {
     mobile: mobile.or(z.literal('')),
     company: optionalText(100),
     message: text(2000),
+  }),
+  application: z.object({
+    role: oneOf(choices.role),
+    name: text(100),
+    mobile,
+    email: z.email().max(200),
+    cv: z.custom<File>(isCv),
+    message: optionalText(2000),
   }),
 };
 
@@ -64,11 +73,11 @@ export function readForm(kind: EnquiryKind, form: FormData) {
   const input = Object.fromEntries(
     fields.map((name) => [name, name === 'products' ? values[name] : (values[name]?.[0] ?? '').trim()]),
   );
-  const result = schemas[kind].safeParse(input);
+  const result = schemas[kind].safeParse('cv' in input ? { ...input, cv: form.get('cv') } : input);
   const failed = new Set(result.success ? [] : result.error.issues.map((issue) => String(issue.path[0])));
   return {
     values,
-    data: result.success ? (result.data as Record<string, string | string[]>) : undefined,
+    data: result.success ? (result.data as Record<string, string | string[] | File>) : undefined,
     /** Names of the wrong fields, in the order they appear. */
     errors: fields.filter((name) => failed.has(name)),
   };

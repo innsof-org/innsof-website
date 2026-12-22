@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/config/site';
+import { jobs } from '@/content/jobs';
 import { products, solutions } from '@/content/products';
 import { services } from '@/content/services';
 import { getPathname, routing } from '@/i18n/routing';
@@ -13,6 +14,8 @@ const paths = [
   '/services',
   ...services.map(({ slug }) => `/services/${slug}`),
   '/about',
+  '/careers',
+  ...jobs.map(({ slug }) => `/careers/${slug}`),
   '/contact',
   '/demo',
 ];
