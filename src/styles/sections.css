@@ -55,8 +55,19 @@
   display: grid;
   color: var(--color-muted-foreground);
 }
-.tile-head h3 {
+.tile-head :is(h2, h3) {
   color: var(--color-foreground);
+}
+.tile-head h2 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+main > .is-following {
+  padding-block-start: var(--space-2xl);
+}
+.is-following .tiles {
+  margin-block-start: 0;
 }
 .tile-screen {
   flex: 1;
@@ -79,7 +90,7 @@
 .tile-azure {
   background: var(--color-azure-deep);
 }
-:is(.tile-blue, .tile-azure) :is(.tile-head h3, .tile-head > span) {
+:is(.tile-blue, .tile-azure) :is(.tile-head h2, .tile-head h3, .tile-head > span) {
   color: var(--color-primary-foreground);
 }
 :is(.tile-blue, .tile-azure) .tile-head img {
@@ -531,7 +542,7 @@ footer li a {
   :is(.main-nav, .page-links, footer, .offices) a:hover,
   .mega a:hover b,
   .articles a:hover h3,
-  .tile > a:hover h3,
+  .tile > a:hover :is(h2, h3),
   .faq summary:hover h3 {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
@@ -666,6 +677,9 @@ footer li a {
   }
 }
 @media (width < 48rem) {
+  .page-links .page-container {
+    gap: var(--space-lg);
+  }
   .record-clinic {
     margin: 0;
   }

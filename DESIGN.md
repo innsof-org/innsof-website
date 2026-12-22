@@ -147,7 +147,7 @@ SVG arcs behind the hero and the close (section 2). `aria-hidden`. Mirrored in A
 - The h1 has at most 7 words.
 
 ### ProductTile
-Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one, until real screens exist. On phones only Pharma and Medcare keep their screen.
+Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
 
 ### StackedModules
 On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px, each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
@@ -187,7 +187,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 **Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 Testimonial (Raf Healthcare) with two stats, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
 
-**Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or StackedModules, 3 more modules on `night`, 4 Testimonial if matched, 5 FAQ, 6 Closing with Offices. No screen yet: hero with a plain ColourField, 240px tall.
+**Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or three to four StackedModules on `night`, 3 more modules (Medcare: on `night`; others: ruled rows on `muted`, like Services on Home), 4 Testimonial if it is about this product, 5 FAQ, 6 Closing with Offices. Titles, screens and questions live in `src/content/product-pages.ts`.
 
 **Solution:** 1 Hero with one screen, 2 features (2 across), 3 products that include it as tiles, 4 Closing.
 
@@ -382,7 +382,7 @@ Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-a
 | # | Decision | Until then |
 |---|---|---|
 | 1 | Product team checks the redrawn screens, or supplies real 2400px captures | redrawn screens in the preview only |
-| 2 | Screens for RIS, HRMS, E-commerce and low-stock alerts | tiles without a screen; Inventory shows expiry dates |
+| 2 | A screen for low-stock alerts. RIS, HRMS, LIMS, Retail POS and E-commerce screens are redrawn from the old site's images and need the same check as row 1 | Inventory shows expiry dates |
 | 3 | WhatsApp number: one or per country | button links to `/contact` |
 | 4 | Stats: 20+ years, 1000+ users. The site also says 10+ products but lists 9 | hidden in production |
 | 5 | Permission for client names and quotes | names only, as on the current site |

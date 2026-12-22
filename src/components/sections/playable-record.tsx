@@ -4,7 +4,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Consultation } from '@/components/product-screens/medcare';
 import { DataTable, Options } from '@/components/product-screens/parts';
-import { TillScreen } from '@/components/product-screens/pharma';
+import { TillScreen } from '@/components/product-screens/till';
 import { favouriteMedicines, firstMedicine, type Medicine } from '@/content/screens';
 
 /** Adding a medicine in Medcare adds it to the Pharma bill. Newest first in Medcare, last on the bill. */

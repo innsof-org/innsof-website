@@ -33,26 +33,46 @@ export function Screen({ name, menu, active, label, className = '', children }: 
 
 export type Row = { key: string; cells: ReactNode[]; className?: string };
 
-type DataTableProps = { columns: string[]; rows: Row[]; className: string; numeric?: number[] };
+export type Column = {
+  label: string;
+  numeric?: boolean;
+  /** Text may run to a second line. */
+  wrap?: boolean;
+  /** Hidden until the screen itself is this wide. */
+  from?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
+type DataTableProps = { columns: (string | Column)[]; rows: Row[]; className?: string; numeric?: number[] };
+
+const cellClass = ({ numeric, wrap, from }: Column) =>
+  [numeric && 'is-number', wrap && 'is-wrapping', from && `from-${from}`].filter(Boolean).join(' ') ||
+  undefined;
 
 export function DataTable({ columns, rows, className, numeric = [] }: DataTableProps) {
+  const heads: Column[] = columns.map((column, i) =>
+    typeof column === 'string' ? { label: column, numeric: numeric.includes(i) } : column,
+  );
   return (
     <table className={className}>
       <thead>
         <tr>
-          {columns.map((column, i) => (
-            <th key={column} scope="col" className={numeric.includes(i) ? 'is-number' : undefined}>
-              {column}
-            </th>
-          ))}
+          {heads.map((head) =>
+            head.label ? (
+              <th key={head.label} scope="col" className={cellClass(head)}>
+                {head.label}
+              </th>
+            ) : (
+              <td key="unnamed" className={cellClass(head)} />
+            ),
+          )}
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
           <tr key={row.key} className={row.className}>
-            {row.cells.map((cell, i) => (
-              <td key={columns[i]} className={numeric.includes(i) ? 'is-number' : undefined}>
-                {cell}
+            {heads.map((head, i) => (
+              <td key={head.label} className={cellClass(head)}>
+                {row.cells[i]}
               </td>
             ))}
           </tr>

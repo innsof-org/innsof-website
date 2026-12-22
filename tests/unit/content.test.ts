@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { oldSiteRedirects } from '@/config/redirects';
 import { offices } from '@/content/company';
+import { productPages } from '@/content/product-pages';
+import { products } from '@/content/products';
 import { billTotal, favouriteMedicines, firstMedicine } from '@/content/screens';
 import ar from '@/messages/ar.json';
 import en from '@/messages/en.json';
@@ -27,5 +29,13 @@ describe('content', () => {
   test('no redirect points to another redirect', () => {
     const sources = oldSiteRedirects.map((item) => item.source);
     for (const { destination } of oldSiteRedirects) expect(sources).not.toContain(destination);
+  });
+
+  test('every product has a page, with a title of at most seven words', () => {
+    expect([...Object.keys(productPages), 'medcare'].sort()).toEqual(
+      products.map((item) => item.slug).sort(),
+    );
+    for (const { title } of Object.values(productPages))
+      expect(title.en.split(' ').length, title.en).toBeLessThanOrEqual(7);
   });
 });

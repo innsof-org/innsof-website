@@ -1,29 +1,14 @@
-import { Minus, Plus } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Actions } from '@/components/actions';
-import {
-  LabOrdersScreen,
-  PortalScreen,
-  ResultsScreen,
-  TokenScreen,
-} from '@/components/product-screens/medcare';
-import { JournalScreen, TillScreen } from '@/components/product-screens/pharma';
+import { ProductScreen } from '@/components/product-screens/library';
 import { Closing } from '@/components/sections/closing';
-import { ColourField } from '@/components/sections/colour-field';
+import { Faq } from '@/components/sections/faq';
+import { ProductHero } from '@/components/sections/product-hero';
 import { Testimonial } from '@/components/sections/testimonial';
 import { VisitSteps } from '@/components/sections/visit-steps';
 import { financeModule, medcareFaqs, medcareQuote, privacyModule, visitSteps } from '@/content/medcare';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-
-const screens = {
-  portal: PortalScreen,
-  token: TokenScreen,
-  labOrders: LabOrdersScreen,
-  results: ResultsScreen,
-  till: TillScreen,
-};
 
 export async function generateMetadata({
   params,
@@ -42,61 +27,24 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations('medcare');
-  const faqData = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: medcareFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question[locale],
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer[locale] },
-    })),
-  };
 
   return (
     <>
-      <section className="hero">
-        <div className="page-container">
-          <h1>{t('title')}</h1>
-          <div className="ht">
-            <p className="lead">{t('lead')}</p>
-            <Actions />
-          </div>
-        </div>
-        <div className="hero-scene med">
-          <ColourField id="hero" />
-          <div className="page-container">
-            <div className="hero-screen" inert>
-              <LabOrdersScreen />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProductHero title={t('title')} lead={t('lead')} screen="labOrders" hasClients />
 
-      <nav className="page-links" aria-label={t('onThisPage')}>
-        <div className="page-container">
-          <a href="#journey">{t('overview')}</a>
-          <a href="#modules">{t('modules')}</a>
-          <a href="#clients">{t('clients')}</a>
-          <a href="#questions">{t('questions')}</a>
-        </div>
-      </nav>
-
-      <section id="journey">
+      <section id="overview">
         <div className="page-container">
           <div className="split">
             <h2>{t('visitTitle')}</h2>
             <p className="lead">{t('visitLead')}</p>
           </div>
           <VisitSteps
-            steps={visitSteps.map((step) => {
-              const StepScreen = screens[step.screen];
-              return {
-                id: step.screen,
-                title: step.title[locale],
-                text: step.text[locale],
-                screen: <StepScreen />,
-              };
-            })}
+            steps={visitSteps.map((step) => ({
+              id: step.screen,
+              title: step.title[locale],
+              text: step.text[locale],
+              screen: <ProductScreen id={step.screen} />,
+            }))}
           />
         </div>
       </section>
@@ -109,7 +57,7 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
               <h3>{financeModule.title[locale]}</h3>
               <p className="lead">{financeModule.text[locale]}</p>
               <div className="panel-screen" inert>
-                <JournalScreen />
+                <ProductScreen id="journal" />
               </div>
             </li>
             <li>
@@ -130,29 +78,7 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
 
       <Testimonial quote={medcareQuote} id="clients" />
 
-      <section className="faq" id="questions">
-        <div className="page-container">
-          <h2>{t('faqTitle')}</h2>
-          <ul>
-            {medcareFaqs.map((faq, i) => (
-              <li key={faq.question.en}>
-                <details open={i === 0}>
-                  <summary>
-                    <h3>{faq.question[locale]}</h3>
-                    <Plus className="icon icon-closed" aria-hidden="true" />
-                    <Minus className="icon icon-open" aria-hidden="true" />
-                  </summary>
-                  <p>{faq.answer[locale]}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData).replaceAll('<', '\\u003c') }}
-        />
-      </section>
+      <Faq title={t('faqTitle')} faqs={medcareFaqs} />
 
       <Closing />
     </>

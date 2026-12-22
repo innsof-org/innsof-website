@@ -13,9 +13,19 @@
     "home": "Innsof home",
     "otherLanguage": "العربية"
   },
-  "groups": { "healthcare": "Healthcare ERP", "business": "Business suite" },
-  "footer": { "about": "About", "careers": "Careers", "contact": "Contact" },
-  "actions": { "demo": "Request a demo", "sales": "Talk to sales" },
+  "groups": {
+    "healthcare": "Healthcare ERP",
+    "business": "Business suite"
+  },
+  "footer": {
+    "about": "About",
+    "careers": "Careers",
+    "contact": "Contact"
+  },
+  "actions": {
+    "demo": "Request a demo",
+    "sales": "Talk to sales"
+  },
   "closing": {
     "title": "See it with your own workflow",
     "text": "Tell us how your pharmacy or clinic runs. We’ll show you the screens your team would use.",
@@ -39,17 +49,14 @@
     "metaDescription": "Medcare runs appointments, billing, consultation, lab, radiology and pharmacy as one system.",
     "title": "Clinic software for every department",
     "lead": "Medcare runs appointments, billing, consultation, lab, radiology and pharmacy as one system.",
-    "onThisPage": "On this page",
-    "overview": "Overview",
-    "modules": "Modules",
-    "clients": "Clients",
-    "questions": "Questions",
     "visitTitle": "Follow one visit through Medcare",
     "visitLead": "What one department enters, the next can see, based on role.",
     "beyond": "Beyond the visit",
     "faqTitle": "Questions clinics ask"
   },
-  "testimonial": { "uses": "Uses Innsof {product}" },
+  "testimonial": {
+    "uses": "Uses Innsof {product}"
+  },
   "soon": {
     "title": "This page is being built",
     "text": "It is part of the new website and isn’t ready yet."
@@ -58,5 +65,21 @@
     "title": "We couldn’t find that page",
     "text": "The address may be wrong, or the page may have moved.",
     "home": "Go to the home page"
+  },
+  "product": {
+    "onThisPage": "On this page",
+    "overview": "Overview",
+    "modules": "Modules",
+    "clients": "Clients",
+    "questions": "Questions",
+    "more": "Also in {product}",
+    "faqTitle": "Questions about {product}",
+    "metaTitle": "Innsof {product}: {title}"
+  },
+  "products": {
+    "metaTitle": "Innsof products for healthcare and business",
+    "metaDescription": "Nine connected products for pharmacies, clinics, laboratories, radiology centres and shops.",
+    "title": "Nine products, one record",
+    "lead": "Start with the product your team needs. Add others later, and they share the same data."
   }
 }

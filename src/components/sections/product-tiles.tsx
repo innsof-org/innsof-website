@@ -6,7 +6,7 @@ import { ExpiryScreen, JournalScreen } from '@/components/product-screens/pharma
 import { products } from '@/content/products';
 import { Link } from '@/i18n/routing';
 
-/** RIS, HRMS, Retail POS and E-commerce have no screen until real ones are supplied. */
+/** The last four tiles are small and show no screen. Their screens are on their own pages. */
 const layout: { slug: string; className: string; screen?: ReactNode }[] = [
   { slug: 'pharma', className: 'tile-a tile-blue', screen: <ExpiryScreen /> },
   { slug: 'medcare', className: 'tile-b tile-azure', screen: <TokenScreen /> },
@@ -19,7 +19,7 @@ const layout: { slug: string; className: string; screen?: ReactNode }[] = [
   { slug: 'ecommerce', className: 'tile-f' },
 ];
 
-export function ProductTiles() {
+export function ProductTiles({ headingLevel: Heading = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const locale = useLocale();
   return (
     <ul className="tiles">
@@ -32,7 +32,7 @@ export function ProductTiles() {
               <span className="tile-head">
                 <Image src={`/images/products/${slug}.svg`} alt="" width={40} height={40} />
                 <span>
-                  <h3 lang="en">{product.name}</h3>
+                  <Heading lang="en">{product.name}</Heading>
                   <span>{product.summary[locale]}</span>
                 </span>
               </span>

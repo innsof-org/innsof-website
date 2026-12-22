@@ -1,8 +1,9 @@
+import type { ScreenId } from '@/components/product-screens/library';
 import type { Localized } from './types';
 
 type TextItem = { title: Localized; text: Localized };
 
-export const pharmaModules: (TextItem & { screen: 'till' | 'expiry' | 'purchaseOrders' | 'journal' })[] = [
+export const pharmaModules: (TextItem & { screen: ScreenId })[] = [
   {
     screen: 'till',
     title: { en: 'Retail POS', ar: 'نقاط البيع' },

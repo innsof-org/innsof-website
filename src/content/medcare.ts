@@ -1,8 +1,7 @@
+import type { ScreenId } from '@/components/product-screens/library';
 import type { Localized } from './types';
 
-export type VisitScreen = 'portal' | 'token' | 'labOrders' | 'results' | 'till';
-
-export const visitSteps: { title: Localized; text: Localized; screen: VisitScreen }[] = [
+export const visitSteps: { title: Localized; text: Localized; screen: ScreenId }[] = [
   {
     screen: 'portal',
     title: { en: 'Patient portal', ar: 'بوابة المرضى' },

@@ -1,7 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/ar', '/products/medcare', '/ar/products/medcare'];
+const slugs = ['medcare', 'pharma', 'emr', 'lims', 'ris', 'hrms', 'financials', 'pos', 'ecommerce'];
+const pages = ['/', '/products', ...slugs.map((slug) => `/products/${slug}`)].flatMap((path) => [
+  path,
+  `/ar${path === '/' ? '' : path}`,
+]);
 
 for (const path of pages) {
   test(`${path} is accessible, with one h1 and no errors`, async ({ page }) => {
@@ -10,6 +14,9 @@ for (const path of pages) {
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
+    for (const link of await page.locator('.page-links a').all()) {
+      await expect(page.locator((await link.getAttribute('href')) ?? 'missing')).toHaveCount(1);
+    }
     await expect(page.locator('html')).toHaveAttribute('dir', path.startsWith('/ar') ? 'rtl' : 'ltr');
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
@@ -101,5 +108,7 @@ test('old addresses go to their new pages', async ({ request }) => {
 });
 
 test('unknown addresses return 404', async ({ request }) => {
-  expect((await request.get('/no-such-page')).status()).toBe(404);
+  for (const path of ['/no-such-page', '/products/no-such-product', '/ar/products/no-such-product']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });

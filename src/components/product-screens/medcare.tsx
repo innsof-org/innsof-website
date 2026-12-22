@@ -15,18 +15,20 @@ const tabs = [
 ];
 
 export function Consultation({
+  name = 'Medcare',
   tab,
   label,
   className,
   children,
 }: {
+  name?: string;
   tab: string;
   label: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <Screen name="Medcare" menu={menu} active="Consultation" label={label} className={className}>
+    <Screen name={name} menu={menu} active="Consultation" label={label} className={className}>
       <div className="consult">
         <div className="consult-side">
           <div className="consult-tokens">
@@ -79,9 +81,9 @@ const labTests = [
   '038 Liver Function Test',
 ];
 
-export function LabOrdersScreen() {
+export function LabOrdersScreen({ name = 'Medcare' }: { name?: string }) {
   return (
-    <Consultation tab="Investigations" label="Medcare lab orders">
+    <Consultation name={name} tab="Investigations" label={`${name} lab orders`}>
       <Options
         className="screen-segments is-wide"
         items={['Labs', 'Radiology', 'Procedures', 'Injections', 'Packages']}
