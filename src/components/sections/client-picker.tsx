@@ -13,29 +13,57 @@ export function ClientPicker({ clients, children }: { clients: Client[]; childre
   const track = useRef<HTMLDivElement>(null);
   const settled = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  /** Where an arrow or logo is taking the track, until it gets there or the visitor takes over. */
+  const goal = useRef<number | null>(null);
+
   function show(index: number) {
     const next = (index + clients.length) % clients.length;
     const box = track.current;
     setCurrent(next);
+    goal.current = next;
     // Slides run the other way in Arabic, where scroll positions are negative.
     const way = box && getComputedStyle(box).direction === 'rtl' ? -1 : 1;
     box?.scrollTo({ left: way * next * box.clientWidth });
   }
 
-  /** After a swipe, mark the client the track came to rest on. */
+  const step = (by: number) => show((goal.current ?? current) + by);
+  const release = () => {
+    goal.current = null;
+  };
+
+  /** Mark the client the track came to rest on. */
+  function settle(late = false) {
+    const box = track.current;
+    if (!box) return;
+    const at = Math.round(Math.abs(box.scrollLeft) / box.clientWidth);
+    // A slow device can pause halfway, so give the slide a little longer before taking this as its end.
+    if (!late && goal.current !== null && goal.current !== at) {
+      settled.current = setTimeout(() => settle(true), 600);
+      return;
+    }
+    goal.current = null;
+    setCurrent(at);
+  }
+
   function onScroll() {
     clearTimeout(settled.current);
-    settled.current = setTimeout(() => {
-      const box = track.current;
-      if (box) setCurrent(Math.round(Math.abs(box.scrollLeft) / box.clientWidth));
-    }, 120);
+    settled.current = setTimeout(settle, 120);
   }
 
   return (
     <div className="testimonial client-words">
       <section className="client-carousel" aria-roledescription="carousel" aria-label={t('choose')}>
-        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area must be reachable by keyboard */}
-        <div className="client-track" ref={track} onScroll={onScroll} tabIndex={0}>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: these only notice that the visitor took over */}
+        <div
+          className="client-track"
+          ref={track}
+          onScroll={onScroll}
+          onPointerDown={release}
+          onWheel={release}
+          onKeyDown={release}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area must be reachable by keyboard
+          tabIndex={0}
+        >
           {clients.map((client, i) => (
             <figure key={client.name} inert={i !== current}>
               <blockquote lang="en" dir="ltr">
@@ -57,10 +85,10 @@ export function ClientPicker({ clients, children }: { clients: Client[]; childre
             ))}
           </div>
           <div className="client-arrows">
-            <button type="button" aria-label={t('previous')} onClick={() => show(current - 1)}>
+            <button type="button" aria-label={t('previous')} onClick={() => step(-1)}>
               <ArrowLeft className="icon" aria-hidden="true" />
             </button>
-            <button type="button" aria-label={t('next')} onClick={() => show(current + 1)}>
+            <button type="button" aria-label={t('next')} onClick={() => step(1)}>
               <ArrowRight className="icon" aria-hidden="true" />
             </button>
           </div>

@@ -102,6 +102,27 @@ for (const path of ['/', '/ar']) {
   });
 }
 
+test('a stall while a slide moves does not lose the next arrow press', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.client-track').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Allevia Clinic' }).click();
+  await page.waitForTimeout(1200);
+  await page.evaluate(async () => {
+    const track = document.querySelector('.client-track') as HTMLElement;
+    const back = document.querySelector('.client-arrows button') as HTMLElement;
+    const until = async (slide: number) => {
+      while (track.scrollLeft / track.clientWidth > slide) await new Promise(requestAnimationFrame);
+    };
+    back.click();
+    await until(0.85);
+    const stall = performance.now() + 250;
+    while (performance.now() < stall);
+    await until(0.02);
+    back.click();
+  });
+  await expect(page.getByRole('button', { name: 'Raf Pharmacy' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('the product menu works from the keyboard', async ({ page }) => {
   await page.goto('/');
   const button = page.getByRole('button', { name: 'Products' });

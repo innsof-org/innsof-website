@@ -12,7 +12,7 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 ## 1. Principles
 
 1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
-2. **Gather the colour.** Do: use the full colour field once at the top and a darker one at the close. Don't: tint headings, icons or sections with it.
+2. **Gather the colour.** Do: use the brand colours once at the top (threads on Home, the colour field on Medcare) and a darker field at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
 4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Don't: use glass, glows, device frames or browser bars.
 5. **Let people try it.** Do: make a screen respond when that explains the product. Don't: play anything without the visitor.
@@ -137,10 +137,13 @@ The main building block: a live HTML version of a real Innsof screen.
 - Never let a column be cut in half. Rows may run off the bottom of a tile.
 
 ### ColourField
-SVG arcs behind the hero and the close (section 2). `aria-hidden`. Mirrored in Arabic.
+SVG arcs behind the Medcare hero and the close (section 2). `aria-hidden`. Mirrored in Arabic.
+
+### HeroThreads (Home)
+Fine threads on the white page behind the whole Home hero, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
 
 ### Hero
-- h1 on columns 1-7, one sentence and both actions on 8-12, then the ColourField with product screens, cut by the fold. All text and actions visible at 1280x800.
+- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on HeroThreads (Home) or the ColourField, cut by the fold. All text and actions visible at 1280x800.
 - **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
 - **Product:** one screen, 1120px wide, centred. Page links (Overview, Modules, Clients, Questions) follow it.
 - **Other pages:** h1 and one sentence, no field.
@@ -231,11 +234,12 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 ## 8. Motion
 
-Motion answers scrolling or a press. Nothing plays by itself; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant. Only `transform`, `opacity` and colour move. Never `ease-in`.
+Motion answers scrolling or a press. Nothing plays by itself, except the hero threads for under 5 seconds; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant. Only `transform`, `opacity` and colour move. Never `ease-in`.
 
 | Element (term) | Trigger | Property and distance | Duration | Easing | Reduced motion |
 |---|---|---|---|---|---|
 | Screens in tiles and product hero (scroll-driven rise) | entering the window | translateY 32px to 0, no fade | tied to scroll | linear | none |
+| Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out | about 5s, then only while the mouse is there | eased | still |
 | Added medicine row (enter) | press | opacity 0 to 1, translateY -8px to 0, tint clears | 420ms | `ease-out` | instant |
 | StackedModules (sticky stack) | scroll | native scroll, 14px steps | tied to scroll | none | same |
 | Pinned screen (crossfade) | step reaches the middle of the window | opacity 0 to 1 | 420ms | `ease-in-out` | instant |

@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/json-ld';
 import { ArticleCards } from '@/components/sections/article-cards';
 import { ClientQuotes } from '@/components/sections/client-quotes';
 import { Closing } from '@/components/sections/closing';
-import { ColourField } from '@/components/sections/colour-field';
+import { HeroThreads } from '@/components/sections/hero-threads';
 import { PlayableRecord } from '@/components/sections/playable-record';
 import { ProductTiles } from '@/components/sections/product-tiles';
 import { StackedModules } from '@/components/sections/stacked-modules';
@@ -32,7 +32,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero has-threads">
+        <HeroThreads />
         <div className="page-container">
           <h1>{t('title')}</h1>
           <div className="ht">
@@ -41,7 +42,6 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </div>
         </div>
         <div className="hero-scene">
-          <ColourField id="hero" />
           <div className="page-container">
             <p className="hero-note">{t('try')}</p>
             <PlayableRecord />
