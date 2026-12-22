@@ -84,6 +84,8 @@ export function Header() {
   const header = useRef<HTMLElement>(null);
   const megaButton = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
+  /** The demo page keeps only the logo and the language, so nothing competes with the form. */
+  const isDemo = usePathname() === '/demo';
   const closeSheet = () => sheet.current?.close();
 
   useEffect(() => {
@@ -111,7 +113,7 @@ export function Header() {
           <Link className="logo" href="/" aria-label={t('home')}>
             <Image src="/images/logo.svg" alt="Innsof" width={129} height={46} preload />
           </Link>
-          <nav className="main-nav" aria-label={t('main')}>
+          <nav className="main-nav" aria-label={t('main')} hidden={isDemo}>
             <button
               type="button"
               ref={megaButton}
@@ -129,13 +131,16 @@ export function Header() {
             ))}
           </nav>
           <div className="header-end">
-            <LanguageLink className="lang" />
-            <a className="button button-primary button-small" href="#demo">
-              {actions('demo')}
-            </a>
+            <LanguageLink className={isDemo ? 'lang is-always' : 'lang'} />
+            {!isDemo && (
+              <Link className="button button-primary button-small" href="/demo">
+                {actions('demo')}
+              </Link>
+            )}
             <button
               type="button"
               className="menu-button"
+              hidden={isDemo}
               aria-label={t('openMenu')}
               onClick={() => sheet.current?.showModal()}
             >

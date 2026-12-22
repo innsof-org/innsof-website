@@ -177,8 +177,8 @@ A full-width row, 1px `line` between rows, min height 88px: title, location, typ
 - Step 1: business type, products of interest, number of branches. Step 2: name, work email, mobile, company, country, message (optional). Progress reads "Step 1 of 2".
 - Fields 48px tall, 16px text, visible label above, 10px radius, hint below. Focus: 2px `ring` outline. Error: 1px `destructive` border, icon and message below the field.
 - `autocomplete`, `type`, `inputmode` and `name` on every field. Mobile accepts spaces and `+`. Country is a native `<select>` with set text and background colours.
-- Submit stays enabled until the request starts. On failure focus the first bad field and keep all input. Server error: "Your request wasn't sent. Try again, or message us on WhatsApp."
-- Success replaces the form with an h2, what happens next, and "Talk to sales"; focus moves to that h2. Response time **TO CONFIRM**. Warn before leaving with unsaved input.
+- Submit stays enabled until the request starts. On failure focus the first bad field and keep all input. Server error: "Your message wasn't sent. Try again, or email info@innsof.com." (WhatsApp once there is a number.)
+- Success replaces the form with an h2, what happens next, and "Talk to sales"; focus moves to that h2. Response time **TO CONFIRM**. Warn before closing or reloading the tab with unsaved input.
 - Contact and job application forms use the same parts. CV upload: PDF or DOCX, 5MB max, shows file name, size and "Remove".
 
 ## 6. Page recipes

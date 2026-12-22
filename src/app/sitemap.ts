@@ -13,6 +13,8 @@ const paths = [
   '/services',
   ...services.map(({ slug }) => `/services/${slug}`),
   '/about',
+  '/contact',
+  '/demo',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

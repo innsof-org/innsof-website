@@ -5,6 +5,8 @@ export const site = {
   name: 'Innsof',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://innsof.com',
   email: 'info@innsof.com',
+  /** Digits only, with the country code. Empty until Innsof chooses a number. */
+  whatsapp: '',
   /** "20+ years" and "1000+ users" are not confirmed, so they never show on the live site until this is true. */
   statsConfirmed: false,
 };
@@ -16,8 +18,6 @@ export const plannedPaths = [
   'about', // for /about/team
   'blog',
   'careers',
-  'contact',
-  'demo',
   'resources',
   'customers',
   'privacy',

@@ -31,6 +31,11 @@ Needs Node 24 and pnpm 12.
 
 Read `DESIGN.md` before changing the interface. `plan.md` has the site map, phases and open decisions.
 
+## Forms
+
+The demo and contact forms need the three email settings in `.env.example`. Without them, visitors are told
+that their message wasn't sent, and the server log says which settings are missing. Tests use a fake email service.
+
 ## Launch
 
 Copy the names in `.env.example` to the host. `SITE_LIVE=true` lets search engines in and hides unconfirmed content.

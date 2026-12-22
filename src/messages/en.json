@@ -108,5 +108,58 @@
     "teamText": "Our team knows both the business and the technology. That helps us understand what your customers need, and deliver the right solution on time.",
     "values": "Our values",
     "leadership": "Leadership"
+  },
+  "contact": {
+    "metaTitle": "Contact Innsof",
+    "title": "Talk to us",
+    "lead": "Ask about a product, a service or your account. You can write in English or Arabic.",
+    "ways": "Other ways to reach us",
+    "call": "Call your nearest office"
+  },
+  "demo": {
+    "metaTitle": "Request a demo of Innsof",
+    "title": "See Innsof with your workflow",
+    "lead": "Tell us about your business, so we can show you the screens your team would use."
+  },
+  "form": {
+    "step": "Step {step} of 2",
+    "businessTitle": "About your business",
+    "youTitle": "About you",
+    "optional": "(optional)",
+    "choose": "Choose…",
+    "continue": "Continue",
+    "back": "Back",
+    "send": "Send message",
+    "demoSend": "Request a demo",
+    "sending": "Sending…",
+    "fields": {
+      "business": "Type of business",
+      "products": "Products you want to see",
+      "branches": "Number of branches",
+      "subject": "Subject",
+      "name": "Name",
+      "email": "Work email",
+      "mobile": "Mobile",
+      "company": "Company",
+      "country": "Country",
+      "message": "Message"
+    },
+    "errors": {
+      "business": "Choose a type.",
+      "branches": "Choose a number.",
+      "subject": "Choose a subject.",
+      "name": "Enter your name.",
+      "email": "Enter an email like name@company.com.",
+      "mobile": "Enter a number like +974 5555 5555.",
+      "company": "Enter your company’s name.",
+      "country": "Choose a country.",
+      "message": "Write a message."
+    },
+    "failed": "Your message wasn’t sent. Try again, or email <email></email>.",
+    "limited": "You’ve sent several messages already. Try again in ten minutes, or email <email></email>.",
+    "demoSent": "We have your request",
+    "demoSentText": "We’ll email or call you to arrange the demo.",
+    "contactSent": "We have your message",
+    "contactSentText": "We’ll reply to the email address you gave."
   }
 }

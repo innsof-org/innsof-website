@@ -1,0 +1,141 @@
+import { expect, type Page, test } from '@playwright/test';
+
+/** Each test sends as a different visitor, because the server limits how many enquiries one visitor can send. */
+const visitor = () => `test-${Math.random()}`;
+test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': visitor() }));
+
+const received = async (page: Page, replyTo: string) => {
+  const emails = await (await page.request.get('http://localhost:3101')).json();
+  return emails.filter((email: { reply_to: string }) => email.reply_to === replyTo);
+};
+
+async function fillContact(page: Page, email: string) {
+  await page.getByLabel('Name', { exact: true }).fill('Test Person');
+  await page.getByLabel('Work email').fill(email);
+  await page.getByLabel('Subject').selectOption('product');
+  await page.getByLabel('Message').fill('<b>Hello</b>');
+}
+
+test('every "Request a demo" button leads to the form', async ({ page }) => {
+  await page.goto('/ar/products/pharma');
+  const links = page.getByRole('link', { name: 'اطلب عرضًا توضيحيًا' });
+  for (const link of await links.all()) await expect(link).toHaveAttribute('href', '/ar/demo');
+  await links.first().click();
+  await expect(page).toHaveURL('/ar/demo');
+});
+
+test('a demo request goes through both steps and is emailed', async ({ page }) => {
+  const email = `demo-${Date.now()}@example.com`;
+  await page.goto('/demo');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('Choose a type.')).toBeVisible();
+  await expect(page.getByLabel('Type of business')).toBeFocused();
+
+  await page.getByLabel('Type of business').selectOption('pharmacy');
+  await page.getByLabel('Number of branches').selectOption('2-5');
+  await page.getByLabel('Pharma', { exact: true }).check();
+  await page.getByLabel('Retail POS').check();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page).toHaveURL('/demo?step=2');
+  await expect(page.getByRole('heading', { name: 'About you' })).toBeFocused();
+
+  await page.getByLabel('Name', { exact: true }).fill('Test Person');
+  await page.goBack();
+  await expect(page.getByLabel('Type of business')).toHaveValue('pharmacy');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Test Person');
+
+  await page.getByLabel('Company').fill('Test Pharmacy');
+  await page.getByLabel('Mobile').fill('+974 0000 0000');
+  await page.getByLabel('Country').selectOption('qatar');
+  await page.getByLabel('Work email').fill('not an email');
+  await page.getByRole('button', { name: 'Request a demo' }).click();
+  await expect(page.getByLabel('Work email')).toBeFocused();
+  await expect(page.getByLabel('Work email')).toHaveAccessibleDescription(/name@company.com/);
+  await page.getByLabel('Work email').fill(email);
+  await page.getByRole('button', { name: 'Request a demo' }).click();
+
+  await expect(page.getByRole('heading', { name: 'We have your request' })).toBeFocused();
+  await expect(page).toHaveURL('/demo');
+  const [sent] = await received(page, email);
+  expect(sent.subject).toBe('Demo request from Test Pharmacy');
+  expect(sent.text).toContain('Business: Pharmacy\nProducts: Pharma, Retail POS\nBranches: 2 to 5');
+});
+
+test('reloading on the second step starts again at the first', async ({ page }) => {
+  await page.goto('/demo?step=2');
+  await expect(page.getByLabel('Type of business')).toBeVisible();
+  await expect(page).toHaveURL('/demo');
+});
+
+test('an error message moves nothing on the page', async ({ page }) => {
+  await page.goto('/contact');
+  const button = page.getByRole('button', { name: 'Send message' });
+  const before = await button.evaluate((item) => item.getBoundingClientRect().top + scrollY);
+  await button.click();
+  await expect(page.getByText('Enter your name')).toBeVisible();
+  expect(await button.evaluate((item) => item.getBoundingClientRect().top + scrollY)).toBe(before);
+});
+
+test('a contact message is sent as plain text', async ({ page }) => {
+  const email = `contact-${Date.now()}@example.com`;
+  await page.goto('/contact');
+  await fillContact(page, email);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('heading', { name: 'We have your message' })).toBeVisible();
+  const [sent] = await received(page, email);
+  expect(sent.text).toContain('Message: <b>Hello</b>');
+  expect(sent.html).toBeUndefined();
+});
+
+test('when the email service fails, the form says so and keeps what was typed', async ({ page }) => {
+  await page.goto('/contact');
+  await fillContact(page, 'refused@example.com');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.locator('.form-status')).toContainText('wasn’t sent');
+  await expect(page.getByLabel('Message')).toHaveValue('<b>Hello</b>');
+  await expect(page.getByLabel('Subject')).toHaveValue('product');
+});
+
+test('a visitor can send five messages, not six', async ({ browser }) => {
+  const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': visitor() } });
+  const page = await context.newPage();
+  for (let i = 0; i < 6; i++) {
+    await page.goto('/contact');
+    await fillContact(page, 'many@example.com');
+    await page.getByRole('button', { name: 'Send message' }).click();
+    await expect(page.locator(i < 5 ? '.form-sent' : '.form-status .form-error')).toBeVisible();
+  }
+  await context.close();
+});
+
+test('programs that fill in the hidden field send nothing', async ({ page }) => {
+  await page.goto('/contact');
+  await fillContact(page, 'robot@example.com');
+  await page.locator('[name="leave_empty"]').fill('spam', { force: true });
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.locator('.form-sent')).toBeVisible();
+  expect(await received(page, 'robot@example.com')).toEqual([]);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the demo form shows both steps, keeps input after an error, and sends', async ({ page }) => {
+    const email = `plain-${Date.now()}@example.com`;
+    await page.goto('/demo');
+    await page.getByLabel('Type of business').selectOption('clinic');
+    await page.getByLabel('Number of branches').selectOption('1');
+    await page.getByLabel('Name', { exact: true }).fill('Test Person');
+    await page.getByLabel('Mobile').fill('+974 0000 0000');
+    await page.getByLabel('Country').selectOption('qatar');
+    await page.getByLabel('Work email').fill(email);
+    await page.getByRole('button', { name: 'Request a demo' }).click();
+    await expect(page.getByText('Enter your company’s name')).toBeVisible();
+    await expect(page.getByLabel('Type of business')).toHaveValue('clinic');
+    await page.getByLabel('Company').fill('Test Clinic');
+    await page.getByRole('button', { name: 'Request a demo' }).click();
+    await expect(page.getByRole('heading', { name: 'We have your request' })).toBeVisible();
+    expect(await received(page, email)).toHaveLength(1);
+  });
+});

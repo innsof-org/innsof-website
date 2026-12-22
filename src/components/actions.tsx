@@ -1,34 +1,31 @@
 import { useTranslations } from 'next-intl';
 import { site } from '@/config/site';
+import { Link } from '@/i18n/routing';
 
-/** Both links lead to the closing section until the demo form and the WhatsApp number are ready. */
+/** Opens WhatsApp once Innsof gives a number, and the contact page until then. */
+export function SalesLink({ className }: { className?: string }) {
+  const t = useTranslations('actions');
+  if (!site.whatsapp)
+    return (
+      <Link className={className} href="/contact">
+        {t('sales')}
+      </Link>
+    );
+  return (
+    <a className={className} href={`https://wa.me/${site.whatsapp}`}>
+      {t('sales')}
+    </a>
+  );
+}
+
 export function Actions() {
   const t = useTranslations('actions');
   return (
     <div className="actions">
-      <a className="button button-primary" href="#demo">
+      <Link className="button button-primary" href="/demo">
         {t('demo')}
-      </a>
-      <a className="button button-secondary" href="#offices">
-        {t('sales')}
-      </a>
-    </div>
-  );
-}
-
-export function ClosingActions() {
-  const t = useTranslations('actions');
-  return (
-    <div className="actions">
-      <a
-        className="button button-primary"
-        href={`mailto:${site.email}?subject=${encodeURIComponent('Demo request')}`}
-      >
-        {t('demo')}
-      </a>
-      <a className="button button-secondary" href="#offices">
-        {t('sales')}
-      </a>
+      </Link>
+      <SalesLink className="button button-secondary" />
     </div>
   );
 }

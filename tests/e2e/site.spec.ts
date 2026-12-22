@@ -9,6 +9,8 @@ const more = [
     (slug) => `/services/${slug}`,
   ),
   '/about',
+  '/contact',
+  '/demo',
 ];
 const pages = ['/', '/products', ...slugs.map((slug) => `/products/${slug}`), ...more].flatMap((path) => [
   path,

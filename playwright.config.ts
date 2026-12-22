@@ -9,5 +9,19 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   use: { baseURL: `http://localhost:${port}`, channel: 'chrome' },
   // Tests run against the production build. Run `pnpm build` first.
-  webServer: { command: `pnpm start --port ${port}`, port, reuseExistingServer: !process.env.CI },
+  webServer: [
+    { command: 'node tests/e2e/fake-email.mjs', port: 3101, reuseExistingServer: !process.env.CI },
+    {
+      command: `pnpm start --port ${port}`,
+      port,
+      reuseExistingServer: !process.env.CI,
+      // Enquiries go to the fake email service above, never to a real one.
+      env: {
+        RESEND_API_URL: 'http://localhost:3101',
+        RESEND_API_KEY: 'not-a-real-key',
+        ENQUIRIES_FROM: 'website@example.com',
+        ENQUIRIES_TO: 'sales@example.com',
+      },
+    },
+  ],
 });

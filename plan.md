@@ -182,9 +182,9 @@ These redirects live in `next.config.ts` under `redirects()`. A test asserts tha
 | Media storage | Payload upload adapter to **Cloudflare R2** or S3 | |
 | Video | **Mux**, Cloudflare Stream or YouTube | Do not ship the 171 MB MP4 from `/public` |
 | i18n | **next-intl** (English + Arabic with RTL) | Payload localisation for CMS content |
-| Forms | **React Hook Form + Zod**, submitted through **Server Actions** | One Zod schema shared by client and server |
-| Email | **Resend + React Email** | Notify info@ and sales@, and send an auto-reply to the user |
-| Spam / abuse | **Cloudflare Turnstile** + rate limiting (Upstash Ratelimit, or Postgres-based) | Replaces reCAPTCHA v2 |
+| Forms | **Zod**, submitted through one **Server Action** (`src/actions/enquiry.ts`) | One Zod schema shared by client and server. React's own form state was enough, so no form library. The forms also work without JavaScript |
+| Email | **Resend** | Plain text to the addresses in `ENQUIRIES_TO`. Sends nothing until the settings in `.env.example` are filled. The auto-reply to the visitor is not built |
+| Spam / abuse | Hidden trap field, and five enquiries per visitor in ten minutes | Counted in the server's memory. Before launch: add **Cloudflare Turnstile** (needs an account), and a shared store if the host runs several servers |
 | Lead storage | Form submissions saved in a Payload collection | Optionally push to a CRM or WhatsApp later |
 | SEO | Metadata API, `sitemap.ts`, `robots.ts`, `next/og` dynamic OG images, JSON-LD (Organization, LocalBusiness ×5, Product/SoftwareApplication, FAQPage, JobPosting, BlogPosting, BreadcrumbList) | |
 | Images | `next/image` (AVIF/WebP) | Re-export the 74 MB image set at about 1/10 the size |
@@ -282,8 +282,8 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Status (22 December 2026)**
 - The design is approved, and the Next.js build has started.
-- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, and About, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
-- Not built: all other pages, forms, CMS and database. The CMS and hosting wait for decisions 1 and 2. shadcn/ui and Motion will be added with the first form or gesture that needs them.
+- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Contact and Request a demo, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
+- Not built: all other pages, the CMS and the database. The CMS and hosting wait for decisions 1 and 2. The forms work but cannot send until someone chooses who receives enquiries and sets up the email service. shadcn/ui and Motion will be added when something needs them.
 - Not designed as previews: all other pages. `DESIGN.md` section 6 has a recipe for each.
 - Needed before launch: the product team's check of the redrawn screens (or real captures), a screen for low-stock alerts, a native speaker's review of the Arabic, and the open decisions below.
 
