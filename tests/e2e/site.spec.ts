@@ -11,6 +11,8 @@ const more = [
   '/about',
   '/blog',
   '/blog/cloud-erp-benefits',
+  '/resources',
+  '/resources/medcare-video',
   '/careers',
   '/careers/sql-developer',
   '/contact',
@@ -101,6 +103,16 @@ test('the Medcare visit changes screen while scrolling', async ({ page }) => {
   }
 });
 
+test('every brochure on Resources downloads as a PDF', async ({ page, request }) => {
+  await page.goto('/resources');
+  const links = page.locator('a[download]');
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    const response = await request.get((await link.getAttribute('href')) ?? 'missing');
+    expect(response.headers()['content-type']).toBe('application/pdf');
+  }
+});
+
 test('old addresses go to their new pages', async ({ request }) => {
   const moved = {
     '/aboutus': '/about',
@@ -112,6 +124,7 @@ test('old addresses go to their new pages', async ({ request }) => {
     '/contactus': '/contact',
     '/signup': '/demo',
     '/medcare-video': '/resources/medcare-video',
+    '/profile.pdf': '/brochures/innsof-profile.pdf',
     '/Home/Index': '/',
   };
   for (const [from, to] of Object.entries(moved)) {

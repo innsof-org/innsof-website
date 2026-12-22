@@ -17,6 +17,8 @@ const paths = [
   '/about',
   '/blog',
   ...articles.filter(({ body }) => body).map(({ slug }) => `/blog/${slug}`),
+  '/resources',
+  '/resources/medcare-video',
   '/careers',
   ...jobs.map(({ slug }) => `/careers/${slug}`),
   '/contact',

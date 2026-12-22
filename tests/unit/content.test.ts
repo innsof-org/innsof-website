@@ -1,8 +1,10 @@
+import { statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { oldSiteRedirects } from '@/config/redirects';
 import { offices } from '@/content/company';
 import { productPages } from '@/content/product-pages';
 import { products, solutions } from '@/content/products';
+import { brochures } from '@/content/resources';
 import { billTotal, favouriteMedicines, firstMedicine } from '@/content/screens';
 import { services } from '@/content/services';
 import { solutionPages } from '@/content/solution-pages';
@@ -26,6 +28,11 @@ describe('content', () => {
 
   test('phone numbers are in international format', () => {
     for (const { phone } of offices) expect(phone).toMatch(/^\+\d[\d ]{8,}$/);
+  });
+
+  test('brochure sizes match the files', () => {
+    for (const { file, megabytes } of brochures)
+      expect((statSync(`public/brochures/${file}`).size / 1e6).toFixed(1), file).toBe(megabytes);
   });
 
   test('no redirect points to another redirect', () => {

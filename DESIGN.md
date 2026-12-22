@@ -210,8 +210,8 @@ Same order at both sizes. One `night` section per page, plus the offices.
 | Industries (phase 2) | Product recipe |
 | Customers | h1, testimonials as full-width rows, closing call |
 | Blog index | h1, ArticleCards 3 across, 12 per page with numbered links |
-| Resources | h1, brochures as rows (name, PDF, size, "Download"), videos with captions and transcript |
-| Medcare video | h1, player, transcript, "Request a demo"; must keep the old QR-code URL working |
+| Resources | text-only hero, brochures as ruled rows (name, PDF, size, language, "Download"), the visit and the YouTube video as the same rows on `muted`, closing call. Videos open on YouTube; nothing is embedded |
+| Medcare video | text-only hero with both actions, the visit as five steps with screens, closing call. The old recording is not shown (plan.md section 8). A new one goes above the steps, which become its transcript. Printed QR codes lead here: keep the address |
 | Privacy, Terms | h1, updated date, contents list, 68ch text |
 | 404 and error | what happened, link to products, "Talk to sales" |
 | `/ar/...` | same recipes under §9 rules |

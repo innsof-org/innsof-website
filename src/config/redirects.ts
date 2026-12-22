@@ -31,6 +31,11 @@ const map: [from: string, to: string][] = [
   ['/logout', '/demo'],
   ['/profile', '/resources'],
   ['/medcare-video', '/resources/medcare-video'],
+  ...['profile', 'pharma', 'medcare', 'hrms', 'lims'].map((name): [string, string] => [
+    `/${name}.pdf`,
+    `/brochures/innsof-${name}.pdf`,
+  ]),
+  ['/videos/hms.mp4', '/resources/medcare-video'],
   ['/index', '/'],
   ['/home/:path*', '/'],
 ];

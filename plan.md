@@ -282,7 +282,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Status (22 December 2026)**
 - The design is approved, and the Next.js build has started.
-- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Contact, Request a demo, and Careers with a page for each role, and the Blog, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
+- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Contact, Request a demo, Careers with a page for each role, the Blog, and Resources with the Medcare visit, in both languages. The Team page waits for a current roster. Until launch, search engines are blocked and planned pages say "This page is being built".
 - Not built: all other pages, the CMS and the database. The CMS and hosting wait for decisions 1 and 2. The forms work but cannot send until someone chooses who receives enquiries and sets up the email service. shadcn/ui and Motion will be added when something needs them.
 - Not designed as previews: all other pages. `DESIGN.md` section 6 has a recipe for each.
 - Needed before launch: the product team's check of the redrawn screens (or real captures), a screen for low-stock alerts, a native speaker's review of the Arabic, and the open decisions below.
@@ -314,6 +314,8 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 - **HTTP headers:** CSP, HSTS, `X-Frame-Options`/`frame-ancestors`, `Referrer-Policy`, set in `next.config.ts` or middleware.
 - **Admin access:** the Payload admin uses strong auth and role-based access (admin, editor), and can be restricted by IP or Cloudflare Access.
 - **Backups:** daily Postgres dumps (extend the existing `backup_postgres.ps1` approach) and versioned R2 media.
+- **Take `/videos/hms.mp4` off the live site.** The recording shows saved usernames, a "password found in a data breach" warning, autofill lists and a computer's file folder. The new site shows the same visit as five steps instead. Change the passwords of the accounts it shows, and record a new video with demo data in a clean browser.
+- **Brochures:** update them. They give a different Qatar phone number from the website (+974 5005 6900, not +974 3332 4468), and the company profile says "over 20+ years", which is not confirmed.
 
 ---
 

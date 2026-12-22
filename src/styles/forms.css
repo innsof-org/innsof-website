@@ -220,20 +220,20 @@ main > .form-page {
   }
 }
 /* careers */
-.form-page.is-muted {
+:is(.form-page, .link-rows).is-muted {
   background: var(--color-muted);
 }
 .form-main > h2 {
   font-size: var(--text-h3-l);
   margin-block-end: var(--space-lg);
 }
-.job-facts {
+.facts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2xs) var(--space-lg);
   color: var(--color-muted-foreground);
 }
-.form-intro .job-facts {
+.form-intro .facts {
   margin-block-start: var(--space-md);
   font-size: var(--text-lead);
 }
@@ -242,11 +242,11 @@ main > .form-page {
   margin-block-start: var(--space-lg);
   white-space: pre-line;
 }
-.jobs ul:not(.job-facts) {
+.link-rows ul:not(.facts) {
   margin-block-start: var(--space-xl);
   border-block-end: 1px solid var(--color-border);
 }
-.jobs li:has(h3) {
+.link-rows li:has(h3) {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
@@ -256,24 +256,24 @@ main > .form-page {
   padding-block: var(--space-md);
   border-block-start: 1px solid var(--color-border);
 }
-.jobs h3 a {
+.link-rows h3 a {
   text-decoration: none;
 }
-.jobs h3 a::after {
+.link-rows h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.jobs li > span {
+.link-rows li > span {
   font-weight: 600;
 }
 @media (hover: hover) and (pointer: fine) {
-  .jobs li:hover h3 a {
+  .link-rows li:hover h3 a {
     text-decoration: underline;
   }
 }
 @media (width < 60rem) {
-  .jobs li:has(h3) {
+  .link-rows li:has(h3) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

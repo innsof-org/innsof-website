@@ -34,7 +34,7 @@ export default async function CareersPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <section className="jobs">
+      <section className="link-rows">
         <div className="page-container">
           <h2>{t('roles')}</h2>
           {jobs.length === 0 && <p>{t('noRoles')}</p>}

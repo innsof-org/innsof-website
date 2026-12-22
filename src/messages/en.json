@@ -19,6 +19,7 @@
   },
   "footer": {
     "about": "About",
+    "resources": "Resources",
     "careers": "Careers",
     "contact": "Contact"
   },
@@ -195,5 +196,25 @@
     "firstPublished": "First published on LinkedIn",
     "more": "More articles",
     "inEnglish": "This article is in English."
+  },
+  "resources": {
+    "metaTitle": "Brochures and videos",
+    "title": "Brochures and videos",
+    "lead": "Read about Innsof and its software, or follow a patient through a clinic visit.",
+    "brochures": "Brochures",
+    "size": "{megabytes} MB",
+    "inEnglish": "English",
+    "download": "Download",
+    "watch": "See it at work",
+    "visit": "A clinic visit in Medcare",
+    "visitFacts": "Five steps with screens",
+    "video": "Innsof company video",
+    "videoLength": "3 minutes",
+    "open": "Open"
+  },
+  "medcareVisit": {
+    "title": "A clinic visit in Medcare",
+    "lead": "Follow one patient from online booking to the pharmacy counter.",
+    "steps": "One visit, five steps"
   }
 }

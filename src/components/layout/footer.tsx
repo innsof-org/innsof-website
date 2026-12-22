@@ -40,7 +40,7 @@ export function Footer() {
           ))}
         </Group>
         <Group title={t('nav.company')}>
-          {(['about', 'careers', 'contact'] as const).map((page) => (
+          {(['about', 'resources', 'careers', 'contact'] as const).map((page) => (
             <li key={page}>
               <Link href={`/${page}`}>{t(`footer.${page}`)}</Link>
             </li>
