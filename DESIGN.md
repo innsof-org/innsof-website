@@ -317,7 +317,7 @@ Target **WCAG 2.2 AA**.
 
 ## 11. Tailwind v4 theme
 
-Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-arabic`.
+Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-arabic`. `--font-onest` ends in an Arial fallback that has Arabic letters, so `:lang(ar)` sets `--font-sans` again with the Arabic font before it, then "Arabic Stand-in" (Arial sized to match), so the page does not shift when the font arrives.
 
 ```css
 @import "tailwindcss";

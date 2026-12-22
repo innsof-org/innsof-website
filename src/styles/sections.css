@@ -1134,3 +1134,9 @@ footer li a {
     display: none;
   }
 }
+/* The Arabic labels just miss fitting side by side here. Always stacking them keeps the page still while the font loads. */
+@media (width < 30rem) {
+  :lang(ar) .actions:not(.form *) .button {
+    flex-basis: 100%;
+  }
+}
