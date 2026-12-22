@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "main": "Main",
+    "products": "Products",
+    "solutions": "Solutions",
+    "services": "Services",
+    "company": "Company",
+    "blog": "Blog",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to main content",
+    "home": "Innsof home",
+    "otherLanguage": "العربية"
+  },
+  "groups": { "healthcare": "Healthcare ERP", "business": "Business suite" },
+  "footer": { "about": "About", "careers": "Careers", "contact": "Contact" },
+  "actions": { "demo": "Request a demo", "sales": "Talk to sales" },
+  "closing": {
+    "title": "See it with your own workflow",
+    "text": "Tell us how your pharmacy or clinic runs. We’ll show you the screens your team would use.",
+    "offices": "Offices in five countries"
+  },
+  "home": {
+    "metaTitle": "Innsof: one system for pharmacies and clinics",
+    "metaDescription": "Innsof connects sales, stock, purchasing, HR and finance for pharmacies and clinics.",
+    "title": "One system for pharmacies and clinics",
+    "lead": "Innsof connects sales, stock, purchasing, HR and finance, so every team works from the same record.",
+    "try": "Add a medicine in the clinic. It appears on the pharmacy bill.",
+    "products": "Nine products, one record",
+    "modules": "What Pharma handles every day",
+    "services": "Consulting, web, mobile and data services",
+    "articles": "Latest articles",
+    "years": "years of experience",
+    "users": "users"
+  },
+  "medcare": {
+    "metaTitle": "Innsof Medcare: clinic software for every department",
+    "metaDescription": "Medcare runs appointments, billing, consultation, lab, radiology and pharmacy as one system.",
+    "title": "Clinic software for every department",
+    "lead": "Medcare runs appointments, billing, consultation, lab, radiology and pharmacy as one system.",
+    "onThisPage": "On this page",
+    "overview": "Overview",
+    "modules": "Modules",
+    "clients": "Clients",
+    "questions": "Questions",
+    "visitTitle": "Follow one visit through Medcare",
+    "visitLead": "What one department enters, the next can see, based on role.",
+    "beyond": "Beyond the visit",
+    "faqTitle": "Questions clinics ask"
+  },
+  "testimonial": { "uses": "Uses Innsof {product}" },
+  "soon": {
+    "title": "This page is being built",
+    "text": "It is part of the new website and isn’t ready yet."
+  },
+  "notFound": {
+    "title": "We couldn’t find that page",
+    "text": "The address may be wrong, or the page may have moved.",
+    "home": "Go to the home page"
+  }
+}

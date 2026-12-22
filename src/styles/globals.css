@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "./shell.css" layer(components);
+@import "./product-screens.css" layer(components);
+@import "./sections.css" layer(components);
+
+/* Tokens come from DESIGN.md section 11. Change them there first. */
+@theme static {
+  --color-background: #ffffff;
+  --color-foreground: #081733;
+  --color-muted: #f2f7fc;
+  --color-muted-foreground: #4a596f;
+  --color-card: #ffffff;
+  --color-card-foreground: #081733;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #081733;
+  --color-primary: #d32f00;
+  --color-primary-hover: #af2300;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #081733;
+  --color-accent: #f2f7fc;
+  --color-accent-foreground: #081733;
+  --color-border: #d8e1ea;
+  --color-input: #4a596f;
+  --color-ring: #1b449c;
+  --color-destructive: #a32a20;
+  --color-success: #106c3e;
+  --color-blue: #1b449c;
+  --color-blue-soft: #e3edff;
+  --color-azure: #0180c5;
+  --color-azure-deep: #006ba6;
+  --color-azure-soft: #dbf3ff;
+  --color-cyan: #00aeef;
+  --color-night: #06122c;
+  --color-night-2: #0e2043;
+  --color-night-border: #283c62;
+  --color-night-foreground: #f1f6fa;
+  --color-night-muted: #a5bad1;
+  --color-field-orange: #f15a26;
+  --color-field-amber: #faa21c;
+
+  --color-muted-strong: oklch(94.4% 0.016 245);
+  --color-success-soft: oklch(95% 0.035 155);
+
+  --text-h1: clamp(2.625rem, 4.9vw, 4.5rem);
+  --text-h1--line-height: 1.03;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 600;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+  --text-h2: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2--font-weight: 600;
+  --text-quote: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-quote--line-height: 1.18;
+  --text-quote--letter-spacing: -0.03em;
+  --text-quote--font-weight: 500;
+  --text-h3-l: clamp(1.625rem, 2.6vw, 2.25rem);
+  --text-h3-l--line-height: 1.25;
+  --text-h3-l--letter-spacing: -0.03em;
+  --text-h3-l--font-weight: 600;
+  --text-h3: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 600;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-article: 1.125rem;
+  --text-article--line-height: 1.7;
+  --text-label: 1rem;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 600;
+  --text-screen: 0.875rem;
+  --text-screen--line-height: 1.4;
+  --text-tag: 0.8125rem;
+  --text-tag--line-height: 1.4;
+
+  --text-stat: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-name: 1.25rem;
+  --text-total: 1.5625rem;
+  --tracking-heading: -0.035em;
+
+  --spacing: 0.25rem;
+  --spacing-section: clamp(4.5rem, 8.4vw, 7.5rem);
+  --container-page: 90rem; /* includes 64px gutters: 1312px of content */
+  --radius-tile: 16px;
+  --radius-window: 12px;
+  --radius-button: 10px;
+  --radius-part: 6px;
+  --radius-pill: 999px;
+  --shadow-window: 0 2px 4px rgb(5 20 47 / 0.08), 0 32px 64px -16px rgb(5 20 47 / 0.38);
+
+  --ease-in: initial; /* removed on purpose, see section 8 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-onest), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap: 120px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+@media (width <= 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap: 80px;
+  }
+}
+@media (width <= 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 56px;
+    --gap-columns: 16px;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  p:not([class]) {
+    max-width: 65ch;
+  }
+  b {
+    font-weight: 600;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 22%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .bg-night :focus-visible {
+    outline-color: var(--color-night-foreground);
+  }
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  button,
+  a,
+  summary {
+    touch-action: manipulation;
+  }
+}
+/* Unlayered on purpose: must beat the text-* utilities. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+:lang(ar) h1 {
+  line-height: 1.25;
+}
+:lang(ar) h2 {
+  line-height: 1.35;
+}
+:lang(ar) h3 {
+  line-height: 1.45;
+}
+:lang(ar) :is(body, p, li) {
+  line-height: 1.75;
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

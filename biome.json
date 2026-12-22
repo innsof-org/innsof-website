@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!docs",
+      "!.agents",
+      "!.claude",
+      "!.next",
+      "!test-results",
+      "!playwright-report",
+      "!next-env.d.ts",
+      "!**/*.md",
+      "!public",
+      "!skills-lock.json",
+      "!pnpm-lock.yaml"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "rules": { "complexity": { "noImportantStyles": "off" }, "style": { "noDescendingSpecificity": "off" } }
+  }
+}

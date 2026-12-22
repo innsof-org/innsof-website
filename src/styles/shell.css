@@ -1,0 +1,380 @@
+/* Buttons, header, menus, colour field and hero. See DESIGN.md section 5. */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.08;
+}
+h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-size: var(--text-h3);
+}
+h2 {
+  font-size: var(--text-h2);
+  max-width: 22ch;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+  max-width: 46ch;
+}
+main > section {
+  padding-block: var(--section-gap);
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+b {
+  font-weight: 600;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: var(--space-md);
+  inset-block-start: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.skip:focus-visible {
+  inset-block-start: var(--space-md);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font: 600 var(--text-body) / 1.2 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.button:active {
+  transform: scale(0.98);
+}
+.button-secondary {
+  background: var(--color-background);
+  border-color: var(--color-muted-foreground);
+  color: var(--color-foreground);
+}
+.button-small {
+  min-height: 44px;
+  padding-inline: var(--space-md);
+}
+:is(.button, button):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: end;
+}
+/* header */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-background);
+  border-block-end: 1px solid var(--color-border);
+}
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
+}
+.logo img {
+  width: 118px;
+  height: auto;
+}
+.main-nav {
+  display: flex;
+  gap: var(--space-xl);
+}
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-inline-start: auto;
+}
+.main-nav :is(a, button),
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  text-decoration: none;
+  cursor: pointer;
+  font: 500 var(--text-body) / 1.2 var(--font-sans);
+  white-space: nowrap;
+}
+.menu-button,
+.sheet-close {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+.mega {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  background: var(--color-background);
+  padding-block: var(--space-xl);
+  box-shadow: var(--shadow-window);
+  clip-path: inset(0 0 -100px 0);
+}
+.mega .page-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 4fr)) minmax(0, 3fr);
+  gap: var(--gap-columns);
+}
+.group-title {
+  color: var(--color-muted-foreground);
+  font-size: var(--text-body);
+  margin-block-end: var(--space-xs);
+}
+.mega a {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 60px;
+  text-decoration: none;
+}
+.mega a > span {
+  display: grid;
+}
+:is(.mega, .sheet) a > img {
+  flex: none;
+  padding: var(--space-3xs);
+  border-radius: var(--radius-part);
+  background: var(--color-muted);
+}
+.mega a span span {
+  color: var(--color-muted-foreground);
+}
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-foreground);
+  z-index: var(--z-modal);
+  background: var(--color-background);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-panel {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--gutter) 0;
+}
+.sheet .sheet-close {
+  display: grid;
+  align-self: flex-end;
+}
+.sheet nav {
+  flex: 1;
+}
+.sheet nav :is(a, button, summary) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font: 600 var(--text-name) / 1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.sheet summary {
+  justify-content: space-between;
+  list-style: none;
+}
+.sheet summary::-webkit-details-marker {
+  display: none;
+}
+.sheet nav details a {
+  min-height: 44px;
+  font-weight: 500;
+  font-size: var(--text-body);
+}
+details:not([open]) > summary .icon-open,
+details[open] > summary .icon-closed {
+  display: none;
+}
+.sheet-actions {
+  position: sticky;
+  inset-block-end: 0;
+  padding-block: var(--space-md) max(var(--space-md), env(safe-area-inset-bottom, 0px));
+  background: var(--color-background);
+}
+body:has(dialog[open]) {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    transform: translateX(100%);
+    transition:
+      transform 220ms var(--ease-drawer),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+  [dir="rtl"] .sheet {
+    transform: translateX(-100%);
+  }
+  .sheet[open] {
+    transform: none;
+    transition-duration: 300ms;
+  }
+  @starting-style {
+    .sheet[open] {
+      transform: translateX(100%);
+    }
+    [dir="rtl"] .sheet[open] {
+      transform: translateX(-100%);
+    }
+  }
+}
+/* the colour field */
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stop-blue {
+  stop-color: var(--color-blue);
+}
+.stop-azure {
+  stop-color: var(--color-azure);
+}
+.stop-cyan {
+  stop-color: var(--color-cyan);
+}
+.stop-orange {
+  stop-color: var(--color-field-orange);
+}
+.stop-amber {
+  stop-color: var(--color-field-amber);
+}
+/* hero */
+main > .hero {
+  padding-block: var(--space-xl) 0;
+}
+.hero > .page-container {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: end;
+}
+h1 {
+  max-width: 16ch;
+  font-size: clamp(2.625rem, 4.9vw, 4.5rem);
+  line-height: 1.03;
+}
+.ht .actions {
+  margin-block-start: var(--space-lg);
+}
+.hero-scene {
+  position: relative;
+  margin-block-start: calc(var(--space-lg) + var(--space-xs));
+  overflow: clip;
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+.hero-scene > .page-container {
+  position: relative;
+}
+.hero-note {
+  display: table;
+  max-width: none;
+  margin-block-end: var(--space-lg);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-button);
+  background: var(--color-night);
+  color: var(--color-night-foreground);
+  font-weight: 500;
+}
+.record {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 var(--gap-columns);
+}
+.record-clinic {
+  grid-area: 1 / 1 / 2 / 8;
+  align-self: start;
+  min-height: 470px;
+}
+.record-clinic .screen-body {
+  padding-inline-end: var(--space-3xl);
+}
+.record-clinic .table-rx :is(th, td):nth-child(n + 4) {
+  display: none;
+}
+.record-bill {
+  grid-area: 1 / 7 / 2 / 13;
+  margin-block-start: var(--space-3xl);
+  z-index: 1;
+}
+.record-bill .till > .screen-main {
+  min-height: 340px;
+}
+.record-clinic .screen-tabs span:nth-child(7) {
+  display: none;
+}

@@ -1,0 +1,31 @@
+import { describe, expect, test } from 'vitest';
+import { oldSiteRedirects } from '@/config/redirects';
+import { offices } from '@/content/company';
+import { billTotal, favouriteMedicines, firstMedicine } from '@/content/screens';
+import ar from '@/messages/ar.json';
+import en from '@/messages/en.json';
+
+const keys = (value: object, path = ''): string[] =>
+  Object.entries(value).flatMap(([key, child]) =>
+    typeof child === 'object' ? keys(child, `${path}${key}.`) : `${path}${key}`,
+  );
+
+describe('content', () => {
+  test('both languages have the same messages', () => {
+    expect(keys(ar).sort()).toEqual(keys(en).sort());
+  });
+
+  test('bill totals have no rounding errors', () => {
+    expect(billTotal([firstMedicine])).toBe('5.85');
+    expect(billTotal([firstMedicine, ...favouriteMedicines])).toBe('50.60');
+  });
+
+  test('phone numbers are in international format', () => {
+    for (const { phone } of offices) expect(phone).toMatch(/^\+\d[\d ]{8,}$/);
+  });
+
+  test('no redirect points to another redirect', () => {
+    const sources = oldSiteRedirects.map((item) => item.source);
+    for (const { destination } of oldSiteRedirects) expect(sources).not.toContain(destination);
+  });
+});

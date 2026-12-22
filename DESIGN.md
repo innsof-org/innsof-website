@@ -1,0 +1,392 @@
+# Innsof v2 design system: Showcase
+
+Read this before any UI work. It overrides every design skill. Change it on purpose; do not work around it.
+Sources: `plan.md`, `docs/content/`, old `wwwroot` logo. Copy marked **TO CONFIRM** is not approved.
+
+Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear, match it. Earlier systems are in `docs/design-preview-v3/DESIGN.v3.md`, `docs/design-preview-v4/DESIGN.v4.md` and `docs/design-preview-v5/DESIGN.v5.md`.
+
+**Idea:** a medicine added in the clinic appears on the pharmacy bill, and visitors can do it themselves in the first screen.
+**Look:** white pages, navy ink, large sharp product screens. The logo's blues, cyan and orange meet in one field of curves, arranged like its orb: blue at the start, a cyan sweep, orange at the end.
+**Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere.
+
+## 1. Principles
+
+1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
+2. **Gather the colour.** Do: use the full colour field once at the top and a darker one at the close. Don't: tint headings, icons or sections with it.
+3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
+4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Don't: use glass, glows, device frames or browser bars.
+5. **Let people try it.** Do: make a screen respond when that explains the product. Don't: play anything without the visitor.
+6. **State facts.** Do: "Track batches and expiry dates". Don't: "seamless", "cutting-edge", or any number, client, quote or price not in `docs/content/`.
+7. **Both directions from day one.** Do: logical properties (`ms-4`, `text-start`). Don't: `ml-4`, `text-left`.
+8. **Size carries the page.** Do: one heading and one sentence, then the screen. Don't: add labels above headings, tracked capitals or a second paragraph.
+
+## 2. Colour
+
+| Token | Hex | Use |
+|---|---|---|
+| `background` | `#FFFFFF` | page, header, footer, screens |
+| `muted` | `#F2F7FC` | product tiles, services band, table heads |
+| `foreground` | `#081733` | headings and text |
+| `muted-foreground` | `#4A596F` | second lines, captions, field and secondary button borders |
+| `border` | `#D8E1EA` | 1px dividers |
+| `primary` | `#D32F00` | the filled button |
+| `primary-hover` | `#AF2300` | filled button hover and pressed |
+| `blue` / `blue-soft` | `#1B449C` / `#E3EDFF` | Pharma, active items in screens, focus ring / marked row |
+| `azure` | `#0180C5` | Medcare token numbers, large only |
+| `azure-deep` / `azure-soft` | `#006BA6` / `#DBF3FF` | Medcare tile, chips and text / their tint |
+| `cyan` | `#00AEEF` | the logo's lettering; colour field only, never text or behind white text |
+| `night` / `night-2` | `#06122C` / `#0E2043` | the dark section, offices / its panels |
+| `night-foreground` / `night-muted` | `#F1F6FA` / `#A5BAD1` | text on dark |
+| `night-border` | `#283C62` | lines on dark |
+| `field-orange` / `field-amber` | `#F15A26` / `#FAA21C` | colour field; `field-orange` also on Business suite icons |
+| `destructive` / `success` | `#A32A20` / `#106C3E` | form messages; status in screens |
+
+**Colour field:** overlapping circle arcs in the logo's own colours. Each arc blends within one family, blue to azure or amber to orange; blue and orange meet only at an edge, because blending them turns grey. No text sits on the hero field except a `night` label. The closing field uses only `blue` and `azure-deep`, so white text is readable. No purple or magenta anywhere.
+Only Pharma and Medcare have a colour of their own. The other seven are told apart by name and letter; icon colour shows only the group.
+
+### Contrast (computed; ratios are rounded down)
+
+| Pair | Values | Ratio | Needs |
+|---|---|---|---|
+| `foreground` on `background` | `#081733` / `#FFFFFF` | 17.78 | 4.5 |
+| `foreground` on `muted` | `#081733` / `#F2F7FC` | 16.50 | 4.5 |
+| `muted-foreground` on `background` | `#4A596F` / `#FFFFFF` | 7.11 | 4.5 |
+| `muted-foreground` on `muted` | `#4A596F` / `#F2F7FC` | 6.60 | 4.5 |
+| `primary-foreground` on `primary` | `#FFFFFF` / `#D32F00` | 5.02 | 4.5 |
+| `primary-foreground` on `primary-hover` | `#FFFFFF` / `#AF2300` | 6.85 | 4.5 |
+| `white` on `blue` | `#FFFFFF` / `#1B449C` | 8.92 | 4.5 |
+| `white` on `azure-deep` | `#FFFFFF` / `#006BA6` | 5.74 | 4.5 |
+| `blue` on `blue-soft` | `#1B449C` / `#E3EDFF` | 7.57 | 4.5 |
+| `azure-deep` on `azure-soft` | `#006BA6` / `#DBF3FF` | 5.00 | 4.5 |
+| `azure` on `background` | `#0180C5` / `#FFFFFF` | 4.28 | 3 |
+| `success` on `background` | `#106C3E` / `#FFFFFF` | 6.48 | 4.5 |
+| `success` on `success tint` | `#106C3E` / `#DDF6E4` | 5.67 | 4.5 |
+| `destructive` on `background` | `#A32A20` / `#FFFFFF` | 7.21 | 4.5 |
+| `night-foreground` on `night` | `#F1F6FA` / `#06122C` | 17.07 | 4.5 |
+| `night-muted` on `night-2` | `#A5BAD1` / `#0E2043` | 8.07 | 4.5 |
+| `input` on `background` | `#4A596F` / `#FFFFFF` | 7.11 | 3 |
+| `ring` on `background` | `#1B449C` / `#FFFFFF` | 8.92 | 3 |
+
+## 3. Typography
+
+**Onest** for headings and text (400, 500, 600), **IBM Plex Sans Arabic** in Arabic (400, 500, 600). Self-hosted with `next/font`, `display: swap`. No italics.
+
+| Role | 390px | 1440px | Weight | Latin line height / tracking | Arabic line height |
+|---|---|---|---|---|---|
+| `h1` | 42px | 71px | 600 | 1.03 / -0.035em | 1.25 |
+| `display` (closing h2) | 44px | 84px | 600 | 1.08 / -0.035em | 1.35 |
+| `h2` | 32px | 52px | 600 | 1.08 / -0.035em | 1.35 |
+| `quote` | 32px | 52px | 500 | 1.18 / -0.03em | 1.35 |
+| `h3-l` (panels, steps, services) | 26px | 36px | 600 | 1.25 / -0.03em | 1.45 |
+| `h3` | 20px | 25px | 600 | 1.25 / -0.02em | 1.45 |
+| `lead` | 18px | 21px | 400 | 1.5 / 0 | 1.75 |
+| `body`, nav | 16px | 16px | 400, nav 500 | 1.55 / 0 | 1.75 |
+| `label`, buttons | 16px | 16px | 600 | 1.2 / 0 | 1.6 |
+| `screen` (inside product screens) | 14px, 13px for tags | 14px, 13px for tags | 400, 600 | 1.4 / 0 | English only |
+
+- **Arabic: `letter-spacing: 0` at every size.** Tracking breaks the joins between letters.
+- Measures: h1 16ch, h2 22ch, quotes 30ch, lead 46ch, body 62ch. `balance` on headings, `pretty` on paragraphs.
+- Sentence case everywhere. Curly quotes, `…` for ellipsis. Phone numbers, prices and quantities use `tabular-nums`.
+
+## 4. Space, grid, shape
+
+- **Base unit 4px.** Use 4, 8, 12, 16, 24, 40, 64, 96.
+- **Section padding:** 120px top and bottom at 1440, 72px at 390. Heading to content 64px.
+- **Container:** 1312px content width, centred. Gutters 64px (960+), 24px (640 to 959), 16px below.
+- **Grid:** 12 columns, 32px gap (24px between product tiles, 16px below 640). Tracks use `minmax(0, 1fr)`.
+- **Breakpoints:** 1024 desktop nav and stacking panels, 960 two columns, 768 tiles side by side.
+- **Radius:** tiles and panels 16px, screens 12px, buttons 10px, parts inside screens 6px.
+- **Shadow:** one, `shadow-window`, only on a screen that sits on the colour field. Elsewhere a screen gets a 1px line or bleeds off its tile.
+
+## 5. Components
+
+Shared states unless a row says otherwise:
+- **Focus:** 2px `blue` outline, 2px offset, appears instantly; `night-foreground` on dark.
+- **Disabled:** 50% opacity, native `disabled` attribute.
+- **Loading:** a `muted` block at the final size, no shimmer. Text ends in `…`.
+- **Error:** `destructive` text plus a 20px Lucide `circle-alert` icon.
+- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Links underline; nothing lifts or grows.
+
+### Button
+| Variant | Rest | Hover | Pressed |
+|---|---|---|---|
+| Primary | `primary` fill, white text | `primary-hover` | scale 0.98 |
+| Secondary | white, 1px `muted-foreground` border | `muted` fill | scale 0.98 |
+| On the closing field | primary white with dark text, secondary outline | light blue fill | scale 0.98 |
+
+52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
+
+### Header
+White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it.
+
+### MegaMenu
+Opens on click, Enter or Space. Full width, white, `shadow-window`. Three columns: **Healthcare ERP**, **Business suite**, **Solutions**. Item: 36px product icon, name, one grey line, min height 60px. Escape closes and returns focus; outside click closes.
+
+### MobileNav (under 1024)
+Full-screen white sheet. Rows 52px. Products (open, with icons) and Solutions fold; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
+
+### Footer
+White, because the logo's tagline is dark. Logo on columns 1-3, then four groups of links, 44px high. © line below.
+
+### ProductScreen
+The main building block: a live HTML version of a real Innsof screen.
+- Top bar 48px: orb from the logo, product name, the product's own menu with the open item in `blue`. No window buttons, address bar or device.
+- **Use only labels, fields and columns that exist in the product.** Sample data only: generic medicine names, no client, supplier, patient or staff names. Dates in the future.
+- Always `lang="en" dir="ltr"`. A screen that is only a picture is `inert`, with an `aria-label` on its group.
+- It responds to its own width (container queries): side panels go under 832px, extra menu items under 640px, then the least useful columns. Text never shrinks.
+- Never let a column be cut in half. Rows may run off the bottom of a tile.
+
+### ColourField
+SVG arcs behind the hero and the close (section 2). `aria-hidden`. Mirrored in Arabic.
+
+### Hero
+- h1 on columns 1-7, one sentence and both actions on 8-12, then the ColourField with product screens, cut by the fold. All text and actions visible at 1280x800.
+- **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
+- **Product:** one screen, 1120px wide, centred. Page links (Overview, Modules, Clients, Questions) follow it.
+- **Other pages:** h1 and one sentence, no field.
+- The h1 has at most 7 words.
+
+### ProductTile
+Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one, until real screens exist. On phones only Pharma and Medcare keep their screen.
+
+### StackedModules
+On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px, each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
+
+### PinnedVisit
+Medcare's five steps: Patient portal, Reception and billing, OP consultation, Lab and radiology, Pharmacy. Steps scroll on columns 1-4; the screen stays centred on 5-12 and changes at the middle of the window. The current step is dark, the rest grey. Below 960 each step carries its own screen. Without JavaScript the first screen shows.
+
+### FAQ
+`details` rows with 1px lines, plus that becomes minus, more than one can be open, first open on load. Heading on 1-4, rows on 5-12.
+
+### Testimonial
+Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. Two stats may stand at the far end in `blue`. Empty: hide the section.
+
+### ArticleCard
+Cover 16:9 with 16px radius, title, date. The newest takes 6 columns, the next two 3 each. No cover: a `muted` block. Empty: "No articles yet. See our products."
+
+### Closing
+ColourField in `blue` and `azure-deep`, `display` h2, one sentence, both actions. The field ends with this block. Offices follow below it on plain `night`.
+
+### Offices
+Five columns with a line above each: country, phone (`tel:` in E.164), address. One shared email beside the heading. Missing field: leave it blank. Numbers **TO CONFIRM**.
+
+### JobCard
+A full-width row, 1px `line` between rows, min height 88px: title, location, type, experience, "View role". Hover underlines the title. Closed job: "Closed" label, still readable, no apply button. Empty: "No open roles right now. Send your CV and we'll keep it on file." (**TO CONFIRM** that HR agrees.) Load error: "Roles didn't load. Refresh the page or email info@innsof.com."
+
+### DemoForm
+- Step 1: business type, products of interest, number of branches. Step 2: name, work email, mobile, company, country, message (optional). Progress reads "Step 1 of 2".
+- Fields 48px tall, 16px text, visible label above, 10px radius, hint below. Focus: 2px `ring` outline. Error: 1px `destructive` border, icon and message below the field.
+- `autocomplete`, `type`, `inputmode` and `name` on every field. Mobile accepts spaces and `+`. Country is a native `<select>` with set text and background colours.
+- Submit stays enabled until the request starts. On failure focus the first bad field and keep all input. Server error: "Your request wasn't sent. Try again, or message us on WhatsApp."
+- Success replaces the form with an h2, what happens next, and "Talk to sales"; focus moves to that h2. Response time **TO CONFIRM**. Warn before leaving with unsaved input.
+- Contact and job application forms use the same parts. CV upload: PDF or DOCX, 5MB max, shows file name, size and "Remove".
+
+## 6. Page recipes
+
+Same order at both sizes. One `night` section per page, plus the offices.
+
+**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 Testimonial (Raf Healthcare) with two stats, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
+
+**Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or StackedModules, 3 more modules on `night`, 4 Testimonial if matched, 5 FAQ, 6 Closing with Offices. No screen yet: hero with a plain ColourField, 240px tall.
+
+**Solution:** 1 Hero with one screen, 2 features (2 across), 3 products that include it as tiles, 4 Closing.
+
+**Service:** 1 Hero, 2 what we do (2 across), 3 related solutions, 4 Testimonial if matched, 5 Closing. Overview page: hero then four rows linking to each service.
+
+**Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 two related posts, 6 Closing.
+
+**Careers:** 1 Hero, 2 open roles as JobCards, 3 how we hire (**TO CONFIRM**, omit until supplied), 4 "Send your CV". Role page: title, facts row, description (68ch), application form.
+
+**Contact:** 1 h1 and one line, 2 form (1-7) beside WhatsApp, email and phone (9-12), 3 Offices. 390: WhatsApp and phone come before the form.
+
+**Demo:** 1 h1 and one line, 2 DemoForm (1-7) beside one ProductScreen (8-12). Header shows only logo and language. 390: form first, screen hidden.
+
+**Other page types in plan.md §3**
+| Page | Sections |
+|---|---|
+| About | hero, who we are, vision and mission, five values as rows, leadership, offices, closing call |
+| Team | h1, leadership with bios, team grid (4 across, 2 at 390), closing call |
+| Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
+| Industries (phase 2) | Product recipe |
+| Customers | h1, testimonials as full-width rows, closing call |
+| Blog index | h1, ArticleCards 3 across, 12 per page with numbered links |
+| Resources | h1, brochures as rows (name, PDF, size, "Download"), videos with captions and transcript |
+| Medcare video | h1, player, transcript, "Request a demo"; must keep the old QR-code URL working |
+| Privacy, Terms | h1, updated date, contents list, 68ch text |
+| 404 and error | what happened, link to products, "Talk to sales" |
+| `/ar/...` | same recipes under §9 rules |
+
+## 7. Imagery
+
+- **Product screens** are the pictures. The preview redraws them from the live site's captures and video, with simplified colours. **Before launch, check each one against the current product**, or replace it with a real capture 2400px wide with clean demo data.
+- **Never publish** client or branch names, suppliers, cost prices, patient details or staff names. Screens on the current site show some of these.
+- **Product icons:** the nine existing letter shapes, recoloured: `blue` for Healthcare ERP (`azure-deep` for Medcare), `field-orange` for Business suite, on plain white with no shadow. Use at 28, 36 or 40px. In menus they sit on a `muted` square. On a coloured tile they sit on a white 10px-radius square.
+- **Icons:** Lucide, 1.75px stroke, 20px, for menu, close, chevron, plus and form messages.
+- **Photographs:** only article covers and, later, Innsof's own people on About and Careers. No stock.
+- **Missing image:** a `muted` block at the same ratio. Never a broken image.
+- **Alt text:** say what is shown. Decorative images take `alt=""`.
+
+## 8. Motion
+
+Motion answers scrolling or a press. Nothing plays by itself; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant. Only `transform`, `opacity` and colour move. Never `ease-in`.
+
+| Element (term) | Trigger | Property and distance | Duration | Easing | Reduced motion |
+|---|---|---|---|---|---|
+| Screens in tiles and product hero (scroll-driven rise) | entering the window | translateY 32px to 0, no fade | tied to scroll | linear | none |
+| Added medicine row (enter) | press | opacity 0 to 1, translateY -8px to 0, tint clears | 420ms | `ease-out` | instant |
+| StackedModules (sticky stack) | scroll | native scroll, 14px steps | tied to scroll | none | same |
+| Pinned screen (crossfade) | step reaches the middle of the window | opacity 0 to 1 | 420ms | `ease-in-out` | instant |
+| Button, medicine chip (press feedback) | pointer down | scale 0.98 | 120ms | `ease-out` | colour only |
+| Button, step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
+| Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |
+| Mobile nav close | tap | translateX to 100% | 220ms | `ease-drawer` | none |
+| Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | same |
+| Form spinner (loop) | after 200ms of waiting | rotate 360deg | 700ms per turn | linear | static icon and "Sending…" |
+| Demo step change (direction-aware) | "Next" or "Back" click | opacity, translateX 8px | 200ms | `ease-out` | opacity 120ms |
+
+The mega menu and FAQ open instantly. The preview shows the mobile nav without its slide.
+
+## 9. RTL and Arabic
+
+Set `lang="ar" dir="rtl"` on `<html>`. Build with logical properties so one component serves both.
+
+| Mirrors | Does not mirror |
+|---|---|
+| Layout, columns, text alignment, header order | Logo, product screenshots, photos, video |
+| Arrows, chevrons, "Next" and "Previous" icons | Checks, plus and minus, phone, WhatsApp, play, clocks |
+| Breadcrumbs, progress | Charts and numbers inside screens |
+| Sheet side, tab order, swipe direction | Media player timeline |
+| Pinned visit (text and screen swap sides) | The order of what a screenshot shows |
+
+- **Mixed text:** wrap Latin names, emails and codes in `<bdi>`. Brand names stay Latin with `translate="no"`: "Innsof Pharma", "Medcare".
+- **Phone numbers, emails, URLs:** `dir="ltr"` inside `<bdi>`, aligned to the start. Email, phone and URL inputs are `dir="ltr"`; name and message inputs use `dir="auto"`.
+- **Numbers:** Western digits (0-9) in both languages, with `Intl.NumberFormat('ar-QA-u-nu-latn')`. "20+" is wrapped in `<bdi dir="ltr">`. Dates: `Intl.DateTimeFormat('ar-QA-u-nu-latn', { timeZone: 'Asia/Qatar' })`, so server and browser agree. Digit style **TO CONFIRM** with Arabic readers.
+- **Punctuation:** Arabic comma `،`, semicolon `؛`, question mark `؟`, quotes `«…»`.
+- **Untranslated text** (article titles, quotes): wrap in `<bdi lang="en">` so its punctuation stays in place; it still aligns to the page start.
+- **Language choice:** from the URL, then `Accept-Language`. Never from IP address. Always show the switch.
+- **Length:** allow 30% longer text; no fixed-width buttons.
+- **Screenshots:** use Arabic product screens if the product has them (**TO CONFIRM**), else English with an Arabic caption.
+
+**Animations that flip:** mobile nav slide, demo step change. Multiply X by -1 for RTL. **Do not flip:** anything vertical, scale, opacity.
+
+## 10. Accessibility and UX
+
+Target **WCAG 2.2 AA**.
+
+**Structure**
+- One h1; heading levels never skip. "Skip to main content" is the first focusable item. Landmarks: header, nav, main, footer.
+- Links navigate, buttons act. No click handlers on `div`. Icon-only buttons have `aria-label`; decorative icons have `aria-hidden="true"`.
+- Preload the two font files used above the fold. Every image has width, height and alt. Below the first screen: `loading="lazy"`.
+
+**Keyboard and focus**
+- Everything works by keyboard. Focus follows visual order. `:focus-visible` ring from §5; never remove an outline without it.
+- `scroll-padding-top: 96px`, so the sticky header never hides the focused item.
+- Escape closes menus and sheets and returns focus to the trigger. Tabs, where a page has them, use arrow keys, Home and End.
+
+**Touch and phones (390px)**
+- Targets 44x44px or more, 8px apart. Text links inside a paragraph are exempt.
+- Fields are 16px text, so iOS doesn't zoom. Never `maximum-scale=1` or `user-scalable=no`.
+- `viewport-fit=cover`; pad pinned bars with `env(safe-area-inset-*, 0px)`. `100svh` for heroes, `100dvh` for sheets, never `100vh`.
+- `touch-action: manipulation` on controls. `-webkit-tap-highlight-color: transparent` with a pressed state on every control.
+- `user-select: none` on controls only. Addresses, phones and prices stay selectable.
+- `overscroll-behavior: contain` in sheets. On `<html>`, `none` only under `(pointer: fine)`, so phones keep pull-to-refresh.
+- Hover never hides content or an action. `theme-color` is `#FFFFFF`; `color-scheme: light`.
+- No sideways page scroll at 320px or at 400% zoom.
+
+**Forms**
+- Every field has a visible label. Placeholders are examples ending in `…`, never the label.
+- Check on blur after the first submit. Errors say the fix: "Enter an email like name@company.com". Link them with `aria-describedby` and `aria-invalid`.
+- Status messages use `aria-live="polite"`. Paste always works. `spellcheck="false"` on email. Mark optional fields, not required ones.
+- Consent checkbox: label and box are one target, unticked by default.
+- Spam check is Turnstile in managed mode; no puzzle as the only route. Always show the WhatsApp alternative.
+
+**Content**
+- Filters, form steps and open FAQs are in the URL. Long names wrap (`overflow-wrap: anywhere`), flex children have `min-width: 0`.
+- Empty lists show a sentence and one next action. Errors say what happened and what to do.
+- Video has captions, a transcript and no autoplay. Nothing flashes.
+
+## 11. Tailwind v4 theme
+
+Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-arabic`.
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FFFFFF; --color-foreground: #081733;
+  --color-muted: #F2F7FC; --color-muted-foreground: #4A596F;
+  --color-card: #FFFFFF; --color-card-foreground: #081733;
+  --color-popover: #FFFFFF; --color-popover-foreground: #081733;
+  --color-primary: #D32F00; --color-primary-hover: #AF2300; --color-primary-foreground: #FFFFFF;
+  --color-secondary: #FFFFFF; --color-secondary-foreground: #081733;
+  --color-accent: #F2F7FC; --color-accent-foreground: #081733;
+  --color-border: #D8E1EA; --color-input: #4A596F; --color-ring: #1B449C;
+  --color-destructive: #A32A20; --color-success: #106C3E;
+  --color-blue: #1B449C; --color-blue-soft: #E3EDFF;
+  --color-azure: #0180C5; --color-azure-deep: #006BA6; --color-azure-soft: #DBF3FF; --color-cyan: #00AEEF;
+  --color-night: #06122C; --color-night-2: #0E2043; --color-night-border: #283C62;
+  --color-night-foreground: #F1F6FA; --color-night-muted: #A5BAD1;
+  --color-field-orange: #F15A26; --color-field-amber: #FAA21C;
+
+  --text-h1: clamp(2.625rem, 4.9vw, 4.5rem); --text-h1--line-height: 1.03; --text-h1--letter-spacing: -0.035em; --text-h1--font-weight: 600;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem); --text-display--line-height: 1.08; --text-display--letter-spacing: -0.035em; --text-display--font-weight: 600;
+  --text-h2: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-h2--line-height: 1.08; --text-h2--letter-spacing: -0.035em; --text-h2--font-weight: 600;
+  --text-quote: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-quote--line-height: 1.18; --text-quote--letter-spacing: -0.03em; --text-quote--font-weight: 500;
+  --text-h3-l: clamp(1.625rem, 2.6vw, 2.25rem); --text-h3-l--line-height: 1.25; --text-h3-l--letter-spacing: -0.03em; --text-h3-l--font-weight: 600;
+  --text-h3: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-h3--line-height: 1.25; --text-h3--letter-spacing: -0.02em; --text-h3--font-weight: 600;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-lead--line-height: 1.5;
+  --text-body: 1rem; --text-body--line-height: 1.55;
+  --text-article: 1.125rem; --text-article--line-height: 1.7;
+  --text-label: 1rem; --text-label--line-height: 1.2; --text-label--font-weight: 600;
+  --text-screen: 0.875rem; --text-screen--line-height: 1.4;
+  --text-tag: 0.8125rem; --text-tag--line-height: 1.4;
+
+  --spacing: 0.25rem;
+  --spacing-section: clamp(4.5rem, 8.4vw, 7.5rem);
+  --container-page: 90rem; /* includes 64px gutters: 1312px of content */
+  --radius-tile: 16px; --radius-window: 12px; --radius-button: 10px; --radius-part: 6px;
+  --shadow-window: 0 2px 4px rgb(5 20 47 / 0.08), 0 32px 64px -16px rgb(5 20 47 / 0.38);
+
+  --ease-in: initial; /* removed on purpose, see section 8 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-onest), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+  @media (pointer: fine) { html { overscroll-behavior: none; } }
+  html, body { overflow-x: clip; }
+  body { background: var(--color-background); color: var(--color-foreground); font-synthesis: none; }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  .bg-night :focus-visible { outline-color: var(--color-night-foreground); }
+  input, select, textarea { font-size: 1rem; }
+  button, a, summary { touch-action: manipulation; }
+}
+/* Unlayered on purpose: must beat the text-* utilities. */
+:lang(ar) { letter-spacing: 0 !important; }
+:lang(ar) h1 { line-height: 1.25; }
+:lang(ar) h2 { line-height: 1.35; }
+:lang(ar) h3 { line-height: 1.45; }
+:lang(ar) :is(p, li) { line-height: 1.75; }
+```
+
+## 12. Open decisions
+
+| # | Decision | Until then |
+|---|---|---|
+| 1 | Product team checks the redrawn screens, or supplies real 2400px captures | redrawn screens in the preview only |
+| 2 | Screens for RIS, HRMS, E-commerce and low-stock alerts | tiles without a screen; Inventory shows expiry dates |
+| 3 | WhatsApp number: one or per country | button links to `/contact` |
+| 4 | Stats: 20+ years, 1000+ users. The site also says 10+ products but lists 9 | hidden in production |
+| 5 | Permission for client names and quotes | names only, as on the current site |
+| 6 | Office phone numbers and addresses | values in `docs/content/` |
+| 7 | Arabic copy and digit style, reviewed by a native speaker | proposals only |
+| 8 | Demo response time, CV retention, hiring steps | omitted |
+| 9 | Arabic screens in the product | English screens, Arabic page copy |

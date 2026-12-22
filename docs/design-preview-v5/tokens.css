@@ -1,0 +1,24 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(100% 0 0); --color-paper-2: oklch(97.4% 0.008 300); --color-paper-3: oklch(94.6% 0.015 300);
+  --color-ink: oklch(20% 0.075 293); --color-ink-2: oklch(33% 0.07 293); --color-muted: oklch(46% 0.045 293);
+  --color-rule: oklch(90.5% 0.016 300);
+  --color-accent: oklch(56.5% 0.205 34); --color-accent-deep: oklch(49% 0.18 34); --color-accent-ink: oklch(100% 0 0); --color-focus: oklch(45% 0.23 288);
+  --color-purple: oklch(45% 0.23 288); --color-purple-soft: oklch(94.5% 0.03 295);
+  --color-magenta: oklch(58% 0.27 328); --color-magenta-deep: oklch(49% 0.225 328); --color-magenta-soft: oklch(95% 0.03 328);
+  --color-orange: oklch(68% 0.2 40); --color-peach: oklch(84% 0.1 55);
+  --color-night: oklch(17% 0.065 293); --color-night-2: oklch(23% 0.08 293); --color-night-rule: oklch(34% 0.08 293); --color-night-ink: oklch(97% 0.01 300); --color-night-muted: oklch(77% 0.045 295);
+  --color-done: oklch(47% 0.11 155); --color-done-soft: oklch(95% 0.035 155);
+  --font-display: "Onest", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 16px; --radius-win: 12px; --radius-part: 6px; --radius-btn: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-win: 0 2px 4px oklch(20% 0.075 293 / 0.08), 0 32px 64px -16px oklch(20% 0.075 293 / 0.38);
+  --tracking-display: -0.035em;
+}

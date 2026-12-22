@@ -1,0 +1,60 @@
+import Image from 'next/image';
+import { useLocale, useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
+import { socialLinks } from '@/content/company';
+import { productGroups, solutions } from '@/content/products';
+import { Link } from '@/i18n/routing';
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="group-title">{title}</p>
+      <ul>{children}</ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  const t = useTranslations();
+  const locale = useLocale();
+  return (
+    <footer>
+      <div className="page-container">
+        <Image src="/images/logo.svg" alt="Innsof" width={172} height={61} />
+        {productGroups.map((group) => (
+          <Group key={group.id} title={t(`groups.${group.id}`)}>
+            {group.items.map((product) => (
+              <li key={product.slug}>
+                <Link href={`/products/${product.slug}`} lang="en">
+                  {product.name}
+                </Link>
+              </li>
+            ))}
+          </Group>
+        ))}
+        <Group title={t('nav.solutions')}>
+          {solutions.map((solution) => (
+            <li key={solution.slug}>
+              <Link href={`/solutions/${solution.slug}`}>{solution.name[locale]}</Link>
+            </li>
+          ))}
+        </Group>
+        <Group title={t('nav.company')}>
+          {(['about', 'careers', 'contact'] as const).map((page) => (
+            <li key={page}>
+              <Link href={`/${page}`}>{t(`footer.${page}`)}</Link>
+            </li>
+          ))}
+          {socialLinks.map((link) => (
+            <li key={link.name}>
+              <a href={link.href} lang="en">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </Group>
+        <p className="legal">© {new Date().getFullYear()} Innsof Pvt Ltd</p>
+      </div>
+    </footer>
+  );
+}

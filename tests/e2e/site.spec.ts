@@ -1,0 +1,105 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const pages = ['/', '/ar', '/products/medcare', '/ar/products/medcare'];
+
+for (const path of pages) {
+  test(`${path} is accessible, with one h1 and no errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('dir', path.startsWith('/ar') ? 'rtl' : 'ltr');
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test(`${path} never scrolls sideways or cuts a screen`, async ({ page }) => {
+    await page.goto(path);
+    for (const width of [320, 375, 600, 768, 900, 1024, 1100, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const problems = await page.evaluate(() => {
+        const found = document.documentElement.scrollWidth > innerWidth ? ['page scrolls sideways'] : [];
+        for (const cell of document.querySelectorAll('.screen :is(td, th, button)')) {
+          const right = cell.closest('.screen')?.getBoundingClientRect().right ?? 0;
+          if (cell.getBoundingClientRect().right > right + 2) found.push(`cut: ${cell.textContent}`);
+        }
+        return found;
+      });
+      expect(problems, `at ${width}px`).toEqual([]);
+    }
+  });
+}
+
+test('a medicine added in Medcare appears on the Pharma bill', async ({ page }) => {
+  await page.goto('/');
+  const bill = page.getByRole('group', { name: 'Pharma point of sale' }).first();
+  const medicine = page.getByRole('button', { name: 'Vitamin C' });
+  await expect(bill.locator('.till-total')).toContainText('QAR 5.85');
+  await medicine.click();
+  await expect(medicine).toHaveAttribute('aria-pressed', 'true');
+  await expect(bill.locator('tbody tr')).toHaveCount(2);
+  await expect(bill.locator('.till-total')).toContainText('QAR 17.85');
+  await medicine.press('Enter');
+  await expect(bill.locator('.till-total')).toContainText('QAR 5.85');
+});
+
+test('the product menu works from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Products' });
+  await button.press('Enter');
+  await expect(page.locator('#mega')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#mega')).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('the phone menu opens, closes and changes language', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/products/medcare');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await menu.getByRole('link', { name: 'العربية' }).click();
+  await expect(page).toHaveURL('/ar/products/medcare');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('the Medcare visit changes screen while scrolling', async ({ page }) => {
+  await page.goto('/products/medcare');
+  const steps = page.locator('.visit > ol > li');
+  for (const i of [0, 2, 4]) {
+    await steps.nth(i).evaluate((step) => step.scrollIntoView({ block: 'center' }));
+    await expect(page.locator('.visit-screen').nth(i)).toHaveClass(/is-on/);
+  }
+});
+
+test('old addresses go to their new pages', async ({ request }) => {
+  const moved = {
+    '/aboutus': '/about',
+    '/product/rims': '/products/ris',
+    '/product/medcare': '/products/medcare',
+    '/Pharma': '/products/pharma',
+    '/Product/Financial': '/products/financials',
+    '/module/asset-management': '/solutions/asset-management',
+    '/contactus': '/contact',
+    '/signup': '/demo',
+    '/medcare-video': '/resources/medcare-video',
+    '/Home/Index': '/',
+  };
+  for (const [from, to] of Object.entries(moved)) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(response.headers().location, from).toBe(to);
+  }
+});
+
+test('unknown addresses return 404', async ({ request }) => {
+  expect((await request.get('/no-such-page')).status()).toBe(404);
+});
