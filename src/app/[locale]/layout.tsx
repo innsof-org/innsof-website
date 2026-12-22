@@ -38,6 +38,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
       className={`${onest.variable} ${plexArabic.variable}`}
+      // Browser extensions add their own attributes to this tag before React starts. Covers this tag only.
+      suppressHydrationWarning
     >
       <body>
         <NextIntlClientProvider>
