@@ -188,7 +188,7 @@ A full-width row, 1px `line` between rows, min height 88px: title, location, typ
 
 Same order at both sizes. One `night` section per page, plus the offices.
 
-**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 ClientQuotes with two stats and a link to Customers, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
+**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 ClientQuotes with Stats and a link to Customers, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Articles, 7 Closing with Offices.
 
 **Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or three to four StackedModules on `night`, 3 more modules (Medcare: on `night`; others: ruled rows on `muted`, like Services on Home), 4 Testimonial if it is about this product, 5 FAQ, 6 Closing with Offices. Titles, screens and questions live in `src/content/product-pages.ts`.
 
@@ -207,7 +207,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 **Other page types in plan.md §3**
 | Page | Sections |
 |---|---|
-| About | text-only hero, vision and mission on `night`, who we are with the two stats, five values as rows, leadership with photos, closing call with offices |
+| About | text-only hero, vision and mission on `night`, who we are with Stats, five values as rows, leadership with photos, closing call with offices |
 | Team | h1, leadership with bios, team grid (4 across, 2 at 390), closing call |
 | Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
 | Industries (phase 2) | Product recipe |
@@ -387,7 +387,7 @@ Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-a
 | 1 | Product team checks the redrawn screens, or supplies real 2400px captures | redrawn screens in the preview only |
 | 2 | A screen for low-stock alerts. RIS, HRMS, LIMS, Retail POS and E-commerce screens are redrawn from the old site's images and need the same check as row 1 | Inventory shows expiry dates |
 | 3 | WhatsApp number: one or per country | button links to `/contact` |
-| 4 | Stats: 20+ years, 1000+ users. The site also says 10+ products but lists 9 | hidden in production |
+| 4 | Stats: 20+ years, 1000+ users | hidden in production. The nine products and five countries are counted from the content, so they always show |
 | 5 | Permission for client names and quotes | names only, as on the current site |
 | 6 | Office phone numbers and addresses | values in `docs/content/` |
 | 7 | Arabic copy and digit style, reviewed by a native speaker | proposals only |

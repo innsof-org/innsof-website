@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
 import { Closing } from '@/components/sections/closing';
+import { FeatureGrid } from '@/components/sections/feature-grid';
 import { ProductTiles } from '@/components/sections/product-tiles';
+import { benefits } from '@/content/benefits';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -38,6 +40,7 @@ export default async function ProductsPage({ params }: Props) {
           <ProductTiles headingLevel="h2" />
         </div>
       </section>
+      <FeatureGrid title={t('benefits')} items={benefits} />
       <Closing />
     </>
   );

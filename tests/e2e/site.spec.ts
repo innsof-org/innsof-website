@@ -174,6 +174,7 @@ test('old addresses go to their new pages', async ({ request }) => {
     '/Product/Financial': '/products/financials',
     '/module/asset-management': '/solutions/asset-management',
     '/contactus': '/contact',
+    '/termofservice': '/terms',
     '/signup': '/demo',
     '/medcare-video': '/resources/medcare-video',
     '/profile.pdf': '/brochures/innsof-profile.pdf',

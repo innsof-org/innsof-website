@@ -35,8 +35,8 @@
     "offices": "Offices in five countries"
   },
   "home": {
-    "metaTitle": "Innsof: one system for pharmacies and clinics",
-    "metaDescription": "Innsof connects sales, stock, purchasing, HR and finance for pharmacies and clinics.",
+    "metaTitle": "Pharmacy and clinic management software | Innsof",
+    "metaDescription": "Pharmacy software and clinic management software in one system. Innsof connects sales, stock, purchasing, HR and finance.",
     "title": "One system for pharmacies and clinics",
     "lead": "Innsof connects sales, stock, purchasing, HR and finance, so every team works from the same record.",
     "try": "Add a medicine in the clinic. It appears on the pharmacy bill.",
@@ -85,11 +85,14 @@
     "metaTitle": "Innsof products for healthcare and business",
     "metaDescription": "Nine connected products for pharmacies, clinics, laboratories, radiology centres and shops.",
     "title": "Nine products, one record",
-    "lead": "Start with the product your team needs. Add others later, and they share the same data."
+    "lead": "Start with the product your team needs. Add others later, and they share the same data.",
+    "benefits": "What one system changes"
   },
   "stats": {
     "years": "years of experience",
-    "users": "users"
+    "users": "users",
+    "products": "products",
+    "countries": "countries with an office"
   },
   "solution": {
     "features": "{name}, in detail",

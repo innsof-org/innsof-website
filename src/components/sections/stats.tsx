@@ -1,24 +1,31 @@
 import { useTranslations } from 'next-intl';
 import { showStats } from '@/config/site';
+import { offices } from '@/content/company';
+import { products } from '@/content/products';
 
-/** Company figures. Hidden on the live site until Innsof confirms them. */
+/** Company figures. Years and users stay hidden on the live site until Innsof confirms them. */
 export function Stats() {
   const t = useTranslations('stats');
-  if (!showStats) return null;
+  const figures = [
+    ...(showStats
+      ? ([
+          ['20+', 'years'],
+          ['1000+', 'users'],
+        ] as const)
+      : []),
+    [String(products.length), 'products'] as const,
+    [String(offices.length), 'countries'] as const,
+  ];
   return (
     <ul className="proof">
-      <li>
-        <b>
-          <bdi dir="ltr">20+</bdi>
-        </b>
-        <span>{t('years')}</span>
-      </li>
-      <li>
-        <b>
-          <bdi dir="ltr">1000+</bdi>
-        </b>
-        <span>{t('users')}</span>
-      </li>
+      {figures.map(([figure, name]) => (
+        <li key={name}>
+          <b>
+            <bdi dir="ltr">{figure}</bdi>
+          </b>
+          <span>{t(name)}</span>
+        </li>
+      ))}
     </ul>
   );
 }

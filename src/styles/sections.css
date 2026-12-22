@@ -377,6 +377,12 @@ main > .section-night {
   display: grid;
   gap: var(--space-xl);
 }
+.client-side .proof {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.client-side .proof b {
+  font-size: var(--text-h2);
+}
 /* customers */
 main > .clients {
   padding-block-start: 0;
@@ -967,10 +973,12 @@ footer li a {
   main > .hero {
     padding-block-start: var(--space-xl);
   }
-  .proof {
-    grid-auto-flow: column;
-    justify-content: start;
-    gap: var(--space-2xl);
+  .who .proof,
+  .client-side .proof {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: var(--space-lg);
     margin-block-start: var(--space-lg);
   }
   .article-cards,

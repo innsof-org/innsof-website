@@ -350,7 +350,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 3. **Arabic/RTL:** at launch, or in phase 2?
 4. **Sign Up:** do customers actually need accounts? *The recommendation is to replace it with "Request a demo".* Or should it link to the product apps (innsofpharma.com / innsofmedcare.com)?
 5. **Leadership and team:** restore the Chairman (Ashraf K P) and CTO entries? Supply the current team roster and photos.
-6. **Stats:** confirm 20+ years / 1000+ users / 10+ products / 5+ countries. The site lists nine products, not ten.
+6. **Stats:** confirm 20+ years / 1000+ users. Products (9) and countries (5) are counted from the content; the old site said 10+ and 5+.
 7. **Pricing:** show any pricing, or stay "contact for quote"?
 8. **Client logos:** do you have permission to show client logos (Raf, Wellcare, Oxotronix, Allevia), and to name and quote Raf Healthcare and Allevia Clinic?
 9. **Notifications:** keep email-only, or also send SMS/WhatsApp alerts for new leads (the old Ooredoo integration)?

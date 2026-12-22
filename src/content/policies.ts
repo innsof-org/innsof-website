@@ -1,7 +1,7 @@
 import { isLive } from '@/config/site';
 
 /**
- * Drafts for Innsof's lawyer. "[TO CONFIRM: …]" marks each fact or decision that Innsof still has to give.
+ * Drafts for Innsof's lawyer, using the Terms and Privacy pages of the old site (read 22 December 2026) where they fit. "[TO CONFIRM: …]" marks each fact or decision that Innsof still has to give.
  * The privacy text describes what the code does, so change both together: src/actions/enquiry.ts,
  * src/lib/rate-limit.ts and src/lib/send-email.ts. Analytics, a CMS or a database need new wording too.
  * Set `approved` to true, and `updated` to that day, once the lawyer agrees. Drafts never show on the live site.
@@ -28,11 +28,11 @@ export const policies: Record<PolicyName, Policy> = {
         title: 'Who we are',
         blocks: [
           {
-            text: 'Innsof Pvt Ltd runs this website and decides how the details you send through it are used. [TO CONFIRM: registered company name, number and address, and whether the Gulf offices are separate companies.]',
+            text: 'This website is run by Innsof Private Limited, Fourth Floor, Tower 2, HiLITE Business Park, Kozhikode, Kerala 673014, India. It decides how the details you send are used. [TO CONFIRM: company number, and whether the Gulf offices are separate companies.]',
           },
           { text: 'For any question about your details, write to info@innsof.com.' },
           {
-            text: 'This policy covers the website only. It does not cover records kept in Innsof software by a clinic, pharmacy or other business. [TO CONFIRM: which agreement covers those records.]',
+            text: 'This policy covers the website only. Records that a clinic, pharmacy or other business keeps in Innsof software belong to that business. We handle them only as it instructs and as the law requires. [TO CONFIRM: which agreement covers those records.]',
           },
         ],
       },
@@ -79,7 +79,7 @@ export const policies: Record<PolicyName, Policy> = {
             ],
           },
           {
-            text: '[TO CONFIRM: the legal basis for each use, and whether Innsof ever uses these details for marketing or passes them to anyone else.]',
+            text: 'We do not sell your details. [TO CONFIRM: the legal basis for each use, and whether Innsof ever uses these details for marketing. The old policy relied on consent given just by using the website.]',
           },
         ],
       },
@@ -94,14 +94,21 @@ export const policies: Record<PolicyName, Policy> = {
             text: 'An email service, Resend, delivers it for us and handles the contents, including a CV, to do so. [TO CONFIRM: that Resend is the chosen service, how long it keeps emails, and in which country.]',
           },
           {
-            text: 'Innsof has offices in several countries. [TO CONFIRM: which offices and teams read these emails, and the safeguards used when details cross borders.]',
+            text: 'Only employees, contractors and service providers who need your details may see them. [TO CONFIRM: which offices and teams read these emails.]',
           },
+          {
+            text: 'Your details may be handled in any country where Innsof works. [TO CONFIRM: the safeguards used when details cross borders, and how they are protected. The old terms promised encrypted storage.]',
+          },
+          { text: 'We may share details when the law requires it, or to protect someone’s safety.' },
         ],
       },
       {
         id: 'how-long',
         title: 'How long we keep it',
         blocks: [
+          {
+            text: 'We keep your details only as long as we need them for the uses above, or as the law requires. Then we delete them or remove what identifies you.',
+          },
           {
             list: [
               'Demo requests and messages: [TO CONFIRM: period].',
@@ -115,7 +122,7 @@ export const policies: Record<PolicyName, Policy> = {
         title: 'What you can ask for',
         blocks: [
           {
-            text: 'You can ask us for a copy of your details, or ask us to correct or delete them. Write to info@innsof.com.',
+            text: 'Where the law gives you the right, you can ask us for a copy of your details, to correct or delete them, to limit or stop how we use them, or to pass them to another company. Write to info@innsof.com.',
           },
           {
             text: '[TO CONFIRM: how soon Innsof answers, the rights and complaint contacts required in India, Qatar, the UAE, Kuwait and Saudi Arabia, and who at Innsof is responsible.]',
@@ -125,7 +132,11 @@ export const policies: Record<PolicyName, Policy> = {
       {
         id: 'changes',
         title: 'Changes to this policy',
-        blocks: [{ text: 'If we change this policy, we will publish the new version here with a new date.' }],
+        blocks: [
+          {
+            text: 'If we change this policy, we will publish the new version here with a new date. We will announce any important change before it takes effect.',
+          },
+        ],
       },
     ],
   },
@@ -140,10 +151,10 @@ export const policies: Record<PolicyName, Policy> = {
         title: 'About these terms',
         blocks: [
           {
-            text: 'Innsof Pvt Ltd runs this website. [TO CONFIRM: registered company name, number and address.] These terms cover the website only.',
+            text: 'This website is run by Innsof Private Limited, Fourth Floor, Tower 2, HiLITE Business Park, Kozhikode, Kerala 673014, India. [TO CONFIRM: company number.] These terms cover the website only. If you do not agree with them, please do not use it.',
           },
           {
-            text: 'Innsof software is supplied under a separate agreement. [TO CONFIRM: that every customer has one, and its name.]',
+            text: 'Innsof software is supplied under a separate agreement. [TO CONFIRM: that every customer has one, and its name. The old terms said paid subscriptions cannot be cancelled or refunded unless the law requires it. This website sells no subscriptions, so that rule belongs in the customer agreement.]',
           },
         ],
       },
@@ -182,28 +193,36 @@ export const policies: Record<PolicyName, Policy> = {
             text: 'The Innsof name, logo, text, images and brochures belong to Innsof or are used with permission. [TO CONFIRM: ownership of the article images and brochure photographs.]',
           },
           {
-            text: 'You may link to this website and share its pages and brochures unchanged. Ask us before any other use.',
+            text: 'You may use the content for personal purposes and link to this website. You may not republish, sell, rent or copy it without our written permission. [TO CONFIRM: whether customers may pass on the brochures.]',
           },
         ],
       },
       {
         id: 'other-websites',
         title: 'Links to other websites',
-        blocks: [{ text: 'We link to websites run by others. We do not control them or their content.' }],
+        blocks: [
+          {
+            text: 'We link to websites run by others. We do not control them and are not responsible for their content.',
+          },
+        ],
       },
       {
         id: 'responsibility',
         title: 'Our responsibility',
         blocks: [
           {
-            text: 'We try to keep this website correct and available, but we cannot promise that it always will be. [TO CONFIRM: limits on Innsof’s liability.]',
+            text: 'We try to keep this website correct and available, but we cannot promise that it always will be. As far as the law allows, we give no warranties about this website. [TO CONFIRM: limits on Innsof’s liability.]',
           },
         ],
       },
       {
         id: 'law',
         title: 'Which law applies',
-        blocks: [{ text: '[TO CONFIRM: the governing law and the courts.]' }],
+        blocks: [
+          {
+            text: 'These terms are governed by the laws of India. [TO CONFIRM: which courts decide a dispute.]',
+          },
+        ],
       },
       {
         id: 'changes',

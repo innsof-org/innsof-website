@@ -26,6 +26,7 @@ const map: [from: string, to: string][] = [
   ['/service', '/services'],
   ['/service/details', '/blog/cloud-erp-benefits'],
   ['/contactus', '/contact'],
+  ['/termofservice', '/terms'],
   ['/signup', '/demo'],
   ['/signin', '/demo'],
   ['/logout', '/demo'],
