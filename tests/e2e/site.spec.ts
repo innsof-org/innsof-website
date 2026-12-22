@@ -30,7 +30,10 @@ for (const path of pages) {
   test(`${path} is accessible, with one h1 and no errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    page.on(
+      'console',
+      (message) => message.type() === 'error' && errors.push(`${message.text()} ${message.location().url}`),
+    );
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
     for (const link of await page.locator('.page-links a').all()) {
@@ -114,6 +117,25 @@ test('every brochure on Resources downloads as a PDF', async ({ page, request })
     const response = await request.get((await link.getAttribute('href')) ?? 'missing');
     expect(response.headers()['content-type']).toBe('application/pdf');
   }
+});
+
+test('changing language needs no redirect', async ({ page, request }) => {
+  for (const [path, name, href] of [
+    ['/ar/blog', 'English', '/blog'],
+    ['/ar', 'English', '/'],
+    ['/blog', 'العربية', '/ar/blog'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('.header-end').getByRole('link', { name })).toHaveAttribute('href', href);
+    expect((await request.get(href, { maxRedirects: 0 })).status()).toBe(200);
+  }
+});
+
+test('pages carry a security policy and a picture for shared links', async ({ page, request }) => {
+  const response = await page.goto('/ar/products/pharma');
+  expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
+  const picture = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect((await request.get(new URL(picture ?? '').pathname)).status()).toBe(200);
 });
 
 test('old addresses go to their new pages', async ({ request }) => {

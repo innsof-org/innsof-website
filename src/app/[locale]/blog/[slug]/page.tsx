@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${article.slug}`,
     title: `${article.title} | Innsof`,
     description: first?.text.split('. ')[0] ?? article.title,
+    image: `/images/articles/${article.slug}.png`,
   });
 }
 

@@ -11,7 +11,8 @@
     "closeMenu": "Close menu",
     "skip": "Skip to main content",
     "home": "Innsof home",
-    "otherLanguage": "العربية"
+    "otherLanguage": "العربية",
+    "allProducts": "All nine products"
   },
   "groups": {
     "healthcare": "Healthcare ERP",
@@ -230,5 +231,10 @@
     "updated": "Updated {date}",
     "draft": "Draft for legal review. Not in force.",
     "inEnglish": "This page is in English only for now."
+  },
+  "error": {
+    "title": "This page didn’t load",
+    "text": "Something went wrong on our side. Try again, or talk to us if it keeps happening.",
+    "again": "Try again"
   }
 }

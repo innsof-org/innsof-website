@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
+import { JsonLd } from '@/components/json-ld';
 import { ArticleCards } from '@/components/sections/article-cards';
 import { Closing } from '@/components/sections/closing';
 import { ColourField } from '@/components/sections/colour-field';
@@ -10,8 +11,10 @@ import { StackedModules } from '@/components/sections/stacked-modules';
 import { Stats } from '@/components/sections/stats';
 import { Testimonial } from '@/components/sections/testimonial';
 import { TextRows } from '@/components/sections/text-rows';
+import { site } from '@/config/site';
 import { articles } from '@/content/articles';
 import { clients } from '@/content/clients';
+import { socialLinks } from '@/content/company';
 import { pharmaModules } from '@/content/home';
 import { services } from '@/content/services';
 import type { Locale } from '@/i18n/routing';
@@ -73,6 +76,17 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       </section>
 
       <Closing />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: site.name,
+          url: site.url,
+          logo: `${site.url}/images/logo.svg`,
+          email: site.email,
+          sameAs: socialLinks.map(({ href }) => href),
+        }}
+      />
     </>
   );
 }

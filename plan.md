@@ -311,7 +311,9 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 - **Credentials:** the old repo contains plaintext SMTP, SMS-gateway and reCAPTCHA credentials (`appsettings.json`, `HomeController.cs`). **Rotate all of them.** v2 keeps secrets only in environment variables (`.env.local`, and the host's secret store); none are committed.
 - **Form safety:** server-side Zod validation, HTML-escaping in email templates (React Email), a Turnstile check, rate limiting per IP, and a honeypot field.
-- **HTTP headers:** CSP, HSTS, `X-Frame-Options`/`frame-ancestors`, `Referrer-Policy`, set in `next.config.ts` or middleware.
+- **HTTP headers:** CSP, HSTS, `X-Frame-Options`/`frame-ancestors` and `Referrer-Policy` are set in `next.config.ts`. A new outside service must be added to the CSP there.
+- **Server stops:** during one crowded local test run the server process ended without a message (Windows code 0xC0000409, cause unknown). It did not happen again in two more runs or under 19,000 requests. The host must restart the site by itself and report when it does.
+- **Rate limit:** it trusts the first address in `x-forwarded-for`, which a visitor can fake unless the host overwrites that header. Check this once hosting is chosen; Turnstile covers the rest.
 - **Admin access:** the Payload admin uses strong auth and role-based access (admin, editor), and can be restricted by IP or Cloudflare Access.
 - **Backups:** daily Postgres dumps (extend the existing `backup_postgres.ps1` approach) and versioned R2 media.
 - **Take `/videos/hms.mp4` off the live site.** The recording shows saved usernames, a "password found in a data breach" warning, autofill lists and a computer's file folder. The new site shows the same visit as five steps instead. Change the passwords of the accounts it shows, and record a new video with demo data in a clean browser.

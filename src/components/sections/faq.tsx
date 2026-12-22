@@ -1,5 +1,6 @@
 import { Minus, Plus } from 'lucide-react';
 import { useLocale } from 'next-intl';
+import { JsonLd } from '@/components/json-ld';
 import type { Localized } from '@/content/types';
 
 type FaqProps = { title: string; faqs: { question: Localized; answer: Localized }[] };
@@ -35,10 +36,7 @@ export function Faq({ title, faqs }: FaqProps) {
           ))}
         </ul>
       </div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replaceAll('<', '\\u003c') }}
-      />
+      <JsonLd data={data} />
     </section>
   );
 }

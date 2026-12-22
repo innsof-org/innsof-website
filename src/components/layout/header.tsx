@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Actions } from '@/components/actions';
 import { productGroups, products, solutions } from '@/content/products';
-import { Link, usePathname } from '@/i18n/routing';
+import { getPathname, Link, usePathname } from '@/i18n/routing';
 
 const pages = [
   { href: '/services', label: 'services' },
@@ -14,13 +14,20 @@ const pages = [
   { href: '/blog', label: 'blog' },
 ] as const;
 
+/** Loads the page again, so text, direction and fonts change together. next-intl's own link adds /en, which costs a redirect. */
 function LanguageLink({ className, onClick }: { className?: string; onClick?: () => void }) {
   const t = useTranslations('nav');
   const other = useLocale() === 'en' ? 'ar' : 'en';
   return (
-    <Link href={usePathname()} locale={other} lang={other} className={className} onClick={onClick}>
+    <a
+      href={getPathname({ href: usePathname(), locale: other })}
+      hrefLang={other}
+      lang={other}
+      className={className}
+      onClick={onClick}
+    >
       {t('otherLanguage')}
-    </Link>
+    </a>
   );
 }
 
@@ -44,6 +51,13 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
                 </Link>
               </li>
             ))}
+            {group.id === 'business' && (
+              <li>
+                <Link href="/products" onClick={onClose}>
+                  <b>{t('nav.allProducts')}</b>
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       ))}
@@ -160,6 +174,9 @@ export function Header() {
           </button>
           <nav aria-label={t('menu')}>
             <FoldingGroup title={t('products')} open>
+              <Link href="/products" onClick={closeSheet}>
+                {t('allProducts')}
+              </Link>
               {products.map((product) => (
                 <Link key={product.slug} href={`/products/${product.slug}`} onClick={closeSheet}>
                   <Image src={`/images/products/${product.slug}.svg`} alt="" width={28} height={28} />
