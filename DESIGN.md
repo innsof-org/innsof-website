@@ -227,8 +227,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 **Other page types in plan.md §3**
 | Page | Sections |
 |---|---|
-| About | text-only hero, vision and mission on `night`, who we are with Stats, five values as rows, leadership with photos, closing call with offices |
-| Team | h1, leadership with bios, team grid (4 across, 2 at 390), closing call |
+| About | text-only hero, vision and mission on `night`, who we are with Stats, five values as rows, "Meet the team", closing call with offices. The team is one wall of `muted` cards, 6 across, 3 under 960, 2 under 640. The two leaders come first at half width, photo beside name, role and bio. Everyone else has name and role at the top and a cut-out photo standing on the bottom edge; without a photo, the initials. Small faces are enlarged (`zoom` in `src/content/about.ts`) so all match. The last card is `blue`, lists up to four open roles and leads to Careers; with none open it says "Send your CV". There is no separate Team page. The list is **TO CONFIRM** |
 | Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
 | Industries (phase 2) | Product recipe |
 | Customers | text-only hero, one ruled row per client (name and product link on 1-4, quote at `h3-l` size on 5-12), closing call |
@@ -245,7 +244,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 - **Never publish** client or branch names, suppliers, cost prices, patient details or staff names. Screens on the current site show some of these.
 - **Product icons:** one Lucide picture each, 2px stroke, always drawn at 24px so the lines stay sharp: pill (Pharma), stethoscope (Medcare), clipboard (EMR), flask (LIMS), bone (RIS), people (HRMS), chart (Financials), barcode (Retail POS), cart (E-commerce). They replaced the old striped letters, which blurred when small. `blue` for Healthcare ERP (`azure-deep` for Medcare), `field-orange` for Business suite, no shadow. In menus they sit on a 36px `muted` square, on tiles on a 40px white one, both with 10px radius.
 - **Icons:** Lucide, 1.75px stroke, 20px, for menu, close, chevron, plus and form messages.
-- **Photographs:** only article covers and, later, Innsof's own people on About and Careers. No stock.
+- **Photographs:** only article covers and Innsof's own people on About. No stock.
 - **Missing image:** a `muted` block at the same ratio. Never a broken image.
 - **Alt text:** say what is shown. Decorative images take `alt=""`.
 

@@ -123,8 +123,7 @@ The full verbatim copy is in `docs/content/`. This section is the migration chec
 
 ```
 /                               Home
-/about                          About (merges About + Team sections)
-/about/team                     Team
+/about                          About, with a "Meet the team" section (no separate Team page)
 /products                       Products overview
 /products/[slug]                pharma · medcare · hrms · ecommerce · pos · emr · financials · ris · lims
 /solutions/[slug]               asset-management · finance-management · inventory-management · procurement-management
@@ -146,7 +145,7 @@ The full verbatim copy is in `docs/content/`. This section is the migration chec
 | Old | New |
 |---|---|
 | `/aboutus` | `/about` |
-| `/teampage` | `/about/team` |
+| `/teampage` | `/about#team` |
 | `/product` | `/products` |
 | `/product/:slug` | `/products/:slug` (and `rims` → `ris`, `financial` → `financials`) |
 | `/pharma`, `/medcare`, `/hrms`, `/ecommerce`, `/pos`, `/emr`, `/financial`, `/rims`, `/lims` (old canonicals) | `/products/:slug` |
@@ -207,7 +206,7 @@ innsof-website-v2/
 │  │  ├─ [locale]/
 │  │  │  ├─ (site)/
 │  │  │  │  ├─ page.tsx                     # Home
-│  │  │  │  ├─ about/ · about/team/
+│  │  │  │  ├─ about/
 │  │  │  │  ├─ products/ · products/[slug]/
 │  │  │  │  ├─ solutions/[slug]/
 │  │  │  │  ├─ services/ · services/[slug]/
@@ -282,7 +281,7 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Status (22 December 2026)**
 - The design is approved, and the Next.js build has started.
-- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Customers, Contact, Request a demo, Careers with a page for each role, the Blog, and Resources with the Medcare visit, in both languages. Privacy and Terms are English drafts for the lawyer. The Team page waits for a current roster. On the live site, a client quote shows only after `approved` is set to true for that client in `src/content/clients.ts`; with none approved, the Customers page is hidden. Until launch, search engines are blocked and planned pages say "This page is being built".
+- Built: the app's foundation (design tokens, header, menus, footer, English and Arabic, redirects, tests, CI), Home, the Products page, all nine product pages, the four solutions, Services with its four pages, About, Customers, Contact, Request a demo, Careers with a page for each role, the Blog, and Resources with the Medcare visit, in both languages. Privacy and Terms are English drafts for the lawyer. The team is a section on About, with the names and photos of the old site; Innsof must confirm the list. On the live site, a client quote shows only after `approved` is set to true for that client in `src/content/clients.ts`; with none approved, the Customers page is hidden. Until launch, search engines are blocked and drafts and unconfirmed content show for review.
 - Not built: all other pages, the CMS and the database. The CMS and hosting wait for decisions 1 and 2. The forms work but cannot send until someone chooses who receives enquiries and sets up the email service. shadcn/ui and Motion will be added when something needs them.
 - Not designed as previews: all other pages. `DESIGN.md` section 6 has a recipe for each.
 - Needed before launch: the product team's check of the redrawn screens (or real captures), a screen for low-stock alerts, a native speaker's review of the Arabic, and the open decisions below.

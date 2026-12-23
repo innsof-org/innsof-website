@@ -159,26 +159,115 @@ main > .hero.is-text {
   gap: var(--space-2xl);
   margin-block-start: var(--space-2xl);
 }
-.leaders {
+/* Team: 2 leaders, 17 people and the careers card fill rows of six, three or two with no gap. */
+.wall {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2xl) var(--gap-columns);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md);
   margin-block-start: var(--space-2xl);
 }
-.leaders li {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--space-lg);
-  align-items: start;
-}
-.leaders img {
-  width: 100%;
-  height: auto;
+.wall > li {
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius-tile);
+  background: var(--color-muted);
+  overflow: clip;
 }
-.leaders p {
-  margin-block-start: var(--space-sm);
+.wall-words {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+.wall p {
   color: var(--color-muted-foreground);
+  line-height: 1.35;
+}
+.wall > li:not(.is-leader, .is-join) h3 {
+  font-size: var(--text-label);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.wall-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  margin-block-start: auto;
+  overflow: clip;
+}
+.wall-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wall-photo.is-initials {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted-foreground);
+  font-size: var(--text-h2);
+  font-weight: 600;
+}
+.wall > .is-leader {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: min(40%, 260px) minmax(0, 1fr);
+  min-height: 260px;
+}
+.is-leader .wall-photo {
+  aspect-ratio: auto;
+  margin: 0;
+}
+.is-leader .wall-words {
+  align-self: end;
+  padding: var(--space-lg);
+}
+.is-leader p {
+  margin-block-start: var(--space-sm);
+  line-height: inherit;
+}
+.is-join a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-blue);
+  color: var(--color-primary-foreground);
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+.is-join h3 {
+  margin-block-end: auto;
+}
+.is-join a:focus-visible {
+  border-radius: var(--radius-tile);
+  outline-color: var(--color-primary-foreground);
+  outline-offset: -6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .is-join a:hover {
+    background: color-mix(in oklab, var(--color-blue), var(--color-night) 25%);
+  }
+}
+@media (width < 60rem) {
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (width < 40rem) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+  .wall-words {
+    padding: var(--space-sm);
+  }
+  .wall > .is-leader {
+    grid-column: span 2;
+  }
+  .is-leader .wall-words {
+    padding: var(--space-md);
+  }
 }
 /* night */
 main > .section-night {
@@ -1152,8 +1241,7 @@ footer li a {
   .faq .page-container,
   .modules,
   .who .page-container,
-  .statements,
-  .leaders {
+  .statements {
     grid-template-columns: minmax(0, 1fr);
   }
   main > .hero {

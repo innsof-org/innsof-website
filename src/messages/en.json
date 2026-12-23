@@ -63,10 +63,6 @@
     "previous": "Previous client",
     "next": "Next client"
   },
-  "soon": {
-    "title": "This page is being built",
-    "text": "It is part of the new website and isn’t ready yet."
-  },
   "notFound": {
     "title": "We couldn’t find that page",
     "text": "The address may be wrong, or the page may have moved.",
@@ -118,7 +114,8 @@
     "whoText": "Innsof started in Qatar and now works across the Gulf and India. We build web and mobile applications that connect the daily work of a healthcare business, from the front desk to the accounts.",
     "teamText": "Our team knows both the business and the technology. That helps us understand what your customers need, and deliver the right solution on time.",
     "values": "Our values",
-    "leadership": "Leadership"
+    "team": "Meet the team",
+    "join": "Work with us"
   },
   "contact": {
     "metaTitle": "Contact Innsof",

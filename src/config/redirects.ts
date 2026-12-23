@@ -14,7 +14,7 @@ const solutions = [
 
 const map: [from: string, to: string][] = [
   ['/aboutus', '/about'],
-  ['/teampage', '/about/team'],
+  ['/teampage', '/about#team'],
   ['/product', '/products'],
   ...[...products.map((slug) => [slug, slug]), ...Object.entries(renamedProducts)].flatMap(
     ([from, to]): [string, string][] => [

@@ -490,9 +490,19 @@ test('pages carry a security policy and a picture for shared links', async ({ pa
   expect((await request.get(new URL(picture ?? '').pathname)).status()).toBe(200);
 });
 
+test('About shows the leaders and the whole team', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.getByRole('heading', { name: 'Meet the team' })).toBeVisible();
+  await expect(page.locator('.wall > .is-leader')).toHaveCount(2);
+  await expect(page.locator('.wall > li')).toHaveCount(20);
+  await expect(page.locator('.wall .is-initials')).toHaveText(['AM', 'NA']);
+  await expect(page.locator('.wall').getByRole('link')).toHaveAttribute('href', '/careers');
+});
+
 test('old addresses go to their new pages', async ({ request }) => {
   const moved = {
     '/aboutus': '/about',
+    '/teampage': '/about#team',
     '/product/rims': '/products/ris',
     '/product/medcare': '/products/medcare',
     '/Pharma': '/products/pharma',
