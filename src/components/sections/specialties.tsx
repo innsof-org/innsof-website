@@ -1,12 +1,9 @@
-import { CodeXml, Scale, UserRoundCheck, Workflow } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { ProductScreen } from '@/components/product-screens/library';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
-import { MagicBento } from '@/components/react-bits/magic-bento';
 import { specialties } from '@/content/home';
 
-const icons = { domain: Workflow, technical: CodeXml, customer: UserRoundCheck, ethics: Scale };
-
-/** What Innsof is good at: four cards, not links. */
+/** What Innsof is good at, each shown by a product screen. The last has none, so its words are set large. */
 export function Specialties() {
   const t = useTranslations('home');
   const locale = useLocale();
@@ -14,18 +11,21 @@ export function Specialties() {
     <section id="specialties">
       <div className="page-container">
         <AnimatedContent as="h2">{t('specialties')}</AnimatedContent>
-        <MagicBento className="specialties" tilt={3} intro>
-          {specialties.map(({ icon, title, text }) => {
-            const Icon = icons[icon];
-            return (
-              <li key={icon}>
-                <Icon aria-hidden="true" />
+        <AnimatedContent as="ul" className="specialties" stagger>
+          {specialties.map(({ screen, title, text }) => (
+            <li key={title.en} className="tile">
+              <div>
                 <h3>{title[locale]}</h3>
                 <p>{text[locale]}</p>
-              </li>
-            );
-          })}
-        </MagicBento>
+              </div>
+              {screen && (
+                <div className="tile-screen" inert>
+                  <ProductScreen id={screen} />
+                </div>
+              )}
+            </li>
+          ))}
+        </AnimatedContent>
       </div>
     </section>
   );

@@ -182,7 +182,7 @@ Real quote only, max 45 words, `quote` size, name and product under it. No card,
 A carousel that only the visitor moves: arrows, swipe, or a small client logo (96px wide, 1px line; the chosen one has a `blue` ring). The quote leads at `h3-l` size, with the controls under it. No autoplay, and the height stays the same. Same `approved` rule as Testimonial.
 
 ### Specialties (Home)
-Four `muted` cards, 16px radius: a 24px Lucide icon in `blue` on a white square, a name and one sentence. They light up and lean (MagicBento) but are not links, so no arrow and no pointer. 4 across, 2 under 1200px, 1 under 640px. The wording is **TO CONFIRM**.
+Each claim is shown by a product screen that is nowhere else on Home, not by an icon. Business domain expertise is `night`, 7 columns and two rows tall, with a doctor's queue; technical expertise (role access) and customer experience (patient portal) are `muted`, 5 columns, one above the other. Business ethics has nothing to show, so its sentence is set at `h3-l` across the full width. Not links: they do not light up, lean or change under the mouse. One column under 960px. The wording is **TO CONFIRM**.
 
 ### ArticleCard
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."

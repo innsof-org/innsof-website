@@ -36,10 +36,10 @@ export const pharmaModules: (TextItem & { screen: ScreenId })[] = [
   },
 ];
 
-/** The live site's "Our Specialties", in plain words. TO CONFIRM before launch. */
-export const specialties: (TextItem & { icon: 'domain' | 'technical' | 'customer' | 'ethics' })[] = [
+/** The live site's "Our Specialties", in plain words, each with a screen that shows it. TO CONFIRM before launch. */
+export const specialties: (TextItem & { screen?: ScreenId })[] = [
   {
-    icon: 'domain',
+    screen: 'emrQueue',
     title: { en: 'Business domain expertise', ar: 'خبرة في قطاع الرعاية الصحية' },
     text: {
       en: 'We know how pharmacies and clinics work, so the software fits your day.',
@@ -47,7 +47,7 @@ export const specialties: (TextItem & { icon: 'domain' | 'technical' | 'customer
     },
   },
   {
-    icon: 'technical',
+    screen: 'access',
     title: { en: 'Technical expertise', ar: 'خبرة تقنية' },
     text: {
       en: 'We build reliable, secure software and adapt it to your goals.',
@@ -55,7 +55,7 @@ export const specialties: (TextItem & { icon: 'domain' | 'technical' | 'customer
     },
   },
   {
-    icon: 'customer',
+    screen: 'portal',
     title: { en: 'Customer experience', ar: 'تجربة العملاء' },
     text: {
       en: 'We start with your needs, and help you put your own customers first.',
@@ -63,7 +63,6 @@ export const specialties: (TextItem & { icon: 'domain' | 'technical' | 'customer
     },
   },
   {
-    icon: 'ethics',
     title: { en: 'Business ethics', ar: 'أخلاقيات العمل' },
     text: {
       en: 'We keep our promises, work openly and answer for what we do.',

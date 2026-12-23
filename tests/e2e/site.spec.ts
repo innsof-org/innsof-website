@@ -257,7 +257,8 @@ test('Home lists the four specialties and the four services', async ({ page }) =
   ] as const) {
     await page.goto(path);
     await expect(page.locator('#specialties h2')).toHaveText(specialties);
-    await expect(page.locator('#specialties li')).toHaveCount(4);
+    await expect(page.locator('.specialties > li')).toHaveCount(4);
+    await expect(page.locator('.specialties .screen')).toHaveCount(3);
     await expect(page.locator('.services h2')).toHaveText(services);
     await expect(page.locator('.services li a')).toHaveCount(4);
   }
