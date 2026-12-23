@@ -248,7 +248,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 ## 8. Motion
 
-Motion answers the page opening, scrolling, the mouse or a press, and is over in about a second; the hero threads stop within 5. Nothing loops by itself. No scroll hijacking (Lenis). Text is in the HTML from the start, and only what is below the window is ever hidden before it animates. Keyboard actions are instant: `isPointer` in `src/lib/pointer.ts` tells them from a mouse or finger. Only `transform`, `translate`, `opacity` and colour move, plus the height of a FAQ answer and the clip of the mega menu. Never `ease-in`.
+Motion answers the page opening, scrolling, the mouse or a press, and is over in about a second; the hero threads stop within 5. Nothing loops by itself. No scroll hijacking (Lenis). Text is in the HTML from the start, and only what is below the window is ever hidden before it animates. Keyboard actions are instant: `isPointer` in `src/lib/pointer.ts` tells them from a mouse or finger. Only `transform`, `translate`, `opacity` and colour move, plus the height of a FAQ answer or a phone menu group and the clip of the mega menu. Never `ease-in`.
 
 | Element (term) | Trigger | Property and distance | Duration | Easing | Reduced motion |
 |---|---|---|---|---|---|
@@ -274,7 +274,8 @@ Motion answers the page opening, scrolling, the mouse or a press, and is over in
 | Language mark (slide) | press, not the keyboard | translateX to the other language while its page loads | `dur-short` | `ease-drawer` | instant |
 | Mega menu open (wipe down, staggered contents) | click | clip-path from the header down; tiles, rows and links opacity 0 to 1, translateY -12px to 0, 35ms apart; chevron turns 180deg | 420ms | `ease-drawer`, contents `ease-out` | instant |
 | Mega menu close (wipe up) | click, click outside or a link | the same way back, contents fade in 150ms | 300ms | `ease-drawer` | instant |
-| Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |
+| Mobile nav open (slide in, staggered contents) | tap | translateX 100% to 0; rows, tiles and actions opacity 0 to 1, translateX 32px to 0, 35ms apart; the close icon turns in from -90deg | 420ms | `ease-drawer`, contents `ease-out` | none |
+| Mobile nav group (unfold) | tap | height 0 to its own and back, links fade, the plus becomes a minus | 300ms | `ease-drawer` | instant |
 | Mobile nav close | tap | translateX to 100% | 220ms | `ease-drawer` | none |
 | Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | instant |
 | Thank-you message (fade in) | form sent | opacity 0 to 1; focus moves at once | 220ms | `ease-out` | instant |

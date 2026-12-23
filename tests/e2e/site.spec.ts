@@ -133,7 +133,39 @@ test('the keyboard moves the carousel, the record and the phone menu at once', a
   await expect(page.locator('.is-added')).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open menu' }).press('Enter');
-  expect(await page.locator('.sheet').evaluate((menu) => menu.getAnimations().length)).toBe(0);
+  expect(await page.locator('.sheet').evaluate(transitions)).toBe(0);
+  await page.locator('.sheet summary').last().press('Enter');
+  await expect(page.locator('.sheet details').last()).toHaveAttribute('open');
+  expect(await page.locator('.sheet').evaluate(transitions)).toBe(0);
+});
+
+test('the phone menu brings its rows in one by one, and its groups unfold', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/', '/ar']) {
+    await page.goto(path);
+    const sheet = page.locator('.sheet');
+    // Counted in the page, right after the press, so a slow computer cannot miss it.
+    const press = (selector: string) =>
+      page.locator(selector).evaluate(async (target) => {
+        target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+        await new Promise(requestAnimationFrame);
+        const menu = document.querySelector('.sheet');
+        return menu?.getAnimations({ subtree: true }).length;
+      });
+    expect(await press('.menu-button')).toBeGreaterThan(10);
+    await expect.poll(() => sheet.evaluate(transitions)).toBe(0);
+    for (const row of await sheet.locator('nav > a, .tile, .menu-row').all())
+      await expect(row).toHaveCSS('opacity', '1');
+    expect(await sheet.evaluate((menu) => menu.scrollWidth - menu.clientWidth)).toBe(0);
+    const group = sheet.locator('details').last();
+    const height = () => group.evaluate((box) => box.getBoundingClientRect().height);
+    const folded = await height();
+    expect(await press('.sheet details:last-of-type summary')).toBeGreaterThan(0);
+    await expect.poll(() => sheet.evaluate(transitions)).toBe(0);
+    expect(await height()).toBeGreaterThan(folded + 150);
+    await press('.sheet details:last-of-type summary');
+    await expect.poll(height).toBe(folded);
+  }
 });
 
 for (const path of ['/', '/ar/products/pharma', '/solutions/inventory-management', '/services/mobile-apps']) {

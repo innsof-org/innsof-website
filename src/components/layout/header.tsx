@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Menu, Minus, Plus, X } from 'lucide-react';
+import { ChevronDown, Menu, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { type MouseEventHandler, type ReactNode, useEffect, useRef, useState } from 'react';
@@ -96,7 +96,14 @@ function LeadingTile({ product, path, onClick, screen }: MenuLinkProps & { scree
     <div className={product.slug === 'pharma' ? 'tile tile-blue' : 'tile tile-azure'}>
       <Link href={href} onClick={onClick} aria-current={path === href ? 'page' : undefined}>
         <span className="tile-head">
-          <Image src={`/images/products/${product.slug}.svg`} alt="" width={40} height={40} />
+          <Image
+            src={`/images/products/${product.slug}.svg`}
+            alt=""
+            width={40}
+            height={40}
+            loading="eager"
+            fetchPriority="low"
+          />
           <span>
             <b lang="en">{product.name}</b>
             <span>{product.summary[useLocale()]}</span>
@@ -121,7 +128,14 @@ function ProductRow({ product, path, onClick }: MenuLinkProps) {
       onClick={onClick}
       aria-current={path === href ? 'page' : undefined}
     >
-      <Image src={`/images/products/${product.slug}.svg`} alt="" width={36} height={36} />
+      <Image
+        src={`/images/products/${product.slug}.svg`}
+        alt=""
+        width={36}
+        height={36}
+        loading="eager"
+        fetchPriority="low"
+      />
       <span>
         <b lang="en">{product.name}</b>
         <span className="menu-row-text">{product.summary[useLocale()]}</span>
@@ -199,15 +213,20 @@ function MegaMenu({
   );
 }
 
+/** Unfolds for a tap, and opens and closes at once from the keyboard. */
 function FoldingGroup({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
     <details open={open}>
-      <summary>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: a summary is a button, and presses it itself from the keyboard */}
+      <summary
+        onClick={(event) =>
+          event.currentTarget.parentElement?.toggleAttribute('data-instant', !isPointer(event))
+        }
+      >
         {title}
-        <Plus className="icon icon-closed" aria-hidden="true" />
-        <Minus className="icon icon-open" aria-hidden="true" />
+        <Plus className="icon fold-icon" aria-hidden="true" />
       </summary>
-      {children}
+      <div className="fold">{children}</div>
     </details>
   );
 }
