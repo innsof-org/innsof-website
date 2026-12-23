@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import { Magnet } from '@/components/react-bits/magnet';
 import { site } from '@/config/site';
 import { Link } from '@/i18n/routing';
 
@@ -22,11 +21,11 @@ export function SalesLink({ className }: { className?: string }) {
 export function Actions() {
   const t = useTranslations('actions');
   return (
-    <Magnet className="actions">
+    <div className="actions">
       <Link className="button button-primary" href="/demo">
         {t('demo')}
       </Link>
       <SalesLink className="button button-secondary" />
-    </Magnet>
+    </div>
   );
 }

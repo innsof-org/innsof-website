@@ -956,20 +956,20 @@ footer li a {
     ):hover::after {
     transform-origin: 100% 0;
   }
-  /* Always underlined, only see-through at rest, so the underline can fade both ways. */
   :is(footer, .offices li) a,
   .article-cards a :is(h2, h3),
   .services h3 a,
   .faq summary h3 {
-    text-decoration: underline 1.5px transparent;
-    text-underline-offset: 0.18em;
-    transition: text-decoration-color var(--dur-quick) var(--ease-out);
+    transition: color var(--dur-quick) var(--ease-out);
   }
   :is(footer, .offices li) a:hover,
   .article-cards a:hover :is(h2, h3),
   .services h3 a:hover,
   .faq summary:hover h3 {
-    text-decoration-color: currentColor;
+    color: var(--color-blue);
+  }
+  .offices li a:hover {
+    color: var(--color-cyan);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

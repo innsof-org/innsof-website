@@ -218,6 +218,23 @@ test('main headlines set their key words in the serif italic, in English only', 
   await expect(page.locator('h1 .split-accent')).toHaveCount(0);
 });
 
+test('titles and footer links change colour under the mouse, without an underline', async ({ page }) => {
+  const blue = 'rgb(27, 68, 156)';
+  for (const [path, target, text, colour] of [
+    ['/blog', '.article-cards a', '.article-cards h2', blue],
+    ['/services', '.services li a', '.services li a', blue],
+    ['/careers', '.link-rows li', '.link-rows h3 a', blue],
+    ['/products/pharma', '.faq summary', '.faq summary h3', blue],
+    ['/contact', 'footer li a', 'footer li a', blue],
+    ['/contact', '.offices li a', '.offices li a', 'rgb(0, 174, 239)'],
+  ] as const) {
+    await page.goto(path);
+    await page.locator(target).first().hover();
+    await expect(page.locator(text).first(), target).toHaveCSS('color', colour);
+    await expect(page.locator(text).first(), target).toHaveCSS('text-decoration-line', 'none');
+  }
+});
+
 test('buttons do not shrink with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/contact');

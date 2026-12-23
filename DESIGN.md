@@ -106,7 +106,7 @@ Shared states unless a row says otherwise:
 - **Disabled:** 50% opacity, native `disabled` attribute.
 - **Loading:** a `muted` block at the final size, no shimmer. Text ends in `…`.
 - **Error:** `destructive` text plus a 20px Lucide `circle-alert` icon.
-- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline, but never a tile's name: tiles on a page light up, and those in the menu darken. Cards light up and lean (MagicBento), buttons lean (Magnet), and article covers zoom inside their frame.
+- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Article titles, row titles, questions and footer links turn `blue`, and office phone numbers `cyan`, with no underline. Only links inside or beside running text are underlined, always, so they can be told from it. Tiles on a page light up, and those in the menu darken. Cards light up and lean (MagicBento), and article covers zoom inside their frame.
 
 ### Button
 | Variant | Rest | Hover | Pressed |
@@ -115,7 +115,7 @@ Shared states unless a row says otherwise:
 | Secondary | white, 1px `muted-foreground` border | `muted` fill | scale 0.98 |
 | On the closing field | primary white with dark text, secondary outline | light blue fill | scale 0.98 |
 
-The buttons of `Actions` sit in a Magnet and move up to 6px towards a mouse within 48px. 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
+52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
 White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
@@ -158,7 +158,6 @@ Adapted copies live in `src/components/react-bits/`, their CSS in `src/styles/mo
 - **MagicBento:** the surface and edge of cards light up around the mouse: white on blue tiles, `azure` on `muted`, `cyan` on `night`. The light sits under the words, at 10% (14% on `night`), so text stays above 4.5:1. Product tiles lean 1.5 degrees, small tiles 3, dark panels not at all.
 - **SplitText:** (through `Headline`) the h1 of marketing pages rises word by word. Never by letter: Arabic letters join.
 - **CountUp:** Stats only, and only for a real figure.
-- **Magnet:** `Actions` only.
 - **Threads:** see BackgroundThreads.
 
 ### ProductTile
@@ -189,7 +188,7 @@ Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, th
 Five columns with a line above each: country, phone (`tel:` in E.164), address. One shared email beside the heading. Missing field: leave it blank. Numbers **TO CONFIRM**.
 
 ### JobCard
-A full-width row, 1px `line` between rows, min height 88px: title, location, type, experience, "View role". Hover underlines the title. Closed job: "Closed" label, still readable, no apply button. Empty: "No open roles right now. Send your CV and we'll keep it on file." (**TO CONFIRM** that HR agrees.) Load error: "Roles didn't load. Refresh the page or email info@innsof.com."
+A full-width row, 1px `line` between rows, min height 88px: title, location, type, experience, "View role". Hover turns the title `blue`. Closed job: "Closed" label, still readable, no apply button. Empty: "No open roles right now. Send your CV and we'll keep it on file." (**TO CONFIRM** that HR agrees.) Load error: "Roles didn't load. Refresh the page or email info@innsof.com."
 
 ### DemoForm
 - Step 1: business type, products of interest, number of branches. Step 2: name, work email, mobile, company, country, message (optional). Progress reads "Step 1 of 2".
@@ -255,7 +254,6 @@ Motion answers the page opening, scrolling, the mouse or a press, and is over in
 | Headings, rows, cards, quote, offices (AnimatedContent, staggered fade up) | entering the window, once | opacity 0 to 1, translateY 40px to 0, 80ms apart | 800ms | `ease-out` | none |
 | Product tiles, small tiles, dark panels (MagicBento, spotlight and tilt) | mouse near or over | light follows the mouse, up to 3 degrees of lean | follows the mouse | eased | light only, no lean |
 | Stats (CountUp) | entering the window, once | 0 to the figure, width kept | 1200ms | eased out | figure shown at once |
-| Actions buttons (Magnet) | mouse within 48px | translate up to 6px | 420ms | `ease-out` | none |
 | Article cover (zoom in its frame) | hover | scale 1 to 1.04 | 700ms | `ease-out` | none |
 | FAQ answer (expand) | press | height 0 to its own | 300ms | `ease-out` | instant |
 | Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out; the first frame fades in, opacity 0 to 1 over 420ms `ease-out` | about 5s, then only while the mouse is there | eased | still, shown at once |
@@ -268,7 +266,7 @@ Motion answers the page opening, scrolling, the mouse or a press, and is over in
 | Button, medicine chip, carousel arrow and logo (press feedback) | pointer down | scale 0.98 | 120ms | `ease-out` | colour only |
 | Button, carousel arrow and logo (border), step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
 | Line under a header, section or menu-strip link (line drawing) | hover | scaleX 0 to 1 from the start side; leaves by the end side | 300ms in, 220ms out | `ease-drawer` | instant |
-| Other link underline, menu row (colour change) | hover | underline colour, background | 150ms | `ease-out` | instant |
+| Other link, menu row (colour change) | hover | text colour, background | 150ms | `ease-out` | instant |
 | Mega menu open (wipe down, staggered contents) | click | clip-path from the header down; tiles, rows and links opacity 0 to 1, translateY -12px to 0, 35ms apart; chevron turns 180deg | 420ms | `ease-drawer`, contents `ease-out` | instant |
 | Mega menu close (wipe up) | click, click outside or a link | the same way back, contents fade in 150ms | 300ms | `ease-drawer` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |

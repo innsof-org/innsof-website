@@ -79,13 +79,6 @@
       transform: translateY(130%);
     }
   }
-  .magnet > * {
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out),
-      transform var(--dur-micro) var(--ease-out),
-      translate var(--dur-long) var(--ease-out);
-  }
   .article-cover img {
     transition: transform var(--dur-turn) var(--ease-out);
   }
