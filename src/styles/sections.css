@@ -425,6 +425,48 @@ main > .clients {
   letter-spacing: -0.03em;
   text-wrap: pretty;
 }
+/* specialties */
+.specialties {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin-block-start: var(--space-2xl);
+}
+.specialties li {
+  position: relative;
+  padding: var(--space-lg);
+  border-radius: var(--radius-tile);
+  background: var(--color-muted);
+}
+.specialties svg {
+  width: 48px;
+  height: 48px;
+  margin-block-end: var(--space-2xl);
+  padding: 12px; /* leaves 24px, the icon's own size */
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-blue);
+}
+.specialties h3 {
+  margin-block-end: var(--space-xs);
+}
+.specialties p {
+  color: var(--color-muted-foreground);
+}
+@media (width < 75rem) {
+  .specialties {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (width < 40rem) {
+  .specialties {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+  .specialties svg {
+    margin-block-end: var(--space-md);
+  }
+}
 /* services, articles */
 main > .services {
   background: var(--color-muted);

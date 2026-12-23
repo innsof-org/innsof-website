@@ -42,7 +42,8 @@
     "try": "Add a medicine in the clinic. It appears on the pharmacy bill.",
     "products": "Nine products, one record",
     "modules": "What Pharma handles every day",
-    "services": "Consulting, web, mobile and data services",
+    "specialties": "Our specialties",
+    "services": "Our services",
     "articles": "Latest articles"
   },
   "medcare": {

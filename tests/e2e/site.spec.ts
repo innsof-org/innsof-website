@@ -250,6 +250,19 @@ test('main headlines set their key words in the serif italic, in English only', 
   await expect(page.locator('h1 .split-accent')).toHaveCount(0);
 });
 
+test('Home lists the four specialties and the four services', async ({ page }) => {
+  for (const [path, specialties, services] of [
+    ['/', 'Our specialties', 'Our services'],
+    ['/ar', 'مجالات تميزنا', 'خدماتنا'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('#specialties h2')).toHaveText(specialties);
+    await expect(page.locator('#specialties li')).toHaveCount(4);
+    await expect(page.locator('.services h2')).toHaveText(services);
+    await expect(page.locator('.services li a')).toHaveCount(4);
+  }
+});
+
 test('titles and footer links change colour under the mouse, without an underline', async ({ page }) => {
   const blue = 'rgb(27, 68, 156)';
   for (const [path, target, text, colour] of [

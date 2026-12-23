@@ -10,6 +10,7 @@ import { ClientQuotes } from '@/components/sections/client-quotes';
 import { Closing } from '@/components/sections/closing';
 import { PlayableRecord } from '@/components/sections/playable-record';
 import { ProductTiles } from '@/components/sections/product-tiles';
+import { Specialties } from '@/components/sections/specialties';
 import { StackedModules } from '@/components/sections/stacked-modules';
 import { Stats } from '@/components/sections/stats';
 import { TextRows } from '@/components/sections/text-rows';
@@ -63,6 +64,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <ClientQuotes>
         <Stats />
       </ClientQuotes>
+
+      <Specialties />
 
       <TextRows
         title={t('services')}
