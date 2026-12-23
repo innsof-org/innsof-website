@@ -924,17 +924,44 @@ footer li a {
   .client-logos button:hover {
     border-color: var(--color-blue);
   }
-  /* The current link already has its own line. */
-  :is(.page-links a, .main-nav > a):not([aria-current]):hover,
-  :is(footer, .offices) a:hover,
-  .mega-foot a:hover,
+  /* The current section link already has the sliding line. */
+  :is(
+    .main-nav > a,
+    .main-nav > button,
+    .lang,
+    .page-links a:not([aria-current]),
+    .mega-foot a
+  ):hover::after {
+    transform: none;
+    transform-origin: 0 0;
+    transition-duration: var(--dur-sheet);
+  }
+  [dir="rtl"]
+    :is(
+      .main-nav > a,
+      .main-nav > button,
+      .lang,
+      .page-links a:not([aria-current]),
+      .mega-foot a
+    ):hover::after {
+    transform-origin: 100% 0;
+  }
+  /* Always underlined, only see-through at rest, so the underline can fade both ways. */
+  :is(footer, .offices li) a,
+  .article-cards a :is(h2, h3),
+  .tile > a :is(h2, h3, b),
+  .services h3 a,
+  .faq summary h3 {
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color var(--dur-quick) var(--ease-out);
+  }
+  :is(footer, .offices li) a:hover,
   .article-cards a:hover :is(h2, h3),
-  .tile > a:hover :is(h2, h3),
+  .tile > a:hover :is(h2, h3, b),
   .services h3 a:hover,
   .faq summary:hover h3 {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: currentColor;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

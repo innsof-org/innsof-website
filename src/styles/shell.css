@@ -169,18 +169,37 @@ b {
   color: var(--color-foreground);
   cursor: pointer;
 }
-/* The line under the page you are on, as in SectionLinks. */
 .main-nav > [aria-current] {
-  position: relative;
   color: var(--color-blue);
 }
-.main-nav > [aria-current]::after {
+/* One line for "you are here" and for the mouse. It draws in from the start side and leaves by the end side. */
+:is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a) {
+  --line-end: 0px;
+  position: relative;
+}
+:is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a)::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  inset-block-end: calc((var(--header-height) - 100%) / -2);
+  inset-block-end: var(--line-end);
   height: 2px;
   background: var(--color-blue);
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform var(--dur-short) var(--ease-drawer);
+}
+[dir="rtl"] :is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a)::after {
+  transform-origin: 0 0;
+}
+/* On the lower edge of the header. */
+:is(.main-nav > a, .main-nav > button, .lang) {
+  --line-end: calc((var(--header-height) - 44px) / -2);
+}
+.mega-foot a {
+  --line-end: 14px;
+}
+.main-nav > :is([aria-current], [aria-expanded="true"])::after {
+  transform: none;
 }
 .main-nav > button[aria-expanded="true"] .icon {
   transform: scaleY(-1);
@@ -258,6 +277,10 @@ b {
   padding: var(--space-3xs);
   border-radius: var(--radius-part);
   background: var(--color-muted);
+}
+.menu-row,
+.menu-row > img {
+  transition: background-color var(--dur-quick) var(--ease-out);
 }
 .menu-row-text {
   color: var(--color-muted-foreground);

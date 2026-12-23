@@ -105,7 +105,7 @@ Shared states unless a row says otherwise:
 - **Disabled:** 50% opacity, native `disabled` attribute.
 - **Loading:** a `muted` block at the final size, no shimmer. Text ends in `…`.
 - **Error:** `destructive` text plus a 20px Lucide `circle-alert` icon.
-- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Links underline; nothing lifts or grows.
+- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline. Nothing lifts or grows.
 
 ### Button
 | Variant | Rest | Hover | Pressed |
@@ -249,6 +249,8 @@ Motion answers scrolling or a press. Nothing plays by itself, except the hero th
 | Pinned screen (crossfade) | step reaches the middle of the window | opacity 0 to 1 as the old one goes 1 to 0, added together (`plus-lighter`) so the stage never shows through | 420ms | `ease-in-out` | instant |
 | Button, medicine chip, carousel arrow and logo (press feedback) | pointer down | scale 0.98 | 120ms | `ease-out` | colour only |
 | Button, carousel arrow and logo (border), step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
+| Line under a header, section or menu-strip link (line drawing) | hover | scaleX 0 to 1 from the start side; leaves by the end side | 300ms in, 220ms out | `ease-drawer` | instant |
+| Other link underline, menu row (colour change) | hover | underline colour, background | 150ms | `ease-out` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |
 | Mobile nav close | tap | translateX to 100% | 220ms | `ease-drawer` | none |
 | Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | instant |

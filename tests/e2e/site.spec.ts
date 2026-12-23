@@ -213,6 +213,21 @@ for (const [path, name] of [
   });
 }
 
+test('a line draws under the header link the mouse is on, and leaves with it', async ({ page }) => {
+  for (const path of ['/', '/ar']) {
+    await page.goto(path);
+    const links = page.locator('.main-nav > :is(a, button), .header-end .lang');
+    await expect(links).toHaveCount(5);
+    const lines = () =>
+      links.evaluateAll((all) => all.map((link) => getComputedStyle(link, '::after').transform !== 'none'));
+    for (const index of [0, 1, 4]) {
+      await links.nth(index).hover();
+      // true means still folded away.
+      await expect.poll(lines).toEqual([0, 1, 2, 3, 4].map((other) => other !== index));
+    }
+  }
+});
+
 test('the product menu links to every product and solution, fits, and is accessible', async ({ page }) => {
   await page.goto('/products/lims');
   await page.getByRole('button', { name: 'Products' }).click();

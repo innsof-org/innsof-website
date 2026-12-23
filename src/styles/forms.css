@@ -304,8 +304,13 @@ main > .form-page {
   font-weight: 600;
 }
 @media (hover: hover) and (pointer: fine) {
+  .link-rows h3 a {
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color var(--dur-quick) var(--ease-out);
+  }
   .link-rows li:hover h3 a {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 }
 @media (width < 60rem) {
