@@ -252,10 +252,16 @@ b {
   inset: 0 0 auto var(--space-md);
   width: auto;
 }
-:is(.mega, .sheet) .tile > a[aria-current] b {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em;
+/* The page you are on: a dot after its name. */
+:is(.mega, .sheet) .tile > a[aria-current] b::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  vertical-align: middle;
 }
 /* The hover colour reaches past the words, so they still line up with the group title. */
 .menu-row {
@@ -337,6 +343,7 @@ b {
   }
   .mega:not([data-instant]) :is(.group-title, .tile, li, .mega-foot a) {
     transition:
+      background-color var(--dur-quick) var(--ease-out),
       opacity var(--dur-quick) var(--ease-out),
       translate var(--dur-quick) var(--ease-out);
   }
@@ -346,8 +353,8 @@ b {
     translate: 0 -12px;
   }
   .mega:not([data-instant], [hidden]) :is(.group-title, .tile, li, .mega-foot a) {
-    transition-duration: var(--dur-long);
-    transition-delay: calc(60ms + var(--order, 0) * 35ms);
+    transition-duration: var(--dur-quick), var(--dur-long), var(--dur-long);
+    transition-delay: 0ms, calc(60ms + var(--order, 0) * 35ms), calc(60ms + var(--order, 0) * 35ms);
     @starting-style {
       opacity: 0;
       translate: 0 -12px;
@@ -543,7 +550,8 @@ body:has(dialog[open]) {
 }
 /* hero */
 main > .hero {
-  padding-block: var(--space-xl) 0;
+  --hero-top: var(--space-3xl);
+  padding-block: var(--hero-top) 0;
 }
 .hero > .page-container {
   display: grid;
@@ -554,7 +562,7 @@ main > .hero {
 h1 {
   max-width: 16ch;
   font-size: clamp(2.625rem, 4.9vw, 4.5rem);
-  line-height: 1.03;
+  line-height: 1.1;
 }
 .has-threads {
   position: relative;
@@ -568,7 +576,7 @@ h1 {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(var(--space-xl) * -1) -100vw -5rem;
+  inset: calc(var(--hero-top) * -1) -100vw -5rem;
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--color-background) 80%, transparent) calc(100% - 5rem),
@@ -583,7 +591,7 @@ h1 {
 }
 .hero-scene {
   position: relative;
-  margin-block-start: calc(var(--space-lg) + var(--space-xs));
+  margin-block-start: var(--space-2xl);
   overflow: clip;
   padding-block: var(--space-lg) var(--space-2xl);
 }
@@ -627,4 +635,13 @@ h1 {
 }
 .record-clinic .screen-tabs span:nth-child(7) {
   display: none;
+}
+/* Laptops: keep the product screens in the first window. */
+@media (width > 60rem) and (height < 53.75rem) {
+  main > .hero {
+    --hero-top: var(--space-2xl);
+  }
+  .hero-scene {
+    margin-block-start: var(--space-xl);
+  }
 }

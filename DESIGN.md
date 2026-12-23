@@ -74,7 +74,7 @@ Only Pharma and Medcare have a colour of their own. The other seven are told apa
 
 | Role | 390px | 1440px | Weight | Latin line height / tracking | Arabic line height |
 |---|---|---|---|---|---|
-| `h1` | 42px | 71px | 600 | 1.03 / -0.035em | 1.25 |
+| `h1` | 42px | 71px | 600 | 1.1 / -0.035em | 1.25 |
 | `display` (closing h2) | 44px | 84px | 600 | 1.08 / -0.035em | 1.35 |
 | `h2` | 32px | 52px | 600 | 1.08 / -0.035em | 1.35 |
 | `quote` | 32px | 52px | 500 | 1.18 / -0.03em | 1.35 |
@@ -106,7 +106,7 @@ Shared states unless a row says otherwise:
 - **Disabled:** 50% opacity, native `disabled` attribute.
 - **Loading:** a `muted` block at the final size, no shimmer. Text ends in `…`.
 - **Error:** `destructive` text plus a 20px Lucide `circle-alert` icon.
-- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline. Cards light up and lean (MagicBento), buttons lean (Magnet), and article covers zoom inside their frame.
+- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline, but never a tile's name: tiles on a page light up, and those in the menu darken. Cards light up and lean (MagicBento), buttons lean (Magnet), and article covers zoom inside their frame.
 
 ### Button
 | Variant | Rest | Hover | Pressed |
@@ -121,7 +121,7 @@ The buttons of `Actions` sit in a Magnet and move up to 6px towards a mouse with
 White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
 
 ### MegaMenu
-Unfolds from the header on click; opens at once on Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
+Unfolds from the header on click; opens at once on Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". The tile of the page you are on has a dot after its name. Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
 Full-screen white sheet. Its bar copies the header: logo, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
@@ -145,6 +145,7 @@ The main building block: a live HTML version of a real Innsof screen.
 Overview, Modules, Clients, Questions, in a 56px white bar that stays under the header, so "Request a demo" is always just above it: no second button here. The section being read is `blue` with a 2px line (`aria-current="location"`); none is marked in the hero or the close. On windows under 480px high the bar scrolls away. Content below stops at `--sticky-top`.
 
 ### Hero
+- 96px above the h1 and 64px below it (40px and 24px under 960). On windows under 860px high, 64px and 40px, so the screens still show.
 - h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on the threads, cut by the fold. All text and actions visible at 1280x800.
 - **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
 - **Product:** one screen, 1120px wide, centred. SectionLinks follow it.
@@ -362,7 +363,7 @@ Font variables come from `next/font` on `<html>`: `--font-onest`, `--font-plex-a
   --color-night-foreground: #F1F6FA; --color-night-muted: #A5BAD1;
   --color-field-orange: #F15A26; --color-field-amber: #FAA21C;
 
-  --text-h1: clamp(2.625rem, 4.9vw, 4.5rem); --text-h1--line-height: 1.03; --text-h1--letter-spacing: -0.035em; --text-h1--font-weight: 600;
+  --text-h1: clamp(2.625rem, 4.9vw, 4.5rem); --text-h1--line-height: 1.1; --text-h1--letter-spacing: -0.035em; --text-h1--font-weight: 600;
   --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem); --text-display--line-height: 1.08; --text-display--letter-spacing: -0.035em; --text-display--font-weight: 600;
   --text-h2: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-h2--line-height: 1.08; --text-h2--letter-spacing: -0.035em; --text-h2--font-weight: 600;
   --text-quote: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-quote--line-height: 1.18; --text-quote--letter-spacing: -0.03em; --text-quote--font-weight: 500;

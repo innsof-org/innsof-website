@@ -86,10 +86,12 @@ main > .is-following {
   flex-basis: 280px;
 }
 .tile-blue {
-  background: var(--color-blue);
+  --tile: var(--color-blue);
+  background: var(--tile);
 }
 .tile-azure {
-  background: var(--color-azure-deep);
+  --tile: var(--color-azure-deep);
+  background: var(--tile);
 }
 :is(.tile-blue, .tile-azure) :is(.tile-head h2, .tile-head h3, .tile-head b, .tile-head > span) {
   color: var(--color-primary-foreground);
@@ -919,6 +921,10 @@ footer li a {
   .client-arrows button:hover {
     background: var(--color-muted-strong);
   }
+  /* Tiles on a page light up instead (MagicBento). */
+  .mega .tile:hover {
+    background: color-mix(in srgb, var(--tile) 84%, var(--color-night));
+  }
   .menu-row:hover {
     background: var(--color-muted);
   }
@@ -953,7 +959,6 @@ footer li a {
   /* Always underlined, only see-through at rest, so the underline can fade both ways. */
   :is(footer, .offices li) a,
   .article-cards a :is(h2, h3),
-  .tile > a :is(h2, h3, b),
   .services h3 a,
   .faq summary h3 {
     text-decoration: underline 1.5px transparent;
@@ -962,7 +967,6 @@ footer li a {
   }
   :is(footer, .offices li) a:hover,
   .article-cards a:hover :is(h2, h3),
-  .tile > a:hover :is(h2, h3, b),
   .services h3 a:hover,
   .faq summary:hover h3 {
     text-decoration-color: currentColor;
@@ -1071,7 +1075,10 @@ footer li a {
     grid-template-columns: minmax(0, 1fr);
   }
   main > .hero {
-    padding-block-start: var(--space-xl);
+    --hero-top: var(--space-xl);
+  }
+  .hero-scene {
+    margin-block-start: var(--space-lg);
   }
   .who .proof,
   .client-side .proof {

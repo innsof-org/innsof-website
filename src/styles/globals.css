@@ -45,7 +45,7 @@
   --color-success-soft: oklch(95% 0.035 155);
 
   --text-h1: clamp(2.625rem, 4.9vw, 4.5rem);
-  --text-h1--line-height: 1.03;
+  --text-h1--line-height: 1.1;
   --text-h1--letter-spacing: -0.035em;
   --text-h1--font-weight: 600;
   --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
