@@ -5,7 +5,8 @@ const port = 3100;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: 4,
+  // GitHub's machines are small. More at once makes the slow pages run out of time.
+  workers: process.env.CI ? 2 : 4,
   forbidOnly: !!process.env.CI,
   use: { baseURL: `http://localhost:${port}`, channel: 'chrome' },
   // Tests run against the production build. Run `pnpm build` first.
