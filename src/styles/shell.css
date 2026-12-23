@@ -202,7 +202,7 @@ b {
   transform: none;
 }
 .main-nav > button[aria-expanded="true"] .icon {
-  transform: scaleY(-1);
+  transform: rotate(180deg);
 }
 .mega {
   position: absolute;
@@ -274,8 +274,8 @@ b {
 }
 .menu-row > img {
   flex: none;
-  padding: var(--space-3xs);
-  border-radius: var(--radius-part);
+  padding: 6px; /* leaves 24px, the icon's own size */
+  border-radius: var(--radius-button);
   background: var(--color-muted);
 }
 .menu-row,
@@ -315,6 +315,58 @@ b {
 }
 .mega-foot b {
   white-space: nowrap;
+}
+/* Unfolds from the header, its contents a moment behind it. Transitions, so a second press turns it round halfway. */
+@media (prefers-reduced-motion: no-preference) {
+  .main-nav:not(:has(.mega[data-instant])) > button .icon {
+    transition: transform var(--dur-sheet) var(--ease-drawer);
+  }
+  .mega:not([data-instant]) {
+    transition:
+      clip-path var(--dur-sheet) var(--ease-drawer),
+      display var(--dur-sheet) allow-discrete;
+  }
+  .mega:not([data-instant], [hidden]) {
+    transition-duration: var(--dur-long);
+    @starting-style {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  .mega[hidden] {
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+  }
+  .mega:not([data-instant]) :is(.group-title, .tile, li, .mega-foot a) {
+    transition:
+      opacity var(--dur-quick) var(--ease-out),
+      translate var(--dur-quick) var(--ease-out);
+  }
+  /* Upwards only: below its place, an item would make the menu scroll. */
+  .mega[hidden] :is(.group-title, .tile, li, .mega-foot a) {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+  .mega:not([data-instant], [hidden]) :is(.group-title, .tile, li, .mega-foot a) {
+    transition-duration: var(--dur-long);
+    transition-delay: calc(60ms + var(--order, 0) * 35ms);
+    @starting-style {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+  .mega .tile-azure,
+  .mega li:nth-child(2) {
+    --order: 1;
+  }
+  .mega li:nth-child(3) {
+    --order: 2;
+  }
+  .mega li:nth-child(4) {
+    --order: 3;
+  }
+  .mega .mega-healthcare ul {
+    --order: 2;
+  }
 }
 /* Too narrow for pictures and descriptions: names only. */
 @media (width < 75rem) {

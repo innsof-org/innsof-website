@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { CountUp } from '@/components/react-bits/count-up';
 import { showStats } from '@/config/site';
 import { offices } from '@/content/company';
 import { products } from '@/content/products';
@@ -21,7 +22,9 @@ export function Stats() {
       {figures.map(([figure, name]) => (
         <li key={name}>
           <b>
-            <bdi dir="ltr">{figure}</bdi>
+            <bdi dir="ltr">
+              <CountUp figure={figure} />
+            </bdi>
           </b>
           <span>{t(name)}</span>
         </li>

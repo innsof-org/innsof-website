@@ -93,10 +93,12 @@ main > .is-following {
 :is(.tile-blue, .tile-azure) :is(.tile-head h2, .tile-head h3, .tile-head b, .tile-head > span) {
   color: var(--color-primary-foreground);
 }
-:is(.tile-blue, .tile-azure) .tile-head img {
+/* 40px with 8px around it: the icon is drawn at its own 24px, so its lines stay sharp. */
+.tile-head img {
+  flex: none;
   border-radius: var(--radius-button);
   background: var(--color-background);
-  padding: var(--space-2xs);
+  padding: var(--space-xs);
 }
 .tiles.is-even {
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
@@ -189,6 +191,7 @@ main > .section-night {
   margin-block-start: var(--space-2xl);
 }
 .stacked > li {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: var(--gap-columns);

@@ -1,0 +1,105 @@
+/* The React Bits effects in src/components/react-bits. See DESIGN.md section 8. */
+
+/* SplitText: each word rises out of its own line. The clip leaves room for descenders and Arabic marks. */
+.split-word {
+  display: inline-block;
+  clip-path: inset(-0.15em -0.15em -0.25em);
+}
+.split-word > span {
+  display: inline-block;
+}
+.count-up {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* MagicBento: light on the surface, under the words, and a brighter edge above everything. */
+.bento > li {
+  --bento-glow: var(--color-azure);
+  --bento-light: 10%;
+  isolation: isolate;
+}
+.bento > :is(.tile-blue, .tile-azure) {
+  --bento-glow: var(--color-background);
+}
+.bento.stacked > li {
+  --bento-glow: var(--color-cyan);
+  --bento-light: 14%;
+}
+.bento > li::before,
+.bento > li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--bento-near, 0);
+}
+.bento > li::before {
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--bento-x, 50%) var(--bento-y, 50%),
+    color-mix(in srgb, var(--bento-glow) var(--bento-light), transparent),
+    transparent
+  );
+}
+.bento > li::after {
+  z-index: 3;
+  padding: 2px;
+  background: radial-gradient(
+    300px circle at var(--bento-x, 50%) var(--bento-y, 50%),
+    var(--bento-glow),
+    transparent
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.article-cover {
+  display: block;
+  border-radius: var(--radius-tile);
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split-word > span {
+    animation: word-rise 900ms var(--ease-out) backwards;
+  }
+  @keyframes word-rise {
+    from {
+      transform: translateY(130%);
+    }
+  }
+  .magnet > * {
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out),
+      translate var(--dur-long) var(--ease-out);
+  }
+  .article-cover img {
+    transition: transform var(--dur-turn) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .article-cards a:hover .article-cover img {
+      transform: scale(1.04);
+    }
+  }
+  /* Questions open and close smoothly where the browser can animate to a height it works out itself. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq details {
+      interpolate-size: allow-keywords;
+    }
+    .faq details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--dur-sheet) var(--ease-out),
+        content-visibility var(--dur-sheet) allow-discrete;
+    }
+    .faq details[open]::details-content {
+      height: auto;
+    }
+  }
+}

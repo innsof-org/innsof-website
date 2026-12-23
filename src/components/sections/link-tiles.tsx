@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { MagicBento } from '@/components/react-bits/magic-bento';
 import { products, solutions } from '@/content/products';
 import { solutionPages } from '@/content/solution-pages';
 import { Link } from '@/i18n/routing';
@@ -16,8 +18,8 @@ export function LinkTiles({
   return (
     <section>
       <div className="page-container">
-        <h2>{title}</h2>
-        <ul className="tiles is-even">
+        <AnimatedContent as="h2">{title}</AnimatedContent>
+        <MagicBento className="tiles is-even" tilt={3} intro>
           {products
             .filter((product) => productSlugs.includes(product.slug))
             .map((product) => (
@@ -47,7 +49,7 @@ export function LinkTiles({
                 </Link>
               </li>
             ))}
-        </ul>
+        </MagicBento>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
 import { ProductScreen } from '@/components/product-screens/library';
+import { SplitText } from '@/components/react-bits/split-text';
 import { Closing } from '@/components/sections/closing';
 import { VisitSteps } from '@/components/sections/visit-steps';
 import { visitWalkthrough } from '@/content/resources';
@@ -30,7 +31,9 @@ export default async function MedcareVisitPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>{t('title')}</h1>
+          <h1>
+            <SplitText text={t('title')} />
+          </h1>
           <div className="ht">
             <p className="lead">{t('lead')}</p>
             <Actions />

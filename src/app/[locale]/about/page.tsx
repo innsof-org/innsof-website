@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { Closing } from '@/components/sections/closing';
 import { ScreenHero } from '@/components/sections/screen-hero';
 import { Stats } from '@/components/sections/stats';
@@ -28,7 +29,7 @@ export default async function AboutPage({ params }: Props) {
 
       <section className="section-night">
         <div className="page-container">
-          <ul className="statements">
+          <AnimatedContent as="ul" className="statements" stagger>
             <li>
               <h2>{t('vision')}</h2>
               <p>{vision[locale]}</p>
@@ -37,13 +38,13 @@ export default async function AboutPage({ params }: Props) {
               <h2>{t('mission')}</h2>
               <p>{mission[locale]}</p>
             </li>
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
 
       <section className="who">
         <div className="page-container">
-          <h2>{t('who')}</h2>
+          <AnimatedContent as="h2">{t('who')}</AnimatedContent>
           <div>
             <p>{t('whoText')}</p>
             <p>{t('teamText')}</p>
@@ -56,8 +57,8 @@ export default async function AboutPage({ params }: Props) {
 
       <section>
         <div className="page-container">
-          <h2>{t('leadership')}</h2>
-          <ul className="leaders">
+          <AnimatedContent as="h2">{t('leadership')}</AnimatedContent>
+          <AnimatedContent as="ul" className="leaders" stagger>
             {leaders.map((person) => (
               <li key={person.name}>
                 <Image
@@ -76,7 +77,7 @@ export default async function AboutPage({ params }: Props) {
                 </div>
               </li>
             ))}
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
 

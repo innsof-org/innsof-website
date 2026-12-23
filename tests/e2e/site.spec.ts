@@ -178,12 +178,71 @@ test('the closing threads load only when the visitor gets near them', async ({ p
   await expect(page.locator('.closing-threads canvas')).toHaveCount(1);
 });
 
+test('content below the window fades in when reached, and never on a page without motion', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const tiles = page.locator('.tiles > li');
+  const row = page.locator('.services li').last();
+  await expect(row).toHaveCSS('opacity', '0');
+  await tiles.first().scrollIntoViewIfNeeded();
+  await expect(tiles.first()).toHaveCSS('opacity', '1');
+  // Everything passed in one jump is shown too.
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(row).toHaveCSS('opacity', '1');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await expect(row).toHaveCSS('opacity', '1');
+});
+
+test('a product tile lights up and leans under the mouse, then rests', async ({ page }) => {
+  await page.goto('/products');
+  const tile = page.locator('.tiles > li').first();
+  const near = () => tile.evaluate((item) => item.style.getPropertyValue('--bento-near'));
+  await tile.hover({ position: { x: 40, y: 40 } });
+  await expect.poll(near).toBe('1.000');
+  expect(await tile.evaluate((item) => item.style.transform)).toContain('perspective');
+  await page.mouse.move(2, 2);
+  await expect.poll(near).toBe('0.000');
+  await expect.poll(() => tile.evaluate((item) => item.style.transform)).toBe('');
+});
+
 test('buttons do not shrink with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/contact');
   await page.getByRole('button', { name: 'Send message' }).hover();
   await page.mouse.down();
   await expect(page.getByRole('button', { name: 'Send message' })).toHaveCSS('transform', 'none');
+});
+
+/** How many transitions are running inside. The screens' rise is tied to scrolling and never ends, so it does not count. */
+const transitions = (box: Element) =>
+  box.getAnimations({ subtree: true }).filter((move) => move instanceof CSSTransition).length;
+
+test('the product menu unfolds for the mouse, turns round halfway, and is instant from the keyboard', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Products' });
+  const menu = page.locator('#mega');
+  const moving = () => menu.evaluate(transitions);
+  // Two presses in one go: the second lands while the menu is still opening.
+  await button.click();
+  expect(await moving()).toBeGreaterThan(0);
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeHidden();
+  await button.click();
+  await expect.poll(moving).toBe(0);
+  await expect(menu.locator('.tile').first()).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  expect(await moving()).toBe(0);
+  await expect(menu).toBeHidden();
+  await button.press('Enter');
+  expect(await moving()).toBe(0);
+  await expect(menu).toBeVisible();
 });
 
 test('the product menu works from the keyboard', async ({ page }) => {
@@ -239,6 +298,7 @@ test('the product menu links to every product and solution, fits, and is accessi
     const cut = await page.locator('#mega').evaluate((menu) => menu.scrollHeight - menu.clientHeight);
     expect(cut, `cut at ${width}px`).toBeLessThanOrEqual(0);
   }
+  await expect.poll(() => page.locator('#mega').evaluate(transitions)).toBe(0);
   const { violations } = await new AxeBuilder({ page }).include('.site-header').analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });

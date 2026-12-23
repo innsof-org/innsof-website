@@ -1,5 +1,6 @@
 import { Actions } from '@/components/actions';
 import { ProductScreen, type ScreenId } from '@/components/product-screens/library';
+import { SplitText } from '@/components/react-bits/split-text';
 import { BackgroundThreads } from './background-threads';
 
 type ScreenHeroProps = { title: string; lead: string; screens?: ScreenId[] };
@@ -10,7 +11,9 @@ export function ScreenHero({ title, lead, screens = [] }: ScreenHeroProps) {
     <section className={screens.length > 0 ? 'hero has-threads' : 'hero is-text'}>
       {screens.length > 0 && <BackgroundThreads place="hero" />}
       <div className="page-container">
-        <h1>{title}</h1>
+        <h1>
+          <SplitText text={title} />
+        </h1>
         <div className="ht">
           <p className="lead">{lead}</p>
           <Actions />

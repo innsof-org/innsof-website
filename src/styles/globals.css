@@ -3,6 +3,7 @@
 @import "./product-screens.css" layer(components);
 @import "./sections.css" layer(components);
 @import "./forms.css" layer(components);
+@import "./motion.css" layer(components);
 
 /* Tokens come from DESIGN.md section 11. Change them there first. */
 @theme static {

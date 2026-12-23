@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Actions } from '@/components/actions';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { BackgroundThreads } from './background-threads';
 import { Offices } from './offices';
 
@@ -10,13 +11,13 @@ export function Closing() {
       <div className="closing-field">
         <BackgroundThreads place="closing" />
         <div className="page-container">
-          <div className="split">
+          <AnimatedContent className="split" stagger>
             <h2>{t('title')}</h2>
             <div>
               <p className="lead">{t('text')}</p>
               <Actions />
             </div>
-          </div>
+          </AnimatedContent>
         </div>
       </div>
       <div className="page-container">

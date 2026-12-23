@@ -1,5 +1,7 @@
 import { useLocale } from 'next-intl';
 import { ProductScreen, type ScreenId } from '@/components/product-screens/library';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { MagicBento } from '@/components/react-bits/magic-bento';
 import type { Localized } from '@/content/types';
 
 type StackedModulesProps = {
@@ -14,8 +16,8 @@ export function StackedModules({ id, title, modules }: StackedModulesProps) {
   return (
     <section className="section-night" id={id}>
       <div className="page-container">
-        <h2>{title}</h2>
-        <ol className="stacked">
+        <AnimatedContent as="h2">{title}</AnimatedContent>
+        <MagicBento as="ol" className="stacked">
           {modules.map((module) => (
             <li key={module.screen}>
               <div>
@@ -27,7 +29,7 @@ export function StackedModules({ id, title, modules }: StackedModulesProps) {
               </div>
             </li>
           ))}
-        </ol>
+        </MagicBento>
       </div>
     </section>
   );

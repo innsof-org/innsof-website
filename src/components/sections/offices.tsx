@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { site } from '@/config/site';
 import { offices } from '@/content/company';
 
@@ -16,7 +17,7 @@ export function Offices({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
           <bdi dir="ltr">{site.email}</bdi>
         </a>
       </div>
-      <ul>
+      <AnimatedContent as="ul" stagger>
         {offices.map((office) => (
           <li key={office.phone}>
             <Country>{office.country[locale]}</Country>
@@ -28,7 +29,7 @@ export function Offices({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             </p>
           </li>
         ))}
-      </ul>
+      </AnimatedContent>
     </div>
   );
 }

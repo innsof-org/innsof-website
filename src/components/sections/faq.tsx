@@ -1,6 +1,7 @@
 import { Minus, Plus } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { JsonLd } from '@/components/json-ld';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import type { Localized } from '@/content/types';
 
 type FaqProps = { title: string; faqs: { question: Localized; answer: Localized }[] };
@@ -20,8 +21,8 @@ export function Faq({ title, faqs }: FaqProps) {
   return (
     <section className="faq" id="questions">
       <div className="page-container">
-        <h2>{title}</h2>
-        <ul>
+        <AnimatedContent as="h2">{title}</AnimatedContent>
+        <AnimatedContent as="ul" stagger>
           {faqs.map((faq, i) => (
             <li key={faq.question.en}>
               <details open={i === 0}>
@@ -34,7 +35,7 @@ export function Faq({ title, faqs }: FaqProps) {
               </details>
             </li>
           ))}
-        </ul>
+        </AnimatedContent>
       </div>
       <JsonLd data={data} />
     </section>

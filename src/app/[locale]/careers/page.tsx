@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApplyForm } from '@/components/forms/apply-form';
 import { PrivacyNote } from '@/components/forms/privacy-note';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { SplitText } from '@/components/react-bits/split-text';
 import { JobFacts } from '@/components/sections/job-facts';
 import { Offices } from '@/components/sections/offices';
 import { jobs } from '@/content/jobs';
@@ -24,7 +26,9 @@ export default async function CareersPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>{t('title')}</h1>
+          <h1>
+            <SplitText text={t('title')} />
+          </h1>
           <div className="ht">
             <p className="lead">{t('lead')}</p>
             <div className="actions">
@@ -39,7 +43,7 @@ export default async function CareersPage({ params }: Props) {
         <div className="page-container">
           <h2>{t('roles')}</h2>
           {jobs.length === 0 && <p>{t('noRoles')}</p>}
-          <ul>
+          <AnimatedContent as="ul" stagger>
             {jobs.map((job) => (
               <li key={job.slug}>
                 <h3>
@@ -49,7 +53,7 @@ export default async function CareersPage({ params }: Props) {
                 <span aria-hidden={job.isOpen}>{job.isOpen ? t('view') : t('closed')}</span>
               </li>
             ))}
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
       <section className="form-page is-muted" id="send-cv">

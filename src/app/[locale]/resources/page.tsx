@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { SplitText } from '@/components/react-bits/split-text';
 import { Closing } from '@/components/sections/closing';
 import { brochures, companyVideo } from '@/content/resources';
 import { Link, type Locale } from '@/i18n/routing';
@@ -21,7 +23,9 @@ export default async function ResourcesPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>{t('title')}</h1>
+          <h1>
+            <SplitText text={t('title')} />
+          </h1>
           <div className="ht">
             <p className="lead">{t('lead')}</p>
           </div>
@@ -30,7 +34,7 @@ export default async function ResourcesPage({ params }: Props) {
       <section className="link-rows">
         <div className="page-container">
           <h2>{t('brochures')}</h2>
-          <ul>
+          <AnimatedContent as="ul" stagger>
             {brochures.map(({ file, title, megabytes }) => (
               <li key={file}>
                 <h3>
@@ -46,13 +50,13 @@ export default async function ResourcesPage({ params }: Props) {
                 <span aria-hidden="true">{t('download')}</span>
               </li>
             ))}
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
       <section className="link-rows is-muted">
         <div className="page-container">
           <h2>{t('watch')}</h2>
-          <ul>
+          <AnimatedContent as="ul" stagger>
             <li>
               <h3>
                 <Link href="/resources/medcare-video">{t('visit')}</Link>
@@ -72,7 +76,7 @@ export default async function ResourcesPage({ params }: Props) {
               </ul>
               <span aria-hidden="true">{t('open')}</span>
             </li>
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
       <Closing />

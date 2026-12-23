@@ -14,8 +14,8 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
 2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and light blue threads on dark blue at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
-4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Don't: use glass, glows, device frames or browser bars.
-5. **Let people try it.** Do: make a screen respond when that explains the product. Don't: play anything without the visitor.
+4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Light belongs to the mouse: cards light up around it (MagicBento). Don't: use glass, glows that stay on, device frames or browser bars.
+5. **Let people try it.** Do: make a screen respond when that explains the product. Content may move as the visitor scrolls to it. Don't: loop anything that nobody asked for.
 6. **State facts.** Do: "Track batches and expiry dates". Don't: "seamless", "cutting-edge", or any number, client, quote or price not in `docs/content/`.
 7. **Both directions from day one.** Do: logical properties (`ms-4`, `text-start`). Don't: `ml-4`, `text-left`.
 8. **Size carries the page.** Do: one heading and one sentence, then the screen. Don't: add labels above headings, tracked capitals or a second paragraph.
@@ -42,7 +42,7 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 | `destructive` / `success` | `#A32A20` / `#106C3E` | form messages; status in screens |
 
 **Threads:** `azure` with a `field-orange` accent on white at the top, kept apart because blending blue and orange turns grey; `cyan` at 42% on `blue` at the close, the strongest that keeps white text above 4.5:1. Nowhere else. No purple or magenta anywhere.
-Only Pharma and Medcare have a colour of their own. The other seven are told apart by name and letter; icon colour shows only the group.
+Only Pharma and Medcare have a colour of their own. The other seven are told apart by name and picture; icon colour shows only the group.
 
 ### Contrast (computed; ratios are rounded down)
 
@@ -105,7 +105,7 @@ Shared states unless a row says otherwise:
 - **Disabled:** 50% opacity, native `disabled` attribute.
 - **Loading:** a `muted` block at the final size, no shimmer. Text ends in `…`.
 - **Error:** `destructive` text plus a 20px Lucide `circle-alert` icon.
-- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline. Nothing lifts or grows.
+- **Hover:** only inside `@media (hover: hover) and (pointer: fine)`. Header, section and menu-strip links draw a 2px `blue` line and keep their text colour, so only the current link is blue. Other links fade in an underline. Cards light up and lean (MagicBento), buttons lean (Magnet), and article covers zoom inside their frame.
 
 ### Button
 | Variant | Rest | Hover | Pressed |
@@ -114,13 +114,13 @@ Shared states unless a row says otherwise:
 | Secondary | white, 1px `muted-foreground` border | `muted` fill | scale 0.98 |
 | On the closing field | primary white with dark text, secondary outline | light blue fill | scale 0.98 |
 
-52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
+The buttons of `Actions` sit in a Magnet and move up to 6px towards a mouse within 48px. 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
 White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
 
 ### MegaMenu
-Opens on click, Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
+Unfolds from the header on click; opens at once on Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
 Full-screen white sheet. Its bar copies the header: logo, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
@@ -149,6 +149,15 @@ Overview, Modules, Clients, Questions, in a 56px white bar that stays under the 
 - **Product:** one screen, 1120px wide, centred. SectionLinks follow it.
 - **Other pages:** h1 and one sentence, no threads.
 - The h1 has at most 7 words.
+
+### React Bits
+Adapted copies live in `src/components/react-bits/`, their CSS in `src/styles/motion.css`. The licence file stays with them. Add another the same way: no animation library, our colours, our tokens, still with reduced motion, and complete without JavaScript.
+- **AnimatedContent:** content below the window fades up as it is reached. Use `as` to keep the right tag and `stagger` for a row or list. Not on forms, sticky panels, article text or legal pages.
+- **MagicBento:** the surface and edge of cards light up around the mouse: white on blue tiles, `azure` on `muted`, `cyan` on `night`. The light sits under the words, at 10% (14% on `night`), so text stays above 4.5:1. Product tiles lean 1.5 degrees, small tiles 3, dark panels not at all.
+- **SplitText:** the h1 of marketing pages rises word by word. Never by letter: Arabic letters join.
+- **CountUp:** Stats only, and only for a real figure.
+- **Magnet:** `Actions` only.
+- **Threads:** see BackgroundThreads.
 
 ### ProductTile
 Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
@@ -227,7 +236,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 - **Product screens** are the pictures. The preview redraws them from the live site's captures and video, with simplified colours. **Before launch, check each one against the current product**, or replace it with a real capture 2400px wide with clean demo data.
 - **Never publish** client or branch names, suppliers, cost prices, patient details or staff names. Screens on the current site show some of these.
-- **Product icons:** the nine existing letter shapes, recoloured: `blue` for Healthcare ERP (`azure-deep` for Medcare), `field-orange` for Business suite, on plain white with no shadow. Use at 28, 36 or 40px. In menus they sit on a `muted` square. On a coloured tile they sit on a white 10px-radius square.
+- **Product icons:** one Lucide picture each, 2px stroke, always drawn at 24px so the lines stay sharp: pill (Pharma), stethoscope (Medcare), clipboard (EMR), flask (LIMS), bone (RIS), people (HRMS), chart (Financials), barcode (Retail POS), cart (E-commerce). They replaced the old striped letters, which blurred when small. `blue` for Healthcare ERP (`azure-deep` for Medcare), `field-orange` for Business suite, no shadow. In menus they sit on a 36px `muted` square, on tiles on a 40px white one, both with 10px radius.
 - **Icons:** Lucide, 1.75px stroke, 20px, for menu, close, chevron, plus and form messages.
 - **Photographs:** only article covers and, later, Innsof's own people on About and Careers. No stock.
 - **Missing image:** a `muted` block at the same ratio. Never a broken image.
@@ -235,11 +244,18 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 ## 8. Motion
 
-Motion answers scrolling or a press. Nothing plays by itself, except the hero threads for under 5 seconds; no count-ups, parallax or Lenis. All text and the hero are complete in the first paint. Keyboard actions are instant: `isPointer` in `src/lib/pointer.ts` tells them from a mouse or finger. Only `transform`, `opacity` and colour move. Never `ease-in`.
+Motion answers the page opening, scrolling, the mouse or a press, and is over in about a second; the hero threads stop within 5. Nothing loops by itself. No scroll hijacking (Lenis). Text is in the HTML from the start, and only what is below the window is ever hidden before it animates. Keyboard actions are instant: `isPointer` in `src/lib/pointer.ts` tells them from a mouse or finger. Only `transform`, `translate`, `opacity` and colour move, plus the height of a FAQ answer and the clip of the mega menu. Never `ease-in`.
 
 | Element (term) | Trigger | Property and distance | Duration | Easing | Reduced motion |
 |---|---|---|---|---|---|
 | Screens in tiles and product hero (scroll-driven rise) | entering the window | translateY 32px to 0, no fade | tied to scroll | linear | none |
+| h1 of marketing pages (SplitText, masked rise) | page opens | each word translateY 130% to 0 inside its own line, 60ms apart | 900ms | `ease-out` | none |
+| Headings, rows, cards, quote, offices (AnimatedContent, staggered fade up) | entering the window, once | opacity 0 to 1, translateY 40px to 0, 80ms apart | 800ms | `ease-out` | none |
+| Product tiles, small tiles, dark panels (MagicBento, spotlight and tilt) | mouse near or over | light follows the mouse, up to 3 degrees of lean | follows the mouse | eased | light only, no lean |
+| Stats (CountUp) | entering the window, once | 0 to the figure, width kept | 1200ms | eased out | figure shown at once |
+| Actions buttons (Magnet) | mouse within 48px | translate up to 6px | 420ms | `ease-out` | none |
+| Article cover (zoom in its frame) | hover | scale 1 to 1.04 | 700ms | `ease-out` | none |
+| FAQ answer (expand) | press | height 0 to its own | 300ms | `ease-out` | instant |
 | Hero threads (drift) | page opens, then a mouse over the hero | threads wave, eased in and out; the first frame fades in, opacity 0 to 1 over 420ms `ease-out` | about 5s, then only while the mouse is there | eased | still, shown at once |
 | Closing threads (drift) | a mouse over the section | threads wave, eased in and out; the first frame fades in over 420ms `ease-out` | only while the mouse is there | eased | still, shown at once |
 | Section line (slide) | another section is being read | translateX and scaleX to the new link; fades in and out at the ends | 220ms | `ease-out` | instant |
@@ -251,6 +267,8 @@ Motion answers scrolling or a press. Nothing plays by itself, except the hero th
 | Button, carousel arrow and logo (border), step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
 | Line under a header, section or menu-strip link (line drawing) | hover | scaleX 0 to 1 from the start side; leaves by the end side | 300ms in, 220ms out | `ease-drawer` | instant |
 | Other link underline, menu row (colour change) | hover | underline colour, background | 150ms | `ease-out` | instant |
+| Mega menu open (wipe down, staggered contents) | click | clip-path from the header down; tiles, rows and links opacity 0 to 1, translateY -12px to 0, 35ms apart; chevron turns 180deg | 420ms | `ease-drawer`, contents `ease-out` | instant |
+| Mega menu close (wipe up) | click, click outside or a link | the same way back, contents fade in 150ms | 300ms | `ease-drawer` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |
 | Mobile nav close | tap | translateX to 100% | 220ms | `ease-drawer` | none |
 | Field error (fade in) | failed submit or blur | opacity 0 to 1, space reserved, no shake | 150ms | `ease-out` | instant |
@@ -259,7 +277,7 @@ Motion answers scrolling or a press. Nothing plays by itself, except the hero th
 | Form spinner (loop) | after 200ms of waiting | rotate 360deg | 700ms per turn | linear | static icon and "Sending…" |
 | Demo step change (direction-aware) | "Continue" or "Back" click; the browser's own Back is instant | opacity, translateX 8px, from the end side going on and the start side going back | 200ms | `ease-out` | opacity 120ms |
 
-Durations are tokens: `--dur-micro` 120ms, `--dur-quick` 150ms, `--dur-brief` 200ms, `--dur-short` 220ms, `--dur-sheet` 300ms, `--dur-long` 420ms, `--dur-turn` 700ms. The mega menu and FAQ open instantly. The preview shows the mobile nav without its slide.
+Durations are tokens: `--dur-micro` 120ms, `--dur-quick` 150ms, `--dur-brief` 200ms, `--dur-short` 220ms, `--dur-sheet` 300ms, `--dur-long` 420ms, `--dur-turn` 700ms. The preview shows the mobile nav without its slide.
 
 ## 9. RTL and Arabic
 

@@ -173,7 +173,7 @@ These redirects live in `next.config.ts` under `redirects()`. A test asserts tha
 | Package manager | **pnpm** | |
 | Styling | **Tailwind CSS v4.3** | CSS-first `@theme` tokens; logical properties (`ms-*`, `pe-*`) so RTL works |
 | Components | **shadcn/ui** (Radix primitives) | Accordion (FAQ), NavigationMenu (mega menu), Sheet (mobile nav), Dialog, Form |
-| Animation | **Motion** (`motion/react`) | Mobile menu, form steps and the hero medicine demo. Scroll effects use CSS only. No counters, no Lenis; honour `prefers-reduced-motion` |
+| Animation | **React Bits**, adapted in `src/components/react-bits/` | Reveals, lit cards, headline, counters and magnetic buttons, on CSS and the browser's own animations, with no animation library. See `DESIGN.md` section 8. Honour `prefers-reduced-motion` |
 | Carousels | **Embla Carousel** (shadcn Carousel) | Replaces Swiper. The current design has no carousels, so install it only if a page needs one; never autoplay |
 | Icons | **Lucide** plus the nine product icons, converted to React components with SVGR | Use the recoloured icons in `docs/design-preview/img/`, not the old ones |
 | Fonts | `next/font`: **Onest**, plus **IBM Plex Sans Arabic** | Self-hosted, no layout shift |

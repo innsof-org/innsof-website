@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { SplitText } from '@/components/react-bits/split-text';
 import { Closing } from '@/components/sections/closing';
 import { quotedClients } from '@/content/clients';
 import { Link, type Locale } from '@/i18n/routing';
@@ -23,7 +25,9 @@ export default async function CustomersPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>{t('customers.title')}</h1>
+          <h1>
+            <SplitText text={t('customers.title')} />
+          </h1>
           <div className="ht">
             <p className="lead">{t('customers.lead')}</p>
           </div>
@@ -31,7 +35,7 @@ export default async function CustomersPage({ params }: Props) {
       </section>
       <section className="clients">
         <div className="page-container">
-          <ul>
+          <AnimatedContent as="ul" stagger>
             {quotedClients.map((client) => (
               <li key={client.name}>
                 <div>
@@ -43,7 +47,7 @@ export default async function CustomersPage({ params }: Props) {
                 </blockquote>
               </li>
             ))}
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
       <Closing />

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ProductScreen } from '@/components/product-screens/library';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { Closing } from '@/components/sections/closing';
 import { Faq } from '@/components/sections/faq';
 import { ProductHero } from '@/components/sections/product-hero';
@@ -40,10 +41,10 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
 
       <section id="overview">
         <div className="page-container">
-          <div className="split">
+          <AnimatedContent className="split" stagger>
             <h2>{t('visitTitle')}</h2>
             <p className="lead">{t('visitLead')}</p>
-          </div>
+          </AnimatedContent>
           <VisitSteps
             steps={visitSteps.map((step) => ({
               id: step.screen,
@@ -57,8 +58,8 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
 
       <section className="section-night" id="modules">
         <div className="page-container">
-          <h2>{t('beyond')}</h2>
-          <ul className="modules">
+          <AnimatedContent as="h2">{t('beyond')}</AnimatedContent>
+          <AnimatedContent as="ul" className="modules" stagger>
             <li>
               <h3>{financeModule.title[locale]}</h3>
               <p className="lead">{financeModule.text[locale]}</p>
@@ -78,7 +79,7 @@ export default async function MedcarePage({ params }: PageProps<'/[locale]/produ
                 ))}
               </ul>
             </li>
-          </ul>
+          </AnimatedContent>
         </div>
       </section>
 

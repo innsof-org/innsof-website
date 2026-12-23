@@ -1,4 +1,7 @@
-<svg width="70" height="69" viewBox="0 0 70 69" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="70" height="69" rx="14" fill="white"/>
-<path d="M31.7038 51H28.3913V20H31.7038V51ZM27.0435 51H23.6739V20H27.0435V51ZM24.3478 51H23V20H24.3478V51ZM32.4348 44.2609H46.7742V47.6304H32.4348V46.9565H46.7742V48.3043H32.4348V49.6522H46.7742V51H31.087V20H46.7742V23.3696H32.4348V22.6957H46.7742V24.0435H32.4348V25.3913H46.7742V26.7391H32.4348V32.1304H46.8067L46.7742 35.5H32.4348V34.8261L46.7825 34.6339L46.7742 36.1739H32.4348V37.5217H46.7742V38.8696H32.4348V44.2609Z" fill="#F15A26"/>
+<!-- "shopping-cart" from Lucide (https://lucide.dev), ISC licence -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F15A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/>
+  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/>
+  <circle cx="18" cy="20" r="2"/>
+  <circle cx="8" cy="20" r="2"/>
 </svg>

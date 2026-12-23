@@ -3,6 +3,7 @@ import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 import { LabOrdersScreen, ResultsScreen, TokenScreen } from '@/components/product-screens/medcare';
 import { ExpiryScreen, JournalScreen } from '@/components/product-screens/pharma';
+import { MagicBento } from '@/components/react-bits/magic-bento';
 import { products } from '@/content/products';
 import { Link } from '@/i18n/routing';
 
@@ -22,7 +23,7 @@ const layout: { slug: string; className: string; screen?: ReactNode }[] = [
 export function ProductTiles({ headingLevel: Heading = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const locale = useLocale();
   return (
-    <ul className="tiles">
+    <MagicBento className="tiles" tilt={1.5} intro>
       {layout.map(({ slug, className, screen }) => {
         const product = products.find((item) => item.slug === slug);
         if (!product) return null;
@@ -45,6 +46,6 @@ export function ProductTiles({ headingLevel: Heading = 'h3' }: { headingLevel?: 
           </li>
         );
       })}
-    </ul>
+    </MagicBento>
   );
 }

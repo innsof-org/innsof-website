@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { type Client, canQuote } from '@/content/clients';
 
 type TestimonialProps = { client: Client; id?: string; children?: ReactNode };
@@ -11,7 +12,7 @@ export function Testimonial({ client, id, children }: TestimonialProps) {
   return (
     <section className="testimonial" id={id}>
       <div className="page-container">
-        <figure>
+        <AnimatedContent as="figure">
           <blockquote lang="en" dir="ltr">
             “{client.text}”
           </blockquote>
@@ -19,7 +20,7 @@ export function Testimonial({ client, id, children }: TestimonialProps) {
             <b>{client.name}</b>
             <span>{t('uses', { product: client.product })}</span>
           </figcaption>
-        </figure>
+        </AnimatedContent>
         {children}
       </div>
     </section>

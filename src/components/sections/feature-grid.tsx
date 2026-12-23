@@ -1,4 +1,5 @@
 import { useLocale } from 'next-intl';
+import { AnimatedContent } from '@/components/react-bits/animated-content';
 import type { Localized } from '@/content/types';
 
 /** Short facts, two across, each under its own line. */
@@ -13,15 +14,15 @@ export function FeatureGrid({
   return (
     <section className="features">
       <div className="page-container">
-        <h2>{title}</h2>
-        <ul>
+        <AnimatedContent as="h2">{title}</AnimatedContent>
+        <AnimatedContent as="ul" stagger>
           {items.map((item) => (
             <li key={item.title.en}>
               <h3>{item.title[locale]}</h3>
               <p>{item.text[locale]}</p>
             </li>
           ))}
-        </ul>
+        </AnimatedContent>
       </div>
     </section>
   );

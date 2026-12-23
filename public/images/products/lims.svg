@@ -1,4 +1,6 @@
-<svg width="70" height="69" viewBox="4 0 70 69" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="4" width="70" height="69" rx="14" fill="white"/>
-<path d="M30 20H31.3478V51H30V20ZM38.087 20H39.4348V44.2609H50.2174V47.1303H39.4348V46.9565H50.2174V48.3043H39.4348V49.6522H50.2174V51H38.087V20ZM35.3913 20H38.7609L38.7188 51H35.3913V20ZM31.2188 20H34.0435V51H31.3478L31.2188 20Z" fill="#1B449C"/>
+<!-- "flask-conical" from Lucide (https://lucide.dev), ISC licence -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B449C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/>
+  <path d="M6.453 15h11.094"/>
+  <path d="M8.5 2h7"/>
 </svg>

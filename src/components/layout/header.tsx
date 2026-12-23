@@ -80,7 +80,15 @@ function ProductRow({ product, path, onClick }: MenuLinkProps) {
 
 type MenuScreens = Record<string, ReactNode>;
 
-function MegaMenu({ path, screens, onClose }: { path: string; screens: MenuScreens; onClose: () => void }) {
+function MegaMenu({
+  path,
+  screens,
+  onClose,
+}: {
+  path: string;
+  screens: MenuScreens;
+  onClose: MouseEventHandler;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   return (
@@ -159,8 +167,14 @@ export function Header({ screens }: { screens: MenuScreens }) {
   const locale = useLocale();
   const [megaOpen, setMegaOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const mega = useRef<HTMLDivElement>(null);
   const megaButton = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
+  /** The product menu unfolds for the mouse, and opens and closes at once from the keyboard. */
+  const showMega = (isOpen: boolean, isSmooth: boolean) => {
+    mega.current?.toggleAttribute('data-instant', !isSmooth);
+    setMegaOpen(isOpen);
+  };
   /** The demo page keeps only the logo and the language, so nothing competes with the form. */
   const path = usePathname();
   const isDemo = path === '/demo';
@@ -178,11 +192,14 @@ export function Header({ screens }: { screens: MenuScreens }) {
     if (!megaOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
+      mega.current?.setAttribute('data-instant', '');
       setMegaOpen(false);
       megaButton.current?.focus();
     };
     const onClick = (event: MouseEvent) => {
-      if (!header.current?.contains(event.target as Node)) setMegaOpen(false);
+      if (header.current?.contains(event.target as Node)) return;
+      mega.current?.toggleAttribute('data-instant', !isPointer(event));
+      setMegaOpen(false);
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick);
@@ -206,14 +223,18 @@ export function Header({ screens }: { screens: MenuScreens }) {
               aria-expanded={megaOpen}
               aria-controls="mega"
               aria-current={current('/products') || current('/solutions') ? 'true' : undefined}
-              onClick={() => setMegaOpen(!megaOpen)}
+              onClick={(event) => showMega(!megaOpen, isPointer(event))}
             >
               {t('products')}
               <ChevronDown className="icon" aria-hidden="true" />
             </button>
             {/* Right after its button, so Tab goes from one into the other. */}
-            <div className="mega" id="mega" hidden={!megaOpen}>
-              <MegaMenu path={path} screens={screens} onClose={() => setMegaOpen(false)} />
+            <div className="mega" id="mega" ref={mega} hidden={!megaOpen}>
+              <MegaMenu
+                path={path}
+                screens={screens}
+                onClose={(event) => showMega(false, isPointer(event))}
+              />
             </div>
             {pages.map((page) => (
               <Link key={page.href} href={page.href} aria-current={current(page.href)}>

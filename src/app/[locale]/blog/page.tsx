@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SplitText } from '@/components/react-bits/split-text';
 import { ArticleCards } from '@/components/sections/article-cards';
 import { Closing } from '@/components/sections/closing';
 import { articles } from '@/content/articles';
@@ -21,7 +22,9 @@ export default async function BlogPage({ params }: Props) {
     <>
       <section className="blog">
         <div className="page-container">
-          <h1>{t('title')}</h1>
+          <h1>
+            <SplitText text={t('title')} />
+          </h1>
           <p className="lead">{t('lead')}</p>
           <ArticleCards articles={articles} layout="even" headingLevel={2} />
         </div>
