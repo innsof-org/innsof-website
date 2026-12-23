@@ -69,7 +69,8 @@ Only Pharma and Medcare have a colour of their own. The other seven are told apa
 
 ## 3. Typography
 
-**Onest** for headings and text (400, 500, 600), **IBM Plex Sans Arabic** in Arabic (400, 500, 600). Self-hosted with `next/font`, `display: swap`. No italics.
+**Onest** for headings and text (400, 500, 600), **IBM Plex Sans Arabic** in Arabic (400, 500, 600). Self-hosted with `next/font`, `display: swap`.
+**Newsreader** 500 italic for the key words of a main page's h1, one phrase of one to four words, in English only: Arabic has no italics. It is 1.06em, so its small letters match Onest's. The phrases are in `src/content/headline-accents.ts`. No other heading, text or button uses it, and there are no other italics. The font file sits in `src/fonts/` at its display size, to stay small.
 
 | Role | 390px | 1440px | Weight | Latin line height / tracking | Arabic line height |
 |---|---|---|---|---|---|
@@ -154,7 +155,7 @@ Overview, Modules, Clients, Questions, in a 56px white bar that stays under the 
 Adapted copies live in `src/components/react-bits/`, their CSS in `src/styles/motion.css`. The licence file stays with them. Add another the same way: no animation library, our colours, our tokens, still with reduced motion, and complete without JavaScript.
 - **AnimatedContent:** content below the window fades up as it is reached. Use `as` to keep the right tag and `stagger` for a row or list. Not on forms, sticky panels, article text or legal pages.
 - **MagicBento:** the surface and edge of cards light up around the mouse: white on blue tiles, `azure` on `muted`, `cyan` on `night`. The light sits under the words, at 10% (14% on `night`), so text stays above 4.5:1. Product tiles lean 1.5 degrees, small tiles 3, dark panels not at all.
-- **SplitText:** the h1 of marketing pages rises word by word. Never by letter: Arabic letters join.
+- **SplitText:** (through `Headline`) the h1 of marketing pages rises word by word. Never by letter: Arabic letters join.
 - **CountUp:** Stats only, and only for a real figure.
 - **Magnet:** `Actions` only.
 - **Threads:** see BackgroundThreads.

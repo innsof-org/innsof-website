@@ -209,6 +209,15 @@ test('a product tile lights up and leans under the mouse, then rests', async ({ 
   await expect.poll(() => tile.evaluate((item) => item.style.transform)).toBe('');
 });
 
+test('main headlines set their key words in the serif italic, in English only', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('One system for pharmacies and clinics');
+  await expect(page.locator('h1 .split-accent')).toHaveText(['pharmacies', 'and', 'clinics']);
+  await expect(page.locator('h1 .split-accent').first()).toHaveCSS('font-style', 'italic');
+  await page.goto('/ar');
+  await expect(page.locator('h1 .split-accent')).toHaveCount(0);
+});
+
 test('buttons do not shrink with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/contact');

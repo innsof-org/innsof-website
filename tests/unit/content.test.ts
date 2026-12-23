@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { oldSiteRedirects } from '@/config/redirects';
 import { type Client, canQuote, clients } from '@/content/clients';
 import { offices } from '@/content/company';
+import { headlineAccents } from '@/content/headline-accents';
 import { policies } from '@/content/policies';
 import { productPages } from '@/content/product-pages';
 import { products, solutions } from '@/content/products';
@@ -21,6 +22,19 @@ const keys = (value: object, path = ''): string[] =>
 describe('content', () => {
   test('both languages have the same messages', () => {
     expect(keys(ar).sort()).toEqual(keys(en).sort());
+  });
+
+  test('every headline accent is part of a headline that is still used', () => {
+    const headlines = [
+      ...Object.values(en).flatMap((group) => ('title' in group ? [group.title] : [])),
+      ...Object.values(productPages).map((page) => page.title.en),
+      ...Object.values(solutionPages).map((page) => page.title.en),
+      ...services.map((service) => service.headline.en),
+    ];
+    for (const [headline, accent] of Object.entries(headlineAccents)) {
+      expect(headlines).toContain(headline);
+      expect(` ${headline} `).toContain(` ${accent} `);
+    }
   });
 
   test('bill totals have no rounding errors', () => {

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Actions } from '@/components/actions';
+import { Headline } from '@/components/headline';
 import { JsonLd } from '@/components/json-ld';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
-import { SplitText } from '@/components/react-bits/split-text';
 import { ArticleCards } from '@/components/sections/article-cards';
 import { BackgroundThreads } from '@/components/sections/background-threads';
 import { ClientQuotes } from '@/components/sections/client-quotes';
@@ -37,9 +37,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="hero has-threads">
         <BackgroundThreads place="hero" />
         <div className="page-container">
-          <h1>
-            <SplitText text={t('title')} />
-          </h1>
+          <Headline text={t('title')} />
           <div className="ht">
             <p className="lead">{t('lead')}</p>
             <Actions />

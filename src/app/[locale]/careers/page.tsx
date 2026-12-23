@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApplyForm } from '@/components/forms/apply-form';
 import { PrivacyNote } from '@/components/forms/privacy-note';
+import { Headline } from '@/components/headline';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
-import { SplitText } from '@/components/react-bits/split-text';
 import { JobFacts } from '@/components/sections/job-facts';
 import { Offices } from '@/components/sections/offices';
 import { jobs } from '@/content/jobs';
@@ -26,9 +26,7 @@ export default async function CareersPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>
-            <SplitText text={t('title')} />
-          </h1>
+          <Headline text={t('title')} />
           <div className="ht">
             <p className="lead">{t('lead')}</p>
             <div className="actions">

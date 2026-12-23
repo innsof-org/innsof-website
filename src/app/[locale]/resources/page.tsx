@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Headline } from '@/components/headline';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
-import { SplitText } from '@/components/react-bits/split-text';
 import { Closing } from '@/components/sections/closing';
 import { brochures, companyVideo } from '@/content/resources';
 import { Link, type Locale } from '@/i18n/routing';
@@ -23,9 +23,7 @@ export default async function ResourcesPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>
-            <SplitText text={t('title')} />
-          </h1>
+          <Headline text={t('title')} />
           <div className="ht">
             <p className="lead">{t('lead')}</p>
           </div>

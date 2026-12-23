@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Headline } from '@/components/headline';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
-import { SplitText } from '@/components/react-bits/split-text';
 import { Closing } from '@/components/sections/closing';
 import { quotedClients } from '@/content/clients';
 import { Link, type Locale } from '@/i18n/routing';
@@ -25,9 +25,7 @@ export default async function CustomersPage({ params }: Props) {
     <>
       <section className="hero is-text">
         <div className="page-container">
-          <h1>
-            <SplitText text={t('customers.title')} />
-          </h1>
+          <Headline text={t('customers.title')} />
           <div className="ht">
             <p className="lead">{t('customers.lead')}</p>
           </div>

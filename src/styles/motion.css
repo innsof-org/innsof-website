@@ -1,9 +1,17 @@
 /* The React Bits effects in src/components/react-bits. See DESIGN.md section 8. */
 
-/* SplitText: each word rises out of its own line. The clip leaves room for descenders and Arabic marks. */
+/* SplitText: each word rises out of its own line. The clip leaves room for descenders, slanted letters and Arabic marks. */
 .split-word {
   display: inline-block;
-  clip-path: inset(-0.15em -0.15em -0.25em);
+  clip-path: inset(-0.15em -0.3em -0.25em);
+}
+/* A little larger, because its small letters are lower than Onest's, without making the line taller. */
+.split-accent {
+  font-family: var(--font-newsreader), serif;
+  font-size: 1.06em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.97;
 }
 .split-word > span {
   display: inline-block;
