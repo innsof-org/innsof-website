@@ -246,7 +246,6 @@ b {
 .mega .tile-screen {
   position: relative;
   flex: 1 0 176px;
-  height: auto;
 }
 .mega .tile-screen .screen {
   position: absolute;

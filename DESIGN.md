@@ -160,7 +160,7 @@ Adapted copies live in `src/components/react-bits/`, their CSS in `src/styles/mo
 - **Threads:** see BackgroundThreads.
 
 ### ProductTile
-Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
+Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges, 360px of it on Pharma and Medcare and 280px on the next three, so both rows nearly fit one window. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
 
 ### StackedModules
 On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px (128px under SectionLinks), each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
