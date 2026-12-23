@@ -154,7 +154,7 @@ test('the phone menu brings its rows in one by one, and its groups unfold', asyn
       });
     expect(await press('.menu-button')).toBeGreaterThan(10);
     await expect.poll(() => sheet.evaluate(transitions)).toBe(0);
-    for (const row of await sheet.locator('nav > a, .tile, .menu-row').all())
+    for (const row of await sheet.locator('.sheet-pages > a, .tile, .menu-row').all())
       await expect(row).toHaveCSS('opacity', '1');
     expect(await sheet.evaluate((menu) => menu.scrollWidth - menu.clientWidth)).toBe(0);
     const group = sheet.locator('details').last();
@@ -331,7 +331,8 @@ test('the product menu works from the keyboard', async ({ page }) => {
 
 for (const [path, name] of [
   ['/services/mobile-apps', 'Services'],
-  ['/about', 'Company'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
   ['/solutions/inventory-management', 'Products'],
 ] as const) {
   test(`the header marks ${name} on ${path}`, async ({ page }) => {
@@ -344,17 +345,39 @@ for (const [path, name] of [
   });
 }
 
+test('the header fits every width', async ({ page }) => {
+  for (const path of ['/', '/ar']) {
+    await page.goto(path);
+    for (const width of [320, 375, 768, 1024, 1100, 1199, 1200, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const outside = await page.locator('.header-bar').evaluate((bar) => {
+        const { paddingLeft, paddingRight } = getComputedStyle(bar.parentElement ?? bar);
+        const box = (bar.parentElement ?? bar).getBoundingClientRect();
+        return [...bar.querySelectorAll('.logo, .main-nav > *, .header-end > *')]
+          .map((item) => item.getBoundingClientRect())
+          .filter(
+            ({ width, left, right }) =>
+              width > 0 &&
+              (left < box.left + Number.parseFloat(paddingLeft) - 1 ||
+                right > box.right - Number.parseFloat(paddingRight) + 1),
+          ).length;
+      });
+      expect(outside, `${path} at ${width}px`).toBe(0);
+    }
+  }
+});
+
 test('a line draws under the header link the mouse is on, and leaves with it', async ({ page }) => {
   for (const path of ['/', '/ar']) {
     await page.goto(path);
     const links = page.locator('.main-nav > :is(a, button)');
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(5);
     const lines = () =>
       links.evaluateAll((all) => all.map((link) => getComputedStyle(link, '::after').transform !== 'none'));
-    for (const index of [0, 1, 3]) {
+    for (const index of [0, 1, 4]) {
       await links.nth(index).hover();
       // true means still folded away.
-      await expect.poll(lines).toEqual([0, 1, 2, 3].map((other) => other !== index));
+      await expect.poll(lines).toEqual([0, 1, 2, 3, 4].map((other) => other !== index));
     }
   }
 });

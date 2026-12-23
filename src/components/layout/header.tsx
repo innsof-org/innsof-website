@@ -11,8 +11,9 @@ import { isPointer } from '@/lib/pointer';
 
 const pages = [
   { href: '/services', label: 'services' },
-  { href: '/about', label: 'company' },
+  { href: '/about', label: 'about' },
   { href: '/blog', label: 'blog' },
+  { href: '/contact', label: 'contact' },
 ] as const;
 
 /**
@@ -378,11 +379,13 @@ export function Header({ screens }: { screens: MenuScreens }) {
                 </Link>
               ))}
             </FoldingGroup>
-            {pages.map((page) => (
-              <Link key={page.href} href={page.href} onClick={closeSheet} aria-current={current(page.href)}>
-                {t(page.label)}
-              </Link>
-            ))}
+            <div className="sheet-pages">
+              {pages.map((page) => (
+                <Link key={page.href} href={page.href} onClick={closeSheet} aria-current={current(page.href)}>
+                  {t(page.label)}
+                </Link>
+              ))}
+            </div>
           </nav>
           {/* biome-ignore lint/a11y/useKeyWithClickEvents: the links inside handle the keyboard; this only closes the menu after them */}
           {/* biome-ignore lint/a11y/noStaticElementInteractions: same reason */}

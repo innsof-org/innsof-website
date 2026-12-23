@@ -4,8 +4,9 @@
     "products": "المنتجات",
     "solutions": "الحلول",
     "services": "الخدمات",
-    "company": "الشركة",
+    "about": "من نحن",
     "blog": "المدونة",
+    "contact": "اتصل بنا",
     "menu": "القائمة",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
@@ -19,6 +20,7 @@
     "business": "أنظمة الأعمال"
   },
   "footer": {
+    "company": "الشركة",
     "about": "من نحن",
     "customers": "عملاؤنا",
     "resources": "الموارد",

@@ -4,8 +4,9 @@
     "products": "Products",
     "solutions": "Solutions",
     "services": "Services",
-    "company": "Company",
+    "about": "About",
     "blog": "Blog",
+    "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -19,6 +20,7 @@
     "business": "Business suite"
   },
   "footer": {
+    "company": "Company",
     "about": "About",
     "customers": "Customers",
     "resources": "Resources",

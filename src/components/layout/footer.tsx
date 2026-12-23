@@ -49,7 +49,7 @@ export function Footer() {
             </li>
           ))}
         </Group>
-        <Group title={t('nav.company')}>
+        <Group title={t('footer.company')}>
           {companyPages.map((page) => (
             <li key={page}>
               <Link href={`/${page}`}>{t(`footer.${page}`)}</Link>
