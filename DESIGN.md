@@ -118,13 +118,16 @@ Shared states unless a row says otherwise:
 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
-Sticky, 72px. Clear at the top of the page, with no line, and the hero threads run behind it under their white veil. Over the first 72px of scrolling, or when the Products menu opens, it turns to 85% white over a 16px blur, with a 1px line below. Solid white instead when the visitor asks for less transparency. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
+Sticky, 72px. Clear at the top of the page, with no line, and the hero threads run behind it under their white veil. Over the first 72px of scrolling, or when the Products menu opens, it turns to 85% white over a 16px blur, with a 1px line below. Solid white instead when the visitor asks for less transparency. Logo (118px, 104px on phones), then Products, Services, Company, Blog; LanguageSwitch and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
+
+### LanguageSwitch
+EN and ع side by side on a faint navy track, 38px high, 10px corners. The current language is `blue` on a white 1px-bordered mark (`aria-current`). English is always left and Arabic right, in both directions. Pressing anywhere on it, 44px high, changes to the other language on the same page. The track darkens on hover. Screen readers hear the full names. The ain is a drawn shape, so it sits in the exact middle on every device. No flags: a language is not a country.
 
 ### MegaMenu
 Unfolds from the header on click; opens at once on Enter or Space. Full width, 85% white over a 32px blur like the header, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". The tile of the page you are on has a dot after its name. Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
-Full-screen white sheet. Its bar copies the header: logo, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
+Full-screen white sheet. Its bar copies the header: logo, LanguageSwitch, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
 
 ### Footer
 White, because the logo's tagline is dark. Logo on columns 1-3, then four groups of links, 44px high. © line below.
@@ -268,6 +271,7 @@ Motion answers the page opening, scrolling, the mouse or a press, and is over in
 | Line under a header, section or menu-strip link (line drawing) | hover | scaleX 0 to 1 from the start side; leaves by the end side | 300ms in, 220ms out | `ease-drawer` | instant |
 | Other link, menu row (colour change) | hover | text colour, background | 150ms | `ease-out` | instant |
 | Header (clear to frosted) | scrolling, or the Products menu opening | opacity of its glass layer 0 to 1 | tied to scroll over 72px; `dur-short` for the menu, instant from the keyboard | linear; `ease-out` | same for scrolling; instant for the menu |
+| Language mark (slide) | press, not the keyboard | translateX to the other language while its page loads | `dur-short` | `ease-drawer` | instant |
 | Mega menu open (wipe down, staggered contents) | click | clip-path from the header down; tiles, rows and links opacity 0 to 1, translateY -12px to 0, 35ms apart; chevron turns 180deg | 420ms | `ease-drawer`, contents `ease-out` | instant |
 | Mega menu close (wipe up) | click, click outside or a link | the same way back, contents fade in 150ms | 300ms | `ease-drawer` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |

@@ -385,5 +385,5 @@ main > .form-page {
   display: none;
 }
 .lang.is-always {
-  display: inline-flex;
+  display: grid;
 }

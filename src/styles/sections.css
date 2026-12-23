@@ -944,25 +944,13 @@ footer li a {
     border-color: var(--color-blue);
   }
   /* The current section link already has the sliding line. */
-  :is(
-    .main-nav > a,
-    .main-nav > button,
-    .lang,
-    .page-links a:not([aria-current]),
-    .mega-foot a
-  ):hover::after {
+  :is(.main-nav > a, .main-nav > button, .page-links a:not([aria-current]), .mega-foot a):hover::after {
     transform: none;
     transform-origin: 0 0;
     transition-duration: var(--dur-sheet);
   }
   [dir="rtl"]
-    :is(
-      .main-nav > a,
-      .main-nav > button,
-      .lang,
-      .page-links a:not([aria-current]),
-      .mega-foot a
-    ):hover::after {
+    :is(.main-nav > a, .main-nav > button, .page-links a:not([aria-current]), .mega-foot a):hover::after {
     transform-origin: 100% 0;
   }
   :is(footer, .offices li) a,

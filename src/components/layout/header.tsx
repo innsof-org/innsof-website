@@ -15,20 +15,72 @@ const pages = [
   { href: '/blog', label: 'blog' },
 ] as const;
 
-/** Loads the page again, so text, direction and fonts change together. next-intl's own link adds /en, which costs a redirect. */
-function LanguageLink({ className, onClick }: { className?: string; onClick?: MouseEventHandler }) {
+/**
+ * The letter ain from IBM Plex Sans Arabic SemiBold, cut to its edges. Drawn, because as text it hangs below the middle,
+ * by a different amount in every device's font, and English pages do not load the Arabic font.
+ */
+const ain = (
+  <svg viewBox="39 -632 623 936" aria-hidden="true">
+    <path
+      transform="scale(1 -1)"
+      d="M341 -304Q199 -304 119 -236.5Q39 -169 39 -45Q39 35 86 99Q133 163 230 208L230 213Q110 286 110 404Q110 450 125.5 491Q141 532 170 563.5Q199 595 240 613.5Q281 632 332 632Q401 632 450 601.5Q499 571 530 519L440 435Q417 470 388 485.5Q359 501 317 501Q263 501 232 475.5Q201 450 201 403Q201 351 241 326Q281 301 355 301Q405 301 473 313L554 327L574 207L443 183Q285 155 212 107Q139 59 139 -19L139 -33Q139 -102 192.5 -137Q246 -172 341 -172Q410 -172 476 -146.5Q542 -121 593 -73L662 -176Q599 -239 517 -271.5Q435 -304 341 -304Z"
+    />
+  </svg>
+);
+const languages = [
+  { code: 'en', short: <span aria-hidden="true">EN</span>, name: 'English' },
+  { code: 'ar', short: ain, name: 'العربية' },
+] as const;
+
+/**
+ * Both languages side by side, the current one marked. With only two, pressing anywhere on it changes to the other.
+ * Loads the page again, so text, direction and fonts change together. next-intl's own link adds /en, which costs a redirect.
+ */
+function LanguageSwitch({ className = '' }: { className?: string }) {
   const t = useTranslations('nav');
-  const other = useLocale() === 'en' ? 'ar' : 'en';
+  const locale = useLocale();
+  const path = usePathname();
+  const box = useRef<HTMLFieldSetElement>(null);
+
+  // The browser may bring this page back as it was left, with the mark already moved.
+  useEffect(() => {
+    const reset = () => box.current?.removeAttribute('data-leaving');
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
+
+  /** The mark slides over while the other page loads. Not for a new tab, where this page stays. */
+  const slide: MouseEventHandler = (event) => {
+    if (!isPointer(event) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    box.current?.setAttribute('data-leaving', '');
+  };
+
   return (
-    <a
-      href={getPathname({ href: usePathname(), locale: other })}
-      hrefLang={other}
-      lang={other}
-      className={className}
-      onClick={onClick}
-    >
-      {t('otherLanguage')}
-    </a>
+    <fieldset className={`lang ${className}`} ref={box} aria-label={t('language')} data-at={locale}>
+      {languages.map(({ code, short, name }) => {
+        const text = (
+          <>
+            {short}
+            <span className="sr-only">{name}</span>
+          </>
+        );
+        return code === locale ? (
+          <span key={code} lang={code} aria-current="true">
+            {text}
+          </span>
+        ) : (
+          <a
+            key={code}
+            lang={code}
+            hrefLang={code}
+            href={getPathname({ href: path, locale: code })}
+            onClick={slide}
+          >
+            {text}
+          </a>
+        );
+      })}
+    </fieldset>
   );
 }
 
@@ -243,7 +295,7 @@ export function Header({ screens }: { screens: MenuScreens }) {
             ))}
           </nav>
           <div className="header-end">
-            <LanguageLink className={isDemo ? 'lang is-always' : 'lang'} />
+            <LanguageSwitch className={isDemo ? 'is-always' : ''} />
             {!isDemo && (
               <Link className="button button-primary button-small" href="/demo">
                 {actions('demo')}
@@ -271,6 +323,7 @@ export function Header({ screens }: { screens: MenuScreens }) {
             <Link className="logo" href="/" aria-label={t('home')} onClick={closeSheet}>
               <Image src="/images/logo.svg" alt="Innsof" width={129} height={46} />
             </Link>
+            <LanguageSwitch className="is-always" />
             <button type="button" className="sheet-close" aria-label={t('closeMenu')} onClick={closeSheet}>
               <X className="icon" aria-hidden="true" />
             </button>
@@ -311,7 +364,6 @@ export function Header({ screens }: { screens: MenuScreens }) {
                 {t(page.label)}
               </Link>
             ))}
-            <LanguageLink onClick={closeSheet} />
           </nav>
           {/* biome-ignore lint/a11y/useKeyWithClickEvents: the links inside handle the keyboard; this only closes the menu after them */}
           {/* biome-ignore lint/a11y/noStaticElementInteractions: same reason */}

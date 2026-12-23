@@ -198,8 +198,7 @@ b {
   gap: var(--space-lg);
   margin-inline-start: auto;
 }
-.main-nav > :is(a, button),
-.lang {
+.main-nav > :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -212,6 +211,85 @@ b {
   cursor: pointer;
   font: 500 var(--text-body) / 1.2 var(--font-sans);
   white-space: nowrap;
+}
+/* The language switch: English always left and Arabic right, so the mark slides the same way in both. */
+.lang {
+  direction: ltr;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+  min-width: 0;
+  height: 38px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  font: 600 0.9375rem / 1 var(--font-sans);
+}
+.lang::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-background);
+}
+.lang:is([data-at="ar"]:not([data-leaving]), [data-at="en"][data-leaving])::before {
+  transform: translateX(100%);
+}
+.lang > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+.lang:not([data-leaving]) > [aria-current],
+.lang[data-leaving] > a {
+  color: var(--color-blue);
+}
+.lang > a {
+  position: static;
+}
+.lang > a > :not(.sr-only) {
+  position: relative;
+}
+.lang svg {
+  height: 14px;
+  fill: currentColor;
+}
+/* The link covers the whole switch, 44px high. */
+.lang > a::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -3px 0;
+  border-radius: var(--radius-button);
+}
+.lang > a:focus-visible {
+  outline: none;
+}
+.lang > a:focus-visible::after {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lang:hover {
+    background: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lang::before {
+    transition: transform var(--dur-short) var(--ease-drawer);
+  }
+  .lang,
+  .lang > * {
+    transition:
+      color var(--dur-quick) var(--ease-out),
+      background-color var(--dur-quick) var(--ease-out);
+  }
 }
 .menu-button,
 .sheet-close {
@@ -228,11 +306,11 @@ b {
   color: var(--color-blue);
 }
 /* One line for "you are here" and for the mouse. It draws in from the start side and leaves by the end side. */
-:is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a) {
+:is(.main-nav > a, .main-nav > button, .page-links a, .mega-foot a) {
   --line-end: 0px;
   position: relative;
 }
-:is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a)::after {
+:is(.main-nav > a, .main-nav > button, .page-links a, .mega-foot a)::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -243,11 +321,11 @@ b {
   transform-origin: 100% 0;
   transition: transform var(--dur-short) var(--ease-drawer);
 }
-[dir="rtl"] :is(.main-nav > a, .main-nav > button, .lang, .page-links a, .mega-foot a)::after {
+[dir="rtl"] :is(.main-nav > a, .main-nav > button, .page-links a, .mega-foot a)::after {
   transform-origin: 0 0;
 }
 /* On the lower edge of the header. */
-:is(.main-nav > a, .main-nav > button, .lang) {
+:is(.main-nav > a, .main-nav > button) {
   --line-end: calc((var(--header-height) - 44px) / -2);
 }
 .mega-foot a {
@@ -469,7 +547,7 @@ b {
 .sheet-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-xs);
   height: var(--header-height);
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
@@ -478,6 +556,9 @@ b {
 }
 .sheet .sheet-close {
   display: grid;
+}
+.sheet-bar .logo {
+  margin-inline-end: auto;
 }
 .sheet nav {
   flex: 1;

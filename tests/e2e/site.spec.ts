@@ -301,14 +301,14 @@ for (const [path, name] of [
 test('a line draws under the header link the mouse is on, and leaves with it', async ({ page }) => {
   for (const path of ['/', '/ar']) {
     await page.goto(path);
-    const links = page.locator('.main-nav > :is(a, button), .header-end .lang');
-    await expect(links).toHaveCount(5);
+    const links = page.locator('.main-nav > :is(a, button)');
+    await expect(links).toHaveCount(4);
     const lines = () =>
       links.evaluateAll((all) => all.map((link) => getComputedStyle(link, '::after').transform !== 'none'));
-    for (const index of [0, 1, 4]) {
+    for (const index of [0, 1, 3]) {
       await links.nth(index).hover();
       // true means still folded away.
-      await expect.poll(lines).toEqual([0, 1, 2, 3, 4].map((other) => other !== index));
+      await expect.poll(lines).toEqual([0, 1, 2, 3].map((other) => other !== index));
     }
   }
 });
@@ -376,6 +376,14 @@ test('the phone menu opens, closes and changes language', async ({ page }) => {
   await expect(page).toHaveURL('/ar/products/medcare');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
+  // Beside the close button, at the far end from the logo, in Arabic too.
+  await page.locator('.menu-button').click();
+  await page
+    .locator('.sheet')
+    .evaluate((sheet) => Promise.all(sheet.getAnimations().map((move) => move.finished)));
+  const close = await page.locator('.sheet-close').boundingBox();
+  const box = await page.locator('.sheet .lang').boundingBox();
+  expect((box?.x ?? 0) - (close?.x ?? 0) - (close?.width ?? 0)).toBeLessThan(16);
 });
 
 test('the Medcare visit changes screen while scrolling', async ({ page }) => {
@@ -394,6 +402,26 @@ test('every brochure on Resources downloads as a PDF', async ({ page, request })
   for (const link of await links.all()) {
     const response = await request.get((await link.getAttribute('href')) ?? 'missing');
     expect(response.headers()['content-type']).toBe('application/pdf');
+  }
+});
+
+test('the language switch marks the current language, and changes it wherever it is pressed', async ({
+  page,
+}) => {
+  for (const [path, current, other, next] of [
+    ['/blog', 'English', 'العربية', '/ar/blog'],
+    ['/ar/blog', 'العربية', 'English', '/blog'],
+  ] as const) {
+    await page.goto(path);
+    const box = page.locator('.header-end .lang');
+    await expect(box.locator('[aria-current]')).toContainText(current);
+    await expect(box.getByRole('link')).toHaveAccessibleName(other);
+    const { violations } = await new AxeBuilder({ page }).include('.header-end .lang').analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+    // On the current language, at the far end from the link's own words.
+    const { width = 0 } = (await box.boundingBox()) ?? {};
+    await box.click({ position: { x: current === 'English' ? 12 : width - 12, y: 19 } });
+    await expect(page).toHaveURL(next);
   }
 });
 
