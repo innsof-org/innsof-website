@@ -745,6 +745,15 @@ footer li a {
   background: var(--color-background);
   border-block-end: 1px solid var(--color-border);
 }
+/* The same blur as the header above it. */
+@media not (prefers-reduced-transparency: reduce) {
+  @supports (backdrop-filter: blur(1px)) {
+    .page-links {
+      background: var(--header-glass);
+      backdrop-filter: var(--header-blur);
+    }
+  }
+}
 /* On a very short window, such as a phone on its side, two bars would leave little room to read. */
 @media (height >= 30rem) {
   .page-links {

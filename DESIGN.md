@@ -14,7 +14,7 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
 2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and light blue threads on dark blue at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
-4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Light belongs to the mouse: cards light up around it (MagicBento). Don't: use glass, glows that stay on, device frames or browser bars.
+4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Light belongs to the mouse: cards light up around it (MagicBento). Don't: use glass (only the page header, its product menu and the section links have it), glows that stay on, device frames or browser bars.
 5. **Let people try it.** Do: make a screen respond when that explains the product. Content may move as the visitor scrolls to it. Don't: loop anything that nobody asked for.
 6. **State facts.** Do: "Track batches and expiry dates". Don't: "seamless", "cutting-edge", or any number, client, quote or price not in `docs/content/`.
 7. **Both directions from day one.** Do: logical properties (`ms-4`, `text-start`). Don't: `ml-4`, `text-left`.
@@ -118,10 +118,10 @@ Shared states unless a row says otherwise:
 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
-White, sticky, 72px, 1px line below. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
+Sticky, 72px. Clear at the top of the page, with no line, and the hero threads run behind it under their white veil. Over the first 72px of scrolling, or when the Products menu opens, it turns to 85% white over a 16px blur, with a 1px line below. Solid white instead when the visitor asks for less transparency. Logo (118px, 104px on phones), then Products, Services, Company, Blog; language and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
 
 ### MegaMenu
-Unfolds from the header on click; opens at once on Enter or Space. Full width, white, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". The tile of the page you are on has a dot after its name. Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
+Unfolds from the header on click; opens at once on Enter or Space. Full width, 85% white over a 32px blur like the header, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". The tile of the page you are on has a dot after its name. Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
 Full-screen white sheet. Its bar copies the header: logo, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, Company, Blog, language. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
@@ -138,11 +138,11 @@ The main building block: a live HTML version of a real Innsof screen.
 - Never let a column be cut in half. Rows may run off the bottom of a tile.
 
 ### BackgroundThreads
-**Hero**, wherever there are product screens: Fine threads on the white page behind the whole hero on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
+**Hero**, wherever there are product screens: Fine threads on the white page behind the whole hero and the header above it on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
 **Closing:** the same threads in `cyan` on `blue`. They load when the visitor is 600px away and stay still unless a mouse moves over them. Without WebGL the background is plain `blue`.
 
 ### SectionLinks (product pages)
-Overview, Modules, Clients, Questions, in a 56px white bar that stays under the header, so "Request a demo" is always just above it: no second button here. The section being read is `blue` with a 2px line (`aria-current="location"`); none is marked in the hero or the close. On windows under 480px high the bar scrolls away. Content below stops at `--sticky-top`.
+Overview, Modules, Clients, Questions, in a 56px bar, blurred like the header, that stays under it, so "Request a demo" is always just above it: no second button here. The section being read is `blue` with a 2px line (`aria-current="location"`); none is marked in the hero or the close. On windows under 480px high the bar scrolls away. Content below stops at `--sticky-top`.
 
 ### Hero
 - 96px above the h1 and 64px below it (40px and 24px under 960). On windows under 860px high, 64px and 40px, so the screens still show.
@@ -267,6 +267,7 @@ Motion answers the page opening, scrolling, the mouse or a press, and is over in
 | Button, carousel arrow and logo (border), step heading (colour change) | hover or active step | colour, background | 220ms | `ease-out` | instant |
 | Line under a header, section or menu-strip link (line drawing) | hover | scaleX 0 to 1 from the start side; leaves by the end side | 300ms in, 220ms out | `ease-drawer` | instant |
 | Other link, menu row (colour change) | hover | text colour, background | 150ms | `ease-out` | instant |
+| Header (clear to frosted) | scrolling, or the Products menu opening | opacity of its glass layer 0 to 1 | tied to scroll over 72px; `dur-short` for the menu, instant from the keyboard | linear; `ease-out` | same for scrolling; instant for the menu |
 | Mega menu open (wipe down, staggered contents) | click | clip-path from the header down; tiles, rows and links opacity 0 to 1, translateY -12px to 0, 35ms apart; chevron turns 180deg | 420ms | `ease-drawer`, contents `ease-out` | instant |
 | Mega menu close (wipe up) | click, click outside or a link | the same way back, contents fade in 150ms | 300ms | `ease-drawer` | instant |
 | Mobile nav open (slide in) | tap | translateX 100% to 0 | 300ms | `ease-drawer` | none |

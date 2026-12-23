@@ -103,6 +103,19 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* How frosted the header is, from 0 to 1: one for scrolling, one for its open menu. Registered so they can move smoothly.
+   Browsers without scroll-linked animations keep it frosted. */
+@property --frost-scroll {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --frost-menu {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @theme inline {
   --font-sans: var(--font-onest), var(--font-plex-arabic), system-ui, sans-serif;
 }

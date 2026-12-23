@@ -110,12 +110,67 @@ b {
   align-items: end;
 }
 /* header */
+:root {
+  --header-glass: color-mix(in srgb, var(--color-background) 85%, transparent);
+  --header-blur: blur(16px) saturate(1.6);
+}
 .site-header {
+  --frost-menu: 0;
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-sticky-nav);
-  background: var(--color-background);
+  border-block-end: 1px solid transparent;
+}
+.site-header:has(.mega:not([hidden])) {
+  --frost-menu: 1;
+}
+/* Clear at the top of the page, then frosted. A layer of its own: a blur on the header itself would stop the menu
+   inside it from blurring the page. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1px;
   border-block-end: 1px solid var(--color-border);
+  background: var(--color-background);
+  opacity: max(var(--frost-scroll), var(--frost-menu));
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: frost linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 72px;
+  }
+  @keyframes frost {
+    from {
+      --frost-scroll: 0;
+    }
+    to {
+      --frost-scroll: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header:not(:has(.mega[data-instant])) {
+    transition: --frost-menu var(--dur-short) var(--ease-out);
+  }
+}
+/* At 85% white it stays light, and its text easy to read, over the dark sections. */
+@media not (prefers-reduced-transparency: reduce) {
+  @supports (backdrop-filter: blur(1px)) {
+    .site-header::before {
+      background: var(--header-glass);
+      backdrop-filter: var(--header-blur);
+    }
+    /* More blur than the header: it lies over whole headlines. */
+    .site-header .mega {
+      background: var(--header-glass);
+      backdrop-filter: blur(32px) saturate(1.6);
+    }
+    .mega .mega-foot {
+      background: color-mix(in srgb, var(--color-muted) 60%, transparent);
+    }
+  }
 }
 .header-bar {
   display: flex;
@@ -568,6 +623,12 @@ h1 {
   position: relative;
   overflow: clip;
 }
+/* Starts at the top of the window, so its threads run behind the clear header. */
+main > .hero.has-threads {
+  --under-header: calc(var(--header-height) + 1px);
+  margin-block-start: calc(var(--under-header) * -1);
+  padding-block-start: calc(var(--hero-top) + var(--under-header));
+}
 .has-threads > .page-container {
   position: relative;
 }
@@ -576,7 +637,7 @@ h1 {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(var(--hero-top) * -1) -100vw -5rem;
+  inset: calc((var(--hero-top) + var(--under-header)) * -1) -100vw -5rem;
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--color-background) 80%, transparent) calc(100% - 5rem),

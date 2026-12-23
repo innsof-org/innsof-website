@@ -329,6 +329,39 @@ test('the product menu links to every product and solution, fits, and is accessi
   expect(violations.map((v) => v.id)).toEqual([]);
 });
 
+test('the header is clear over the threads at the top, and frosted once scrolled or its menu is open', async ({
+  page,
+}) => {
+  const glass = () =>
+    page.locator('.site-header').evaluate((header) => {
+      const { opacity, backdropFilter } = getComputedStyle(header, '::before');
+      return `${opacity} ${backdropFilter}`;
+    });
+  await page.goto('/products/medcare');
+  await expect.poll(glass).toMatch(/^0 /);
+  expect(await page.locator('.hero-threads').evaluate((threads) => threads.getBoundingClientRect().top)).toBe(
+    0,
+  );
+  await page.locator('.main-nav > button').click();
+  await expect.poll(glass).toMatch(/^1 blur\(16px\)/);
+  await expect(page.locator('#mega')).toHaveCSS('backdrop-filter', /blur\(32px\)/);
+  await page.keyboard.press('Escape');
+  await expect.poll(glass).toMatch(/^0 /);
+  // Over a dark section, where the text has the least contrast.
+  await page.locator('main section:nth-of-type(3)').evaluate((section) => {
+    scrollTo({ top: section.getBoundingClientRect().top + scrollY + 60, behavior: 'instant' });
+  });
+  await expect.poll(glass).toMatch(/^1 blur\(16px\)/);
+  await expect(page.locator('.page-links')).toHaveCSS('backdrop-filter', /blur\(16px\)/);
+  await page.locator('.main-nav > button').click();
+  await expect.poll(() => page.locator('#mega').evaluate(transitions)).toBe(0);
+  const { violations } = await new AxeBuilder({ page })
+    .include('.site-header')
+    .include('.page-links')
+    .analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});
+
 test('the phone menu opens, closes and changes language', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/products/medcare');
