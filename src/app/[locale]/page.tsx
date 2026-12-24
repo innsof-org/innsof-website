@@ -9,17 +9,17 @@ import { BackgroundThreads } from '@/components/sections/background-threads';
 import { ClientQuotes } from '@/components/sections/client-quotes';
 import { Closing } from '@/components/sections/closing';
 import { PlayableRecord } from '@/components/sections/playable-record';
-import { ProductTiles } from '@/components/sections/product-tiles';
+import { LeadingProducts } from '@/components/sections/product-tiles';
 import { Specialties } from '@/components/sections/specialties';
-import { StackedModules } from '@/components/sections/stacked-modules';
 import { Stats } from '@/components/sections/stats';
+import { Leaders } from '@/components/sections/team-wall';
 import { TextRows } from '@/components/sections/text-rows';
 import { site } from '@/config/site';
+import { mission, vision } from '@/content/about';
 import { articles } from '@/content/articles';
 import { socialLinks } from '@/content/company';
-import { pharmaModules } from '@/content/home';
 import { services } from '@/content/services';
-import type { Locale } from '@/i18n/routing';
+import { Link, type Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
@@ -28,53 +28,88 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
   return pageMetadata({ locale, path: '/', title: t('metaTitle'), description: t('metaDescription') });
 }
 
+/** Home is about the company: who Innsof is, then what it makes and does, then its clients and people. */
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const t = await getTranslations('home');
+  const t = await getTranslations();
 
   return (
     <>
-      <section className="hero has-threads">
+      <section className="hero has-threads is-giant">
         <BackgroundThreads place="hero" />
         <div className="page-container">
-          <Headline text={t('title')} />
+          <Headline text={t('home.title')} />
           <div className="ht">
-            <p className="lead">{t('lead')}</p>
+            <p className="lead">{t('home.lead')}</p>
             <Actions />
           </div>
         </div>
         <div className="hero-scene">
           <div className="page-container">
-            <p className="hero-note">{t('try')}</p>
-            <PlayableRecord />
+            <div className="hero-facts">
+              <Stats />
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section className="who" id="about">
+        <div className="page-container">
+          <AnimatedContent as="h2">{t('about.who')}</AnimatedContent>
+          <AnimatedContent>
+            <p>{t('about.whoText')}</p>
+            <p>{t('about.teamText')}</p>
+            <p>
+              <Link href="/about">{t('home.about')}</Link>
+            </p>
+          </AnimatedContent>
+        </div>
+      </section>
+
+      <section className="section-night">
+        <div className="page-container">
+          <AnimatedContent as="ul" className="statements" stagger>
+            <li>
+              <h2>{t('about.vision')}</h2>
+              <p>{vision[locale]}</p>
+            </li>
+            <li>
+              <h2>{t('about.mission')}</h2>
+              <p>{mission[locale]}</p>
+            </li>
+          </AnimatedContent>
         </div>
       </section>
 
       <section id="products">
         <div className="page-container">
-          <AnimatedContent as="h2">{t('products')}</AnimatedContent>
-          <ProductTiles />
+          <AnimatedContent className="split" stagger>
+            <h2>{t('home.products')}</h2>
+            <p className="lead">{t('home.productsLead')}</p>
+          </AnimatedContent>
+          <div className="demo">
+            <p className="hero-note">{t('home.try')}</p>
+            <PlayableRecord />
+          </div>
+          <LeadingProducts />
         </div>
       </section>
 
-      <StackedModules title={t('modules')} modules={pharmaModules} />
-
-      <ClientQuotes>
-        <Stats />
-      </ClientQuotes>
-
-      <Specialties />
-
       <TextRows
-        title={t('services')}
+        title={t('home.services')}
         rows={services.map((service) => ({ ...service, href: `/services/${service.slug}` }))}
       />
 
+      <Specialties />
+
+      <ClientQuotes />
+
+      <Leaders title={t('home.leaders')} more={t('home.team')} />
+
       <section className="articles">
         <div className="page-container">
-          <AnimatedContent as="h2">{t('articles')}</AnimatedContent>
+          <AnimatedContent as="h2">{t('home.articles')}</AnimatedContent>
           <ArticleCards articles={articles.slice(0, 3)} layout="lead" />
         </div>
       </section>

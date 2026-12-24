@@ -5,13 +5,13 @@ Sources: `plan.md`, `docs/content/`, old `wwwroot` logo. Copy marked **TO CONFIR
 
 Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear, match it. Earlier systems are in `docs/design-preview-v3/DESIGN.v3.md`, `docs/design-preview-v4/DESIGN.v4.md` and `docs/design-preview-v5/DESIGN.v5.md`.
 
-**Idea:** a medicine added in the clinic appears on the pharmacy bill, and visitors can do it themselves in the first screen.
+**Idea:** Innsof is a healthcare software company with offices in five countries. Home presents the company first: who it is, then what it makes and does, then its clients and people. The product pages present the software.
 **Look:** white pages, navy ink, large sharp product screens. The logo's blue and orange run as fine threads behind the screens at the top of a page, and light blue threads on dark blue close it.
 **Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere.
 
 ## 1. Principles
 
-1. **Lead with the software.** Do: put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people.
+1. **Company on Home, software on product pages.** Do: open Home with who Innsof is and its figures, and keep product screens to the one products section there. On product, solution and service pages, put a product screen in every section that describes a product. Don't: use stock photos, handshakes or drawn people, or show a company claim with a product screen.
 2. **Gather the colour.** Do: use the brand colours once at the top (threads behind every hero that has product screens) and light blue threads on dark blue at the close. Don't: tint headings, icons or sections with it.
 3. **One orange.** Orange fill means "Request a demo". Don't: use it on any other control, including inside screens. The business product icons use the logo's lighter orange; they are not buttons.
 4. **Sharp, not decorated.** Do: 1px lines, real labels, readable text at 13px or larger. Light belongs to the mouse: cards light up around it (MagicBento). Don't: use glass (only the page header, its product menu and the section links have it), glows that stay on, device frames or browser bars.
@@ -75,6 +75,7 @@ Only Pharma and Medcare have a colour of their own. The other seven are told apa
 | Role | 390px | 1440px | Weight | Latin line height / tracking | Arabic line height |
 |---|---|---|---|---|---|
 | `h1` | 42px | 71px | 600 | 1.1 / -0.035em | 1.25 |
+| `giant` (Home h1 only) | 44px | 150px | 600 | 0.98 / -0.045em | 1.2, at 40px to 116px |
 | `display` (closing h2) | 44px | 84px | 600 | 1.08 / -0.035em | 1.35 |
 | `h2` | 32px | 52px | 600 | 1.08 / -0.035em | 1.35 |
 | `quote` | 32px | 52px | 500 | 1.18 / -0.03em | 1.35 |
@@ -86,7 +87,7 @@ Only Pharma and Medcare have a colour of their own. The other seven are told apa
 | `screen` (inside product screens) | 14px, 13px for tags | 14px, 13px for tags | 400, 600 | 1.4 / 0 | English only |
 
 - **Arabic: `letter-spacing: 0` at every size.** Tracking breaks the joins between letters.
-- Measures: h1 16ch, h2 22ch, quotes 30ch, lead 46ch, body 62ch. `balance` on headings, `pretty` on paragraphs.
+- Measures: h1 16ch (the Home h1 has none), h2 22ch, quotes 30ch, lead 46ch, body 62ch. `balance` on headings, `pretty` on paragraphs.
 - Sentence case everywhere. Curly quotes, `…` for ellipsis. Phone numbers, prices and quantities use `tabular-nums`.
 
 ## 4. Space, grid, shape
@@ -118,7 +119,7 @@ Shared states unless a row says otherwise:
 52px tall, 24px side padding; 44px and 16px in the header. Loading: width locked, 16px spinner, "Sending…", `aria-busy`. "Talk to sales" opens `wa.me` in a new tab. Number **TO CONFIRM**.
 
 ### Header
-Sticky, 72px. Clear at the top of the page, with no line, and the hero threads run behind it under their white veil. Over the first 72px of scrolling, or when the Products menu opens, it turns to 85% white over a 16px blur, with a 1px line below. Solid white instead when the visitor asks for less transparency. Logo (118px, 104px on phones), then Products, Services, About, Blog, Contact; LanguageSwitch and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
+Sticky, 72px. Clear at the top of the page, with no line, and the hero threads run behind it under their white veil. Over the first 72px of scrolling, or when the Products menu opens, it turns to 85% white over a 16px blur, with a 1px line below. Solid white instead when the visitor asks for less transparency. Logo (118px, 104px on phones), then About, Products, Services, Careers, Blog, Contact; LanguageSwitch and "Request a demo" at the end. Under 1024: logo, "Request a demo", menu button (44x44). Under 360 the header button is hidden; the hero has it. The section you are in is `blue` with a 2px line on the header's lower edge (`aria-current`), as in SectionLinks.
 
 ### LanguageSwitch
 EN and ع side by side on a faint navy track, 38px high, 10px corners. The current language is `blue` on a white 1px-bordered mark (`aria-current`). English is always left and Arabic right, in both directions. Pressing anywhere on it, 44px high, changes to the other language on the same page. The track darkens on hover. Screen readers hear the full names. The ain is a drawn shape, so it sits in the exact middle on every device. No flags: a language is not a country.
@@ -127,7 +128,7 @@ EN and ع side by side on a faint navy track, 38px high, 10px corners. The curre
 Unfolds from the header on click; opens at once on Enter or Space. Full width, 85% white over a 32px blur like the header, `shadow-window`. Pharma and Medcare lead as `blue` and `azure-deep` tiles with a screen running off the bottom, like on Home. Beside them, the other three **Healthcare ERP** products and the four of the **Business suite** as rows: 36px icon, name, one grey line, min height 64px, `muted` on hover. Below, a `muted` strip with the four **Solutions** and "All nine products". The tile of the page you are on has a dot after its name. Under 1200px: no screens or grey lines. The chevron points up while it is open. Escape closes and returns focus; outside click closes.
 
 ### MobileNav (under 1024)
-Full-screen white sheet. Its bar copies the header: logo, LanguageSwitch, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then Services, About, Blog, Contact in two columns, so that all four show without scrolling on most phones. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
+Full-screen white sheet. Its bar copies the header: logo, LanguageSwitch, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then About, Services, Careers, Blog, Contact in two columns. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
 
 ### Footer
 White, because the logo's tagline is dark. Logo on columns 1-3, then four groups of links, 44px high. © line below.
@@ -141,7 +142,7 @@ The main building block: a live HTML version of a real Innsof screen.
 - Never let a column be cut in half. Rows may run off the bottom of a tile.
 
 ### BackgroundThreads
-**Hero**, wherever there are product screens: Fine threads on the white page behind the whole hero and the header above it on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
+**Hero**, on Home and wherever there are product screens: Fine threads on the white page behind the whole hero and the header above it on Home, product, solution and service pages, under an 80% white veil where the words are, in `azure` with `field-orange` as the accent. The two colours never blend. Decoration only: `aria-hidden`, loaded after the page, mirrored in Arabic. The screens get a 1px `line` as well as their shadow. Without WebGL the background is plain white.
 **Closing:** the same threads in `cyan` on `blue`. They load when the visitor is 600px away and stay still unless a mouse moves over them. Without WebGL the background is plain `blue`.
 
 ### SectionLinks (product pages)
@@ -149,8 +150,9 @@ Overview, Modules, Clients, Questions, in a 56px bar, blurred like the header, t
 
 ### Hero
 - 96px above the h1 and 64px below it (40px and 24px under 960). On windows under 860px high, 64px and 40px, so the screens still show.
-- h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on the threads, cut by the fold. All text and actions visible at 1280x800.
-- **Home, PlayableRecord:** Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
+- Except on Home: h1 on columns 1-7, one sentence and both actions on 8-12, then the product screens on the threads, cut by the fold. All text and actions visible at 1280x800.
+- **Home:** the headline is the picture. The h1 is set at `giant` size across all 12 columns, in three lines at 1440; the sentence and both actions share one row under it, sentence at the start and actions at the end. Then the company's figures (Stats) in one white panel with a 1px line on the threads, four across, two across under 960. No product screen and no photographs of the team. The h1 says what Innsof does in "we" form, and the sentence is at most 12 words.
+- **PlayableRecord** (Home, in the products section, with a 1px line and no shadow): Medcare's treatment tab on columns 1-7 and the Pharma bill on 7-12, overlapping by one column. Each favourite medicine is a `button` with `aria-pressed`. Pressing it adds a row to both screens (first in Medcare, last on the bill) and updates the total (`aria-live="polite"`); pressing again removes it. Both screens already hold one row, so it makes sense untouched and without JavaScript. Stacked under 768.
 - **Product:** one screen, 1120px wide, centred. SectionLinks follow it.
 - **Other pages:** h1 and one sentence, no threads.
 - The h1 has at most 7 words.
@@ -164,7 +166,7 @@ Adapted copies live in `src/components/react-bits/`, their CSS in `src/styles/mo
 - **Threads:** see BackgroundThreads.
 
 ### ProductTile
-Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges, 360px of it on Pharma and Medcare and 280px on the next three, so both rows nearly fit one window. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen.
+Whole tile is one link. Icon 40px, name, one line, then a screen running off the end and bottom edges, 360px of it on Pharma and Medcare and 280px on the next three, so both rows nearly fit one window. Pharma is `blue` (7 columns), Medcare `azure-deep` (5); EMR, LIMS and Financials are `muted` (4 each) with a screen; RIS, HRMS, Retail POS and E-commerce are `muted` (3 each) without one. Their screens are on their own pages. On phones only Pharma and Medcare keep their screen. This is the Products page. Home has three tiles without screens under the demo: Pharma, Medcare, and "More products", which names the other seven and leads to Products.
 
 ### StackedModules
 On `night`. Each panel: name and one sentence on 4 columns, screen on 8. Panels stick at 96px (128px under SectionLinks), each 14px lower than the last, so the next one slides over. Only from 1024 wide and 704 tall; otherwise a plain list. CSS only.
@@ -182,7 +184,7 @@ Real quote only, max 45 words, `quote` size, name and product under it. No card,
 A carousel that only the visitor moves: arrows, swipe, or a small client logo (96px wide, 1px line; the chosen one has a `blue` ring). The quote leads at `h3-l` size, with the controls under it. No autoplay, and the height stays the same. Same `approved` rule as Testimonial.
 
 ### Specialties (Home)
-Each claim is shown by a product screen that is nowhere else on Home, not by an icon. Business domain expertise is `night`, 7 columns and two rows tall, with a doctor's queue; technical expertise (role access) and customer experience (patient portal) are `muted`, 5 columns, one above the other. Business ethics has nothing to show, so its sentence is set at `h3-l` across the full width. Not links: they do not light up, lean or change under the mouse. One column under 960px. The wording is **TO CONFIRM**.
+The four claims in words, two across with a 1px line above each, like the features of a solution. No product screens and no icons: they are about the company. Under them, the five values in one row of five (two across under 960, one under 640). Not links. The wording is **TO CONFIRM**.
 
 ### ArticleCard
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
@@ -208,7 +210,7 @@ A full-width row, 1px `line` between rows, min height 88px: title, location, typ
 
 Same order at both sizes. One `night` section per page, plus the offices.
 
-**Home:** 1 Hero with PlayableRecord, 2 nine ProductTiles, 3 StackedModules (Pharma), 4 ClientQuotes with Stats and a link to Customers, 5 Specialties, 6 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 7 Articles, 8 Closing with Offices.
+**Home:** 1 Hero with the company's figures, 2 Who we are with a link to About, 3 vision and mission on `night`, 4 Products: PlayableRecord, then three tiles, 5 Services (heading on 1-4, four ruled rows on 5-12, on `muted`), 6 Specialties and values, 7 ClientQuotes with a link to Customers, 8 the two leaders with a link to the team on About, 9 Articles, 10 Closing with Offices. Only section 4 shows product screens.
 
 **Product** (all 9): 1 Hero with one screen, 2 PinnedVisit (Medcare) or three to four StackedModules on `night`, 3 more modules (Medcare: on `night`; others: ruled rows on `muted`, like Services on Home), 4 Testimonial if it is about this product, 5 FAQ, 6 Closing with Offices. Titles, screens and questions live in `src/content/product-pages.ts`.
 

@@ -13,7 +13,8 @@
     "skip": "Skip to main content",
     "home": "Innsof home",
     "language": "Language",
-    "allProducts": "All nine products"
+    "allProducts": "All nine products",
+    "careers": "Careers"
   },
   "groups": {
     "healthcare": "Healthcare ERP",
@@ -37,15 +38,19 @@
     "offices": "Offices in five countries"
   },
   "home": {
-    "metaTitle": "Pharmacy and clinic management software | Innsof",
-    "metaDescription": "Pharmacy software and clinic management software in one system. Innsof connects sales, stock, purchasing, HR and finance.",
-    "title": "One system for pharmacies and clinics",
-    "lead": "Innsof connects sales, stock, purchasing, HR and finance, so every team works from the same record.",
+    "metaTitle": "Innsof: healthcare software company",
+    "metaDescription": "Innsof is a healthcare software company with offices in India, Qatar, the UAE, Kuwait and Saudi Arabia. We build pharmacy software, clinic management software and custom applications.",
+    "title": "We keep pharmacies and clinics running",
+    "lead": "A healthcare software company with offices in five countries.",
+    "about": "More about Innsof",
+    "products": "Our products",
+    "productsLead": "Nine products for healthcare and business that share one record.",
     "try": "Add a medicine in the clinic. It appears on the pharmacy bill.",
-    "products": "Nine products, one record",
-    "modules": "What Pharma handles every day",
+    "moreProducts": "More products",
     "specialties": "Our specialties",
     "services": "Our services",
+    "leaders": "The people behind Innsof",
+    "team": "Meet the whole team",
     "articles": "Latest articles"
   },
   "medcare": {

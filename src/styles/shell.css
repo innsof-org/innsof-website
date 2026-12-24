@@ -198,7 +198,7 @@ b {
   gap: var(--space-lg);
   margin-inline-start: auto;
 }
-/* Five links, the language and the button only just fit on small laptops. */
+/* Six links, the language and the button only just fit on small laptops. */
 @media (width < 75rem) {
   .header-bar {
     gap: var(--space-xl);

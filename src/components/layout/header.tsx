@@ -9,9 +9,11 @@ import { type Product, productGroups, products, solutions } from '@/content/prod
 import { getPathname, Link, usePathname } from '@/i18n/routing';
 import { isPointer } from '@/lib/pointer';
 
+/** The company comes first: About leads, before the Products menu. */
 const pages = [
-  { href: '/services', label: 'services' },
   { href: '/about', label: 'about' },
+  { href: '/services', label: 'services' },
+  { href: '/careers', label: 'careers' },
   { href: '/blog', label: 'blog' },
   { href: '/contact', label: 'contact' },
 ] as const;
@@ -289,6 +291,9 @@ export function Header({ screens }: { screens: MenuScreens }) {
             <Image src="/images/logo.svg" alt="Innsof" width={129} height={46} preload />
           </Link>
           <nav className="main-nav" aria-label={t('main')} hidden={isDemo}>
+            <Link href={pages[0].href} aria-current={current(pages[0].href)}>
+              {t(pages[0].label)}
+            </Link>
             <button
               type="button"
               ref={megaButton}
@@ -308,7 +313,7 @@ export function Header({ screens }: { screens: MenuScreens }) {
                 onClose={(event) => showMega(false, isPointer(event))}
               />
             </div>
-            {pages.map((page) => (
+            {pages.slice(1).map((page) => (
               <Link key={page.href} href={page.href} aria-current={current(page.href)}>
                 {t(page.label)}
               </Link>

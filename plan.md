@@ -257,12 +257,12 @@ One `ProductPage` template renders all 9 products from data, and one `ModulePage
 
 **Brand inputs to keep:** the Innsof logo, its own blues, cyan and orange, and real product UI screens (decided 22 December 2026; the old purple and magenta are retired); `DESIGN.md` holds the exact palette and fonts.
 
-**Direction:** a bold product showcase. Large, sharp product screens lead the pages, on white, with one field of curves in the logo's colours. `DESIGN.md` has the exact rules; this is the summary.
+**Direction** (changed 24 December 2026): Home presents the company, as the old site did: who Innsof is, its vision and mission, products and services, specialties and values, clients, leaders. Product, solution and service pages stay a product showcase: large, sharp product screens on white, with one field of curves in the logo's colours. `DESIGN.md` has the exact rules; this is the summary.
 
 **Design principles**
-1. **Lead with the software.** Product screens carry the pages. No stock photos, device frames or browser frames. The bright yellow benefits band goes.
+1. **Company on Home, software on product pages.** Product screens carry the product pages. No stock photos, device frames or browser frames. The bright yellow benefits band goes.
 2. **The logo's colours, gathered in one place.** Threads in blue and orange run behind the screens at the top, with light blue threads on dark blue at the close. Orange buttons mean "Request a demo" only. Pharma is deep blue and Medcare a lighter blue; the other products have no colour of their own.
-3. **Let visitors try it.** On Home, adding a medicine in Medcare adds it to the Pharma bill and updates the total.
+3. **Let visitors try it.** In the products section of Home, adding a medicine in Medcare adds it to the Pharma bill and updates the total.
 4. **Only real proof.** Real quotes matched to the right product, and confirmed numbers only. No count-ups.
 5. **One clear conversion path.** "Request a demo" is the primary CTA in the header, heroes and closing section. "Talk to sales" (WhatsApp click-to-chat) is secondary.
 6. **Bilingual-first.** Layouts use logical CSS so the Arabic RTL version mirrors correctly. Product screens stay in English.

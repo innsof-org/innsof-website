@@ -32,6 +32,41 @@ function Photo({ name, photo, zoom, sizes }: Person & { sizes: string }) {
   );
 }
 
+function LeaderCard(person: (typeof leaders)[number]) {
+  const locale = useLocale() as Locale;
+  return (
+    <li className="is-leader">
+      <Photo {...person} sizes="(width < 40rem) 50vw, 380px" />
+      <div className="wall-words">
+        <h3>
+          <bdi lang="en">{person.name}</bdi>
+        </h3>
+        <b>{person.role[locale]}</b>
+        <p>{person.text[locale]}</p>
+      </div>
+    </li>
+  );
+}
+
+/** The two leaders alone, with a link to everyone else on About. */
+export function Leaders({ title, more }: { title: string; more: string }) {
+  return (
+    <section className="leaders">
+      <div className="page-container">
+        <AnimatedContent as="h2">{title}</AnimatedContent>
+        <AnimatedContent as="ul" className="wall" stagger>
+          {leaders.map((person) => (
+            <LeaderCard key={person.name} {...person} />
+          ))}
+        </AnimatedContent>
+        <p className="more">
+          <Link href="/about#team">{more}</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /** Everyone at Innsof in one grid: the two leaders, the team, and a way to join them. */
 export function TeamWall({ title }: { title: string }) {
   const locale = useLocale() as Locale;
@@ -44,16 +79,7 @@ export function TeamWall({ title }: { title: string }) {
         <AnimatedContent as="h2">{title}</AnimatedContent>
         <AnimatedContent as="ul" className="wall" stagger>
           {leaders.map((person) => (
-            <li key={person.name} className="is-leader">
-              <Photo {...person} sizes="(width < 40rem) 50vw, 380px" />
-              <div className="wall-words">
-                <h3>
-                  <bdi lang="en">{person.name}</bdi>
-                </h3>
-                <b>{person.role[locale]}</b>
-                <p>{person.text[locale]}</p>
-              </div>
-            </li>
+            <LeaderCard key={person.name} {...person} />
           ))}
           {team.map((person) => (
             <li key={person.name}>

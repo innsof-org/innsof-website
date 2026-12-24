@@ -10,7 +10,7 @@ import { type ReactNode, useRef } from 'react';
 import { type Reveal, useReveal } from './use-reveal';
 
 type AnimatedContentProps = Reveal & {
-  as?: 'div' | 'ul' | 'ol' | 'h2' | 'figure';
+  as?: 'div' | 'ul' | 'ol' | 'h2' | 'h3' | 'figure';
   className?: string;
   children: ReactNode;
 };

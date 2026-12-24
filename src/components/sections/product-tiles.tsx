@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { LabOrdersScreen, ResultsScreen, TokenScreen } from '@/components/product-screens/medcare';
 import { ExpiryScreen, JournalScreen } from '@/components/product-screens/pharma';
@@ -19,6 +19,41 @@ const layout: { slug: string; className: string; screen?: ReactNode }[] = [
   { slug: 'pos', className: 'tile-f' },
   { slug: 'ecommerce', className: 'tile-f' },
 ];
+
+/** Home: Pharma and Medcare by name, and one tile for the other seven. The screens are in the demo above them. */
+export function LeadingProducts() {
+  const locale = useLocale();
+  const t = useTranslations('home');
+  const leading = products.filter(({ slug }) => slug === 'pharma' || slug === 'medcare');
+  const others = products.filter((product) => !leading.includes(product));
+  return (
+    <MagicBento className="tiles is-three" tilt={3} intro>
+      {leading.map((product) => (
+        <li key={product.slug} className={product.slug === 'pharma' ? 'tile tile-blue' : 'tile tile-azure'}>
+          <Link href={`/products/${product.slug}`}>
+            <span className="tile-head">
+              <Image src={`/images/products/${product.slug}.svg`} alt="" width={40} height={40} />
+              <span>
+                <h3 lang="en">{product.name}</h3>
+                <span>{product.summary[locale]}</span>
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+      <li className="tile">
+        <Link href="/products">
+          <span className="tile-head">
+            <span>
+              <h3>{t('moreProducts')}</h3>
+              <bdi lang="en">{others.map(({ name }) => name).join(', ')}</bdi>
+            </span>
+          </span>
+        </Link>
+      </li>
+    </MagicBento>
+  );
+}
 
 export function ProductTiles({ headingLevel: Heading = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const locale = useLocale();

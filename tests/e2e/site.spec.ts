@@ -247,14 +247,14 @@ test('a product tile lights up and leans under the mouse, then rests', async ({ 
 
 test('main headlines set their key words in the serif italic, in English only', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('One system for pharmacies and clinics');
+  await expect(page.locator('h1')).toHaveText('We keep pharmacies and clinics running');
   await expect(page.locator('h1 .split-accent')).toHaveText(['pharmacies', 'and', 'clinics']);
   await expect(page.locator('h1 .split-accent').first()).toHaveCSS('font-style', 'italic');
   await page.goto('/ar');
   await expect(page.locator('h1 .split-accent')).toHaveCount(0);
 });
 
-test('Home lists the four specialties and the four services', async ({ page }) => {
+test('Home lists the four specialties, the five values and the four services', async ({ page }) => {
   for (const [path, specialties, services] of [
     ['/', 'Our specialties', 'Our services'],
     ['/ar', 'مجالات تميزنا', 'خدماتنا'],
@@ -262,7 +262,8 @@ test('Home lists the four specialties and the four services', async ({ page }) =
     await page.goto(path);
     await expect(page.locator('#specialties h2')).toHaveText(specialties);
     await expect(page.locator('.specialties > li')).toHaveCount(4);
-    await expect(page.locator('.specialties .screen')).toHaveCount(3);
+    await expect(page.locator('.specialties .screen')).toHaveCount(0);
+    await expect(page.locator('.values > li')).toHaveCount(5);
     await expect(page.locator('.services h2')).toHaveText(services);
     await expect(page.locator('.services li a')).toHaveCount(4);
   }
@@ -376,13 +377,15 @@ test('a line draws under the header link the mouse is on, and leaves with it', a
   for (const path of ['/', '/ar']) {
     await page.goto(path);
     const links = page.locator('.main-nav > :is(a, button)');
-    await expect(links).toHaveCount(5);
+    if (path === '/')
+      await expect(links).toHaveText(['About', 'Products', 'Services', 'Careers', 'Blog', 'Contact']);
+    await expect(links).toHaveCount(6);
     const lines = () =>
       links.evaluateAll((all) => all.map((link) => getComputedStyle(link, '::after').transform !== 'none'));
-    for (const index of [0, 1, 4]) {
+    for (const index of [0, 1, 5]) {
       await links.nth(index).hover();
       // true means still folded away.
-      await expect.poll(lines).toEqual([0, 1, 2, 3, 4].map((other) => other !== index));
+      await expect.poll(lines).toEqual([0, 1, 2, 3, 4, 5].map((other) => other !== index));
     }
   }
 });
@@ -516,6 +519,30 @@ test('pages carry a security policy and a picture for shared links', async ({ pa
   expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
   const picture = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect((await request.get(new URL(picture ?? '').pathname)).status()).toBe(200);
+});
+
+test('Home is about the company before its products', async ({ page }) => {
+  await page.goto('/');
+  const order = await page
+    .locator('main > section')
+    .evaluateAll((sections) => sections.map((section) => section.id || section.className.split(' ')[0]));
+  expect(order).toEqual([
+    'hero',
+    'about',
+    'section-night',
+    'products',
+    'services',
+    'specialties',
+    'clients',
+    'leaders',
+    'articles',
+    'closing',
+  ]);
+  await expect(page.locator('.hero .screen')).toHaveCount(0);
+  await expect(page.locator('.hero-facts li')).toHaveCount(4);
+  await expect(page.locator('#products .tiles a')).toHaveCount(3);
+  await expect(page.locator('.leaders .is-leader')).toHaveCount(2);
+  await expect(page.locator('.leaders .more a')).toHaveAttribute('href', '/about#team');
 });
 
 test('About shows the leaders and the whole team', async ({ page }) => {

@@ -1,6 +1,6 @@
 /** The key words of each main headline, set in the serif italic. English only: Arabic has no italics. */
 export const headlineAccents: Record<string, string> = {
-  'One system for pharmacies and clinics': 'pharmacies and clinics',
+  'We keep pharmacies and clinics running': 'pharmacies and clinics',
   'Nine products, one record': 'one record',
   'Clinic software for every department': 'every department',
   'Run every pharmacy branch together': 'together',
