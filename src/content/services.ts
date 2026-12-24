@@ -17,6 +17,38 @@ export type Service = TextItem & {
 
 const t = (en: string, ar: string): Localized => ({ en, ar });
 
+/** How Innsof works with a client, from its own words and its clients' on the old site (docs/content). TO CONFIRM before launch. */
+export const process: TextItem[] = [
+  {
+    title: t('We listen first', 'نستمع أولًا'),
+    text: t(
+      'We start with how your business runs today, what you want from it and what is in the way.',
+      'نبدأ بطريقة عمل شركتك اليوم، وما تريده منها، وما يعيقها.',
+    ),
+  },
+  {
+    title: t('You see the plan', 'ترى الخطة'),
+    text: t(
+      'Before work starts, we show you how we would solve each problem.',
+      'قبل بدء العمل، نعرض عليك كيف سنحل كل مشكلة.',
+    ),
+  },
+  {
+    title: t('We build and set up', 'نطوّر ونجهّز'),
+    text: t(
+      'We build the software or set up the ERP, and fit it to the way each department works.',
+      'نطوّر البرنامج أو نجهّز نظام ERP، ونكيّفه مع طريقة عمل كل قسم.',
+    ),
+  },
+  {
+    title: t('We stay after launch', 'نبقى معك بعد التشغيل'),
+    text: t(
+      'Your team keeps getting support from us once the system is in use.',
+      'يستمر دعمنا لفريقك بعد بدء استخدام النظام.',
+    ),
+  },
+];
+
 export const services: Service[] = [
   {
     slug: 'erp-consulting',

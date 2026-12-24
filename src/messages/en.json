@@ -26,16 +26,21 @@
     "customers": "Customers",
     "resources": "Resources",
     "careers": "Careers",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog",
+    "text": "A healthcare software company with offices in India, Qatar, the UAE, Kuwait and Saudi Arabia."
   },
   "actions": {
     "demo": "Request a demo",
-    "sales": "Talk to sales"
+    "sales": "Talk to sales",
+    "contact": "Contact us"
   },
   "closing": {
     "title": "See it with your own workflow",
     "text": "Tell us how your pharmacy or clinic runs. We’ll show you the screens your team would use.",
-    "offices": "Offices in five countries"
+    "offices": "Offices in five countries",
+    "companyTitle": "Let’s work together",
+    "companyText": "Tell us what your business needs. You can write in English or Arabic."
   },
   "home": {
     "metaTitle": "Innsof: healthcare software company",
@@ -68,7 +73,8 @@
     "all": "Read all client quotes",
     "choose": "Client quotes",
     "previous": "Previous client",
-    "next": "Next client"
+    "next": "Next client",
+    "usesFor": "Has used Innsof {product} for over {years} years"
   },
   "notFound": {
     "title": "We couldn’t find that page",
@@ -109,12 +115,14 @@
     "rows": "What we can do for you",
     "solutions": "Solutions we already offer",
     "work": "What we do",
-    "related": "Related solutions"
+    "related": "Related solutions",
+    "start": "Start a project",
+    "process": "How we work"
   },
   "about": {
     "metaTitle": "About Innsof: software for healthcare teams",
     "title": "We build software for healthcare teams",
-    "lead": "Innsof makes connected business software for pharmacies, clinics, laboratories and radiology centres.",
+    "lead": "A healthcare software company that started in Qatar and now has offices in five countries.",
     "vision": "Our vision",
     "mission": "Our mission",
     "who": "Who we are",
@@ -122,7 +130,9 @@
     "teamText": "Our team knows both the business and the technology. That helps us understand what your customers need, and deliver the right solution on time.",
     "values": "Our values",
     "team": "Meet the team",
-    "join": "Work with us"
+    "join": "Work with us",
+    "video": "Watch the company video on YouTube (3 minutes)",
+    "profile": "Download the company profile (PDF)"
   },
   "contact": {
     "metaTitle": "Contact Innsof",

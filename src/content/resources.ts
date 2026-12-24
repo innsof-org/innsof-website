@@ -10,6 +10,7 @@ export const brochures: { file: string; title: Localized; megabytes: string }[] 
   { file: 'innsof-lims.pdf', title: { en: 'LIMS flyer', ar: 'نشرة LIMS' }, megabytes: '0.4' },
 ];
 
+export const companyProfile = 'innsof-profile.pdf';
 export const companyVideo = 'https://www.youtube.com/watch?v=8jCzuZhK4Dc';
 
 /** The steps shown in the old site's Medcare recording, which is not published: see plan.md section 8. */

@@ -6,7 +6,7 @@ import { FeatureGrid } from '@/components/sections/feature-grid';
 import { LinkTiles } from '@/components/sections/link-tiles';
 import { ScreenHero } from '@/components/sections/screen-hero';
 import { services } from '@/content/services';
-import type { Locale } from '@/i18n/routing';
+import { Link, type Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
 type Props = PageProps<'/[locale]/services/[slug]'>;
@@ -38,10 +38,21 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <ScreenHero title={service.headline[locale]} lead={service.lead[locale]} screens={service.screens} />
+      <ScreenHero
+        title={service.headline[locale]}
+        lead={service.lead[locale]}
+        screens={service.screens}
+        actions={
+          <div className="actions">
+            <Link className="button button-secondary" href="/contact">
+              {t('start')}
+            </Link>
+          </div>
+        }
+      />
       <FeatureGrid title={t('work')} items={service.work} />
       <LinkTiles title={t('related')} solutions={service.related} />
-      <Closing />
+      <Closing kind="company" />
     </>
   );
 }

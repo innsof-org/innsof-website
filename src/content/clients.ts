@@ -11,6 +11,8 @@ export type Client = {
   product: string;
   href: string;
   text: string;
+  /** How long the client said it had used the product, in its words on the old site. Shown as "over N years". */
+  years?: number;
   approved: boolean;
 };
 
@@ -29,6 +31,7 @@ export const clients = {
     product: 'Medcare',
     href: '/products/medcare',
     text: 'It has helped us in reducing the wait time for patients and advance the queue smoothly, both for doctor consultations, and for sample collection.',
+    years: 5,
     approved: false,
   },
   oxotronix: {
@@ -45,6 +48,7 @@ export const clients = {
     product: 'Pharma',
     href: '/products/pharma',
     text: 'They listened to what we wanted, what our goals were, and what our problems were, and then they showed us how they would resolve our pain points.',
+    years: 10,
     approved: false,
   },
   rafPharmacy: {

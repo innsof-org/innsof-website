@@ -5,13 +5,15 @@ import { quotedClients } from '@/content/clients';
 import { socialLinks } from '@/content/company';
 import { publishedPolicies } from '@/content/policies';
 import { productGroups, solutions } from '@/content/products';
+import { services } from '@/content/services';
 import { Link } from '@/i18n/routing';
 
 const companyPages = [
   'about',
   ...(quotedClients.length ? (['customers'] as const) : []),
-  'resources',
   'careers',
+  'blog',
+  'resources',
   'contact',
 ] as const;
 
@@ -30,7 +32,19 @@ export function Footer() {
   return (
     <footer>
       <div className="page-container">
-        <Image src="/images/logo.svg" alt="Innsof" width={172} height={61} />
+        <div className="footer-brand">
+          <Image src="/images/logo.svg" alt="Innsof" width={172} height={61} />
+          <p>{t('footer.text')}</p>
+          <ul>
+            {socialLinks.map((link) => (
+              <li key={link.name}>
+                <a href={link.href} lang="en">
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         {productGroups.map((group) => (
           <Group key={group.id} title={t(`groups.${group.id}`)}>
             {group.items.map((product) => (
@@ -49,17 +63,17 @@ export function Footer() {
             </li>
           ))}
         </Group>
+        <Group title={t('nav.services')}>
+          {services.map((service) => (
+            <li key={service.slug}>
+              <Link href={`/services/${service.slug}`}>{service.title[locale]}</Link>
+            </li>
+          ))}
+        </Group>
         <Group title={t('footer.company')}>
           {companyPages.map((page) => (
             <li key={page}>
               <Link href={`/${page}`}>{t(`footer.${page}`)}</Link>
-            </li>
-          ))}
-          {socialLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} lang="en">
-                {link.name}
-              </a>
             </li>
           ))}
         </Group>

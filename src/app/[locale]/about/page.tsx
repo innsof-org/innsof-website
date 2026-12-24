@@ -7,6 +7,7 @@ import { Stats } from '@/components/sections/stats';
 import { TeamWall } from '@/components/sections/team-wall';
 import { TextRows } from '@/components/sections/text-rows';
 import { mission, values, vision } from '@/content/about';
+import { companyProfile, companyVideo } from '@/content/resources';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -27,6 +28,23 @@ export default async function AboutPage({ params }: Props) {
     <>
       <ScreenHero title={t('title')} lead={t('lead')} />
 
+      <section className="who">
+        <div className="page-container">
+          <AnimatedContent as="h2">{t('who')}</AnimatedContent>
+          <div>
+            <p>{t('whoText')}</p>
+            <p>{t('teamText')}</p>
+            <p className="who-links">
+              <a href={companyVideo}>{t('video')}</a>
+              <a href={`/brochures/${companyProfile}`} download>
+                {t('profile')}
+              </a>
+            </p>
+            <Stats />
+          </div>
+        </div>
+      </section>
+
       <section className="section-night">
         <div className="page-container">
           <AnimatedContent as="ul" className="statements" stagger>
@@ -42,22 +60,11 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="who">
-        <div className="page-container">
-          <AnimatedContent as="h2">{t('who')}</AnimatedContent>
-          <div>
-            <p>{t('whoText')}</p>
-            <p>{t('teamText')}</p>
-            <Stats />
-          </div>
-        </div>
-      </section>
-
       <TextRows title={t('values')} rows={values} />
 
       <TeamWall title={t('team')} />
 
-      <Closing />
+      <Closing kind="company" />
     </>
   );
 }

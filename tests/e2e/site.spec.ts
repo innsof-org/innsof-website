@@ -545,10 +545,42 @@ test('Home is about the company before its products', async ({ page }) => {
   await expect(page.locator('.leaders .more a')).toHaveAttribute('href', '/about#team');
 });
 
+test('pages about the company close with a way to talk, and product pages with the demo', async ({
+  page,
+}) => {
+  for (const path of ['/about', '/services', '/services/mobile-apps', '/customers', '/blog']) {
+    await page.goto(path);
+    await expect(page.locator('.closing h2').first(), path).toHaveText('Let’s work together');
+    await expect(page.locator('.closing .button-primary'), path).toHaveAttribute('href', '/contact');
+  }
+  for (const path of ['/', '/products/pharma']) {
+    await page.goto(path);
+    await expect(page.locator('.closing h2').first(), path).toHaveText('See it with your own workflow');
+  }
+});
+
+test('Services asks for a project, and says how Innsof works', async ({ page }) => {
+  await page.goto('/services');
+  await expect(page.locator('.hero .actions a')).toHaveText(['Start a project']);
+  await expect(page.locator('.hero .actions a')).toHaveAttribute('href', '/contact');
+  await expect(page.locator('.features li')).toHaveCount(4);
+  await expect(page.locator('.testimonial figcaption')).toContainText('for over 10 years');
+});
+
+test('the footer says what Innsof is and lists its services', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.locator('.footer-brand p')).toContainText('healthcare software company');
+  await expect(page.locator('.footer-brand li a')).toHaveCount(4);
+  await expect(page.locator('footer a[href^="/services/"]')).toHaveCount(4);
+  await expect(page.locator('footer a[href="/blog"]')).toHaveCount(1);
+});
+
 test('About shows the leaders and the whole team', async ({ page }) => {
   await page.goto('/about');
   await expect(page.getByRole('heading', { name: 'Meet the team' })).toBeVisible();
   await expect(page.locator('.wall > .is-leader')).toHaveCount(2);
+  await expect(page.locator('.wall > .is-leader p').first()).toContainText('More than 24 years');
+  await expect(page.locator('.who-links a')).toHaveCount(2);
   await expect(page.locator('.wall > li')).toHaveCount(20);
   await expect(page.locator('.wall .is-initials')).toHaveText(['AM', 'NA']);
   await expect(page.locator('.wall').getByRole('link')).toHaveAttribute('href', '/careers');

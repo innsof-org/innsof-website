@@ -268,6 +268,13 @@ main > .hero.is-text {
   .is-leader .wall-words {
     padding: var(--space-md);
   }
+  /* A full bio needs the whole width, so the photo goes above it. */
+  .wall > .is-full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .is-full .wall-photo {
+    aspect-ratio: 4 / 3;
+  }
 }
 /* night */
 main > .section-night {
@@ -559,6 +566,12 @@ main > .clients {
 }
 .who a {
   font-weight: 600;
+}
+.who .who-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin-block-start: var(--space-lg);
 }
 /* Home: the demo of two products, then the products by name. */
 .demo {
@@ -892,9 +905,34 @@ footer {
 }
 footer .page-container {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) repeat(5, max-content);
   gap: var(--space-xl) var(--gap-columns);
   align-items: start;
+}
+/* Logo, one sentence about the company, and where else to find it. */
+.footer-brand p {
+  margin-block-start: var(--space-md);
+  max-width: 30ch;
+  color: var(--color-muted-foreground);
+}
+.footer-brand ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin-block-start: var(--space-xs);
+}
+/* Five groups need the whole row here, so the logo goes above them. */
+@media (width < 80rem) {
+  footer .page-container {
+    grid-template-columns: repeat(5, max-content);
+    justify-content: space-between;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-brand p {
+    max-width: 46ch;
+  }
 }
 footer li a {
   white-space: nowrap;
@@ -1227,9 +1265,6 @@ footer li a {
   }
   footer .page-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  footer img {
-    grid-column: 1 / -1;
   }
   footer li a {
     white-space: normal;

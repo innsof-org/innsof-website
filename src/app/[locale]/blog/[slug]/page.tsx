@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleCards articles={articles.filter((item) => item !== article).slice(0, 3)} layout="even" />
         </div>
       </section>
-      <Closing />
+      <Closing kind="company" />
     </>
   );
 }

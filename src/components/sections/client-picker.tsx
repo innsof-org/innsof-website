@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { type MouseEvent, type ReactNode, useRef, useState } from 'react';
 import type { Client } from '@/content/clients';
 import { isPointer } from '@/lib/pointer';
+import { ClientUse } from './client-use';
 
 /** A carousel that only the visitor moves: by arrow, by logo or by swiping. */
 export function ClientPicker({ clients, children }: { clients: Client[]; children: ReactNode }) {
@@ -75,7 +76,9 @@ export function ClientPicker({ clients, children }: { clients: Client[]; childre
               </blockquote>
               <figcaption>
                 <b lang="en">{client.name}</b>
-                <span>{t('uses', { product: client.product })}</span>
+                <span>
+                  <ClientUse client={client} />
+                </span>
               </figcaption>
             </figure>
           ))}

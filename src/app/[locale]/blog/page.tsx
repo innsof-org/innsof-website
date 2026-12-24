@@ -27,7 +27,7 @@ export default async function BlogPage({ params }: Props) {
           <ArticleCards articles={articles} layout="even" headingLevel={2} />
         </div>
       </section>
-      <Closing />
+      <Closing kind="company" />
     </>
   );
 }

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Headline } from '@/components/headline';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
+import { ClientUse } from '@/components/sections/client-use';
 import { Closing } from '@/components/sections/closing';
 import { quotedClients } from '@/content/clients';
 import { Link, type Locale } from '@/i18n/routing';
@@ -38,7 +39,9 @@ export default async function CustomersPage({ params }: Props) {
               <li key={client.name}>
                 <div>
                   <h2 lang="en">{client.name}</h2>
-                  <Link href={client.href}>{t('testimonial.uses', { product: client.product })}</Link>
+                  <Link href={client.href}>
+                    <ClientUse client={client} />
+                  </Link>
                 </div>
                 <blockquote lang="en" dir="ltr">
                   “{client.text}”
@@ -48,7 +51,7 @@ export default async function CustomersPage({ params }: Props) {
           </AnimatedContent>
         </div>
       </section>
-      <Closing />
+      <Closing kind="company" />
     </>
   );
 }

@@ -51,9 +51,10 @@ export type Person = {
   /** Enlarges a small face to match the others: the scale, then the point that stays in place, in % from the left and top. */
   zoom?: [scale: number, x: number, y: number];
 };
-type Leader = Person & { text: Localized };
+/** `text` is the short line on Home, `bio` the fuller one on About. */
+type Leader = Person & { text: Localized; bio: Localized };
 
-/** Names, roles and photos of the leaders and the team are from the current site. TO CONFIRM that the list is current. */
+/** Names, roles, photos and careers of the leaders and the team are from the old site (docs/content). TO CONFIRM that the list and the years of experience are current. */
 export const leaders: Leader[] = [
   {
     name: 'Anvar M K',
@@ -62,6 +63,10 @@ export const leaders: Leader[] = [
     text: t(
       'Leads the company and its product design, with ERP projects behind him in retail, healthcare, real estate, manufacturing and hospitality.',
       'يقود الشركة وتصميم منتجاتها، وله مشاريع ERP في التجزئة والرعاية الصحية والعقارات والتصنيع والضيافة.',
+    ),
+    bio: t(
+      'More than 24 years in software product management, business analysis and ERP design. He holds an MCA and is PMP certified. He has delivered ERP projects in retail, healthcare, real estate, manufacturing and hospitality, and now focuses on pharmacy and clinic software. Under him, Innsof has grown from its start in Qatar to the Gulf and India.',
+      'أكثر من 24 عامًا في إدارة المنتجات البرمجية وتحليل الأعمال وتصميم أنظمة ERP. يحمل درجة MCA وشهادة PMP. نفّذ مشاريع ERP في التجزئة والرعاية الصحية والعقارات والتصنيع والضيافة، ويركز اليوم على برامج الصيدليات والعيادات. بقيادته نمت Innsof من بدايتها في قطر إلى دول الخليج والهند.',
     ),
   },
   {
@@ -72,6 +77,10 @@ export const leaders: Leader[] = [
     text: t(
       'Designs the databases behind Innsof’s ERP, and connects customers with the development team until a project is delivered.',
       'يصمم قواعد البيانات التي يعتمد عليها نظام Innsof، ويربط العملاء بفريق التطوير حتى تسليم المشروع.',
+    ),
+    bio: t(
+      'More than 16 years in system analysis and software development. He designs the databases behind Innsof’s ERP, and has worked as a functional consultant, system analyst and database administrator. He leads the team and connects it with customers until a project is delivered.',
+      'أكثر من 16 عامًا في تحليل الأنظمة وتطوير البرمجيات. يصمم قواعد البيانات التي يعتمد عليها نظام Innsof، وعمل مستشارًا وظيفيًا ومحلل أنظمة ومدير قواعد بيانات. يقود الفريق ويربطه بالعملاء حتى تسليم المشروع.',
     ),
   },
 ];

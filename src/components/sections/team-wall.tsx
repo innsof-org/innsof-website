@@ -32,17 +32,17 @@ function Photo({ name, photo, zoom, sizes }: Person & { sizes: string }) {
   );
 }
 
-function LeaderCard(person: (typeof leaders)[number]) {
+function LeaderCard({ full, ...person }: (typeof leaders)[number] & { full?: boolean }) {
   const locale = useLocale() as Locale;
   return (
-    <li className="is-leader">
+    <li className={full ? 'is-leader is-full' : 'is-leader'}>
       <Photo {...person} sizes="(width < 40rem) 50vw, 380px" />
       <div className="wall-words">
         <h3>
           <bdi lang="en">{person.name}</bdi>
         </h3>
         <b>{person.role[locale]}</b>
-        <p>{person.text[locale]}</p>
+        <p>{(full ? person.bio : person.text)[locale]}</p>
       </div>
     </li>
   );
@@ -79,7 +79,7 @@ export function TeamWall({ title }: { title: string }) {
         <AnimatedContent as="h2">{title}</AnimatedContent>
         <AnimatedContent as="ul" className="wall" stagger>
           {leaders.map((person) => (
-            <LeaderCard key={person.name} {...person} />
+            <LeaderCard key={person.name} {...person} full />
           ))}
           {team.map((person) => (
             <li key={person.name}>

@@ -7,7 +7,7 @@ Reference build: `docs/design-preview/` (home, Medcare). Where a size is unclear
 
 **Idea:** Innsof is a healthcare software company with offices in five countries. Home presents the company first: who it is, then what it makes and does, then its clients and people. The product pages present the software.
 **Look:** white pages, navy ink, large sharp product screens. The logo's blue and orange run as fine threads behind the screens at the top of a page, and light blue threads on dark blue close it.
-**Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere.
+**Actions:** primary "Request a demo", secondary "Talk to sales" (WhatsApp). Same words everywhere the software is the subject. Pages about the company close with "Contact us" and "Request a demo", and the service pages open with one secondary button, "Start a project", which leads to Contact.
 
 ## 1. Principles
 
@@ -131,7 +131,7 @@ Unfolds from the header on click; opens at once on Enter or Space. Full width, 8
 Full-screen white sheet. Its bar copies the header: logo, LanguageSwitch, then close where the menu button was. Rows 52px. Products and Solutions fold; Products starts open, with Pharma and Medcare as two tiles, the rest as two columns of icon and name; then About, Services, Careers, Blog, Contact in two columns. Both actions stay pinned at the bottom, padded by `env(safe-area-inset-bottom)`. Focus is trapped, the page behind is `inert`.
 
 ### Footer
-White, because the logo's tagline is dark. Logo on columns 1-3, then four groups of links, 44px high. © line below.
+White, because the logo's tagline is dark. At the start: the logo, one sentence saying what Innsof is and where its offices are, and the four social links in a row. Then five groups of links, 44px high: Healthcare ERP, Business suite, Solutions, Services, Company (About, Customers, Careers, Blog, Resources, Contact). Under 1280 the logo block takes its own row above the groups; under 960 the groups go two across. © line below.
 
 ### ProductScreen
 The main building block: a live HTML version of a real Innsof screen.
@@ -178,7 +178,7 @@ Medcare's five steps: Patient portal, Reception and billing, OP consultation, La
 `details` rows with 1px lines, plus that becomes minus, more than one can be open, first open on load. Heading on 1-4, rows on 5-12.
 
 ### Testimonial
-Real quote only, max 45 words, `quote` size, name and product under it. No card, photo or stars. A client who has not agreed to be quoted (`approved` in `src/content/clients.ts`) never shows on the live site. Two stats may stand at the far end in `blue`. Empty: hide the section.
+Real quote only, max 45 words, `quote` size, name and product under it. Where the client said how long it has used the product, the line reads "Has used Innsof Pharma for over 10 years" (`years` in `src/content/clients.ts`). No card, photo or stars. A client who has not agreed to be quoted (`approved` in `src/content/clients.ts`) never shows on the live site. Two stats may stand at the far end in `blue`. Empty: hide the section.
 
 ### ClientQuotes (Home)
 A carousel that only the visitor moves: arrows, swipe, or a small client logo (96px wide, 1px line; the chosen one has a `blue` ring). The quote leads at `h3-l` size, with the controls under it. No autoplay, and the height stays the same. Same `approved` rule as Testimonial.
@@ -190,7 +190,7 @@ The four claims in words, two across with a 1px line above each, like the featur
 Cover 16:9 with 16px radius, title, date. On Home the newest takes 6 columns, the next two 3 each; elsewhere 3 across. An article without its own page here leads to LinkedIn and says "On LinkedIn". No cover: a `muted` block. Empty: "No articles yet. See our products."
 
 ### Closing
-`cyan` threads on `blue`, `display` h2, one sentence, both actions. The threads end with this block. Offices follow below it on plain `night`.
+`cyan` threads on `blue`, `display` h2, one sentence, two actions. The threads end with this block. Offices follow below it on plain `night`. Two wordings: on Home and on product, solution and resource pages, "See it with your own workflow" with both usual actions; on About, Services, Customers and the Blog (`kind="company"`), "Let’s work together" with "Contact us" and "Request a demo".
 
 ### Offices
 Five columns with a line above each: country, phone (`tel:` in E.164), address. One shared email beside the heading. Missing field: leave it blank. Numbers **TO CONFIRM**.
@@ -216,7 +216,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 
 **Solution:** 1 Hero with one screen, 2 three StackedModules on `night`, 3 features (2 across, a 1px line above each), 4 products that include it as small tiles, 5 Closing.
 
-**Service:** 1 Hero with one screen of an Innsof product as an example (Mobile apps: three at phone size, two on tablets, one on phones), 2 what we do (2 across), 3 related solutions as small tiles, 4 Testimonial if matched, 5 Closing. Overview page: text-only hero, four rows linking to each service, the four solutions as tiles, Closing.
+**Service:** 1 Hero with one screen of an Innsof product as an example (Mobile apps: three at phone size, two on tablets, one on phones), 2 what we do (2 across), 3 related solutions as small tiles, 4 Testimonial if matched, 5 Closing. The hero's only action is "Start a project", and the Closing is the company one. Overview page: text-only hero, four rows linking to each service, "How we work" as four facts two across (**TO CONFIRM**), the Wellcare quote, the four solutions as tiles, Closing.
 
 **Blog post:** 1 title, date, author, 2 cover 16:9, 3 article 68ch at 18px, 4 "First published on LinkedIn" link where true, 5 three more articles, 6 Closing. No date or author where unknown. The article stays in English, left to right, on Arabic pages.
 
@@ -229,7 +229,7 @@ Same order at both sizes. One `night` section per page, plus the offices.
 **Other page types in plan.md §3**
 | Page | Sections |
 |---|---|
-| About | text-only hero, vision and mission on `night`, who we are with Stats, five values as rows, "Meet the team", closing call with offices. The team is one wall of `muted` cards, 6 across, 3 under 960, 2 under 640. The two leaders come first at half width, photo beside name, role and bio. Everyone else has name and role at the top and a cut-out photo standing on the bottom edge; without a photo, the initials. Small faces are enlarged (`zoom` in `src/content/about.ts`) so all match. The last card is `blue`, lists up to four open roles and leads to Careers; with none open it says "Send your CV". There is no separate Team page. The list is **TO CONFIRM** |
+| About | text-only hero, who we are with links to the company video and profile and then Stats, vision and mission on `night`, five values as rows, "Meet the team", the company Closing with offices. Here the leaders' cards carry a fuller bio (`bio`), and under 640 their photo sits above it. The team is one wall of `muted` cards, 6 across, 3 under 960, 2 under 640. The two leaders come first at half width, photo beside name, role and bio. Everyone else has name and role at the top and a cut-out photo standing on the bottom edge; without a photo, the initials. Small faces are enlarged (`zoom` in `src/content/about.ts`) so all match. The last card is `blue`, lists up to four open roles and leads to Careers; with none open it says "Send your CV". There is no separate Team page. The list is **TO CONFIRM** |
 | Products index | h1, the nine ProductTiles, six ERP benefits as a list, closing call |
 | Industries (phase 2) | Product recipe |
 | Customers | text-only hero, one ruled row per client (name and product link on 1-4, quote at `h3-l` size on 5-12), closing call |

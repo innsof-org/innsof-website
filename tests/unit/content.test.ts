@@ -48,9 +48,10 @@ describe('content', () => {
 
   test('client quotes are at most 45 words and match the words on the old site', () => {
     const source = readFileSync('docs/content/01-core-pages.md', 'utf8');
-    for (const { name, text } of Object.values<Client>(clients)) {
+    for (const { name, text, years } of Object.values<Client>(clients)) {
       expect(text.split(' ').length, name).toBeLessThanOrEqual(45);
       expect(source, name).toContain(text);
+      if (years) expect(source, name).toMatch(new RegExp(`(for|past) ${years}\\+? years`));
     }
   });
 
