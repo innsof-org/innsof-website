@@ -254,6 +254,47 @@ test('main headlines set their key words in the serif italic, in English only', 
   await expect(page.locator('h1 .split-accent')).toHaveCount(0);
 });
 
+test('Home’s headline keeps naming who Innsof works for, and only for those who want motion', async ({
+  page,
+}) => {
+  for (const [path, words, headline] of [
+    [
+      '/',
+      ['pharmacies', 'clinics', 'laboratories', 'radiology centres'],
+      'We keep pharmacies and clinics running',
+    ],
+    [
+      '/ar',
+      ['الصيدليات', 'العيادات', 'المختبرات', 'مراكز الأشعة'],
+      'نحافظ على استمرار عمل الصيدليات والعيادات',
+    ],
+  ] as const) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(path);
+    const turning = page.locator('h1 .turn-word:not(.is-held)');
+    await expect(turning).toHaveCount(4);
+    expect(await turning.evaluateAll((items) => items.map((item) => item.dataset.word))).toEqual(words);
+    expect(await turning.evaluateAll((items) => items.every((item) => item.ariaHidden === 'true'))).toBe(
+      true,
+    );
+    await expect(page.locator('h1')).toHaveText(headline);
+    const settled = () =>
+      page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter((animation) => (animation as CSSAnimation).animationName?.startsWith('word-'))
+          .every((animation) => animation.playState === 'finished'),
+      );
+    expect(await settled()).toBe(false);
+    await expect(page.locator('h1 .turn-last').first()).toHaveCSS('opacity', '0');
+    const height = (await page.locator('h1').boundingBox())?.height;
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(turning.first()).toBeHidden();
+    await expect(page.locator('h1 .turn-last').first()).toHaveCSS('opacity', '1');
+    expect((await page.locator('h1').boundingBox())?.height).toBe(height);
+  }
+});
+
 test('Home lists the four specialties, the five values and the four services', async ({ page }) => {
   for (const [path, specialties, services] of [
     ['/', 'Our specialties', 'Our services'],

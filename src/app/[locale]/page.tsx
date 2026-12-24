@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Actions } from '@/components/actions';
-import { Headline } from '@/components/headline';
+import { SalesLink } from '@/components/actions';
 import { JsonLd } from '@/components/json-ld';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { ArticleCards } from '@/components/sections/article-cards';
@@ -14,6 +13,7 @@ import { Specialties } from '@/components/sections/specialties';
 import { Stats } from '@/components/sections/stats';
 import { Leaders } from '@/components/sections/team-wall';
 import { TextRows } from '@/components/sections/text-rows';
+import { TurningHeadline } from '@/components/turning-headline';
 import { site } from '@/config/site';
 import { mission, vision } from '@/content/about';
 import { articles } from '@/content/articles';
@@ -39,10 +39,24 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="hero has-threads is-giant">
         <BackgroundThreads place="hero" />
         <div className="page-container">
-          <Headline text={t('home.title')} />
+          <TurningHeadline
+            text={t('home.title')}
+            phrase={t('home.titlePhrase')}
+            line={t('home.titleLine')}
+            words={t('home.titleWords').split('|')}
+            accent={locale === 'en'}
+          />
           <div className="ht">
             <p className="lead">{t('home.lead')}</p>
-            <Actions />
+            <div className="actions">
+              <Link className="button button-primary" href="/demo">
+                {t('actions.demo')}
+              </Link>
+              <Link className="button button-secondary" href="/about">
+                {t('home.aboutAction')}
+              </Link>
+              <SalesLink className="button button-secondary" />
+            </div>
           </div>
         </div>
         <div className="hero-scene">

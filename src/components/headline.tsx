@@ -3,7 +3,7 @@ import { SplitText } from '@/components/react-bits/split-text';
 import { headlineAccents } from '@/content/headline-accents';
 
 /** Newsreader at its display size, one weight, Latin letters only. */
-const newsreader = localFont({
+export const newsreader = localFont({
   src: '../fonts/newsreader-display-500-italic.woff2',
   weight: '500',
   style: 'italic',

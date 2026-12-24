@@ -547,6 +547,23 @@ main > .clients {
 .is-giant .ht .actions {
   margin: 0;
 }
+/* The serif sits higher in its line than Onest. This evens the gaps above and below it. */
+.is-giant .turn.is-accent {
+  inset-block-start: 0.05em;
+}
+/* Above 360px the header already has "Request a demo", so the hero does not repeat it. */
+@media (width >= 22.5rem) {
+  .is-giant .ht .button-primary {
+    display: none;
+  }
+}
+/* On a laptop the figures would be cut by the fold. There, the words fill the first screen and the figures start the next. */
+@media (width >= 60rem) and (height < 62.5rem) {
+  .hero.is-giant > .page-container {
+    min-block-size: calc(100svh - var(--hero-top) - var(--under-header) - var(--space-xl));
+    align-content: space-between;
+  }
+}
 /* Home: the company's figures on the threads, where product pages have a screen. */
 .hero-facts {
   border-radius: var(--radius-tile);

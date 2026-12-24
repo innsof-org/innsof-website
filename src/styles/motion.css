@@ -6,7 +6,8 @@
   clip-path: inset(-0.15em -0.3em -0.25em);
 }
 /* A little larger, because its small letters are lower than Onest's, without making the line taller. */
-.split-accent {
+.split-accent,
+.is-accent .turn-word {
   font-family: var(--font-newsreader), serif;
   font-size: 1.06em;
   font-style: italic;
@@ -14,6 +15,21 @@
   line-height: 0.97;
 }
 .split-word > span {
+  display: inline-block;
+}
+/* Home's h1: the phrase has a line of its own, so the words that pass through it move nothing else. */
+.turn {
+  position: relative;
+  display: block;
+}
+.turn-word {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  clip-path: inset(-0.15em -0.3em -0.25em);
+}
+.turn-word::before {
+  content: attr(data-word);
   display: inline-block;
 }
 .count-up {
@@ -77,6 +93,44 @@
   @keyframes word-rise {
     from {
       transform: translateY(130%);
+    }
+  }
+  .turn-word {
+    display: block;
+  }
+  /* While the words turn, the headline's own words only keep their room. They are still read out. */
+  .turn-last {
+    opacity: 0;
+  }
+  /* One round of all four words. Each is in view for a quarter of it, and the next rises as it leaves. */
+  .turn-word::before {
+    animation: word-turn 8s var(--ease-out) var(--turn-delay) infinite backwards;
+  }
+  .turn-word.is-held::before {
+    animation: word-rise 900ms var(--ease-out) 120ms backwards;
+  }
+  /* A word comes into focus as the last one goes out of it, each drifting a little upwards. */
+  .turn-word:not(.is-held) {
+    clip-path: none;
+  }
+  @keyframes word-turn {
+    from {
+      opacity: 0;
+      filter: blur(0.1em);
+      transform: translateY(0.14em);
+    }
+    9%,
+    25% {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      animation-timing-function: var(--ease-in-out);
+    }
+    32%,
+    to {
+      opacity: 0;
+      filter: blur(0.1em);
+      transform: translateY(-0.14em);
     }
   }
   .article-cover img {
